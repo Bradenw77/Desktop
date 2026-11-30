@@ -35,5 +35,8 @@ That writes:
 - `reddit/<sub>/<id>_<title>.txt`: post + full nested comment tree (r/bowhunting, r/Hunting, r/saddlehunting)
 - `manifest.json`
 
+The scoring math built from these rules has an executable reference at
+`scripts/engine_reference.py` (see `TACTICS_SPEC.md` §8–§10).
+
 After the sweep, re-run the Phase 2 extraction against `youtube/*/clean` and `reddit/` to
 confirm or tune the `(INFERRED)` thresholds in the spec.
