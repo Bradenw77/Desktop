@@ -95,3 +95,12 @@ test('road access scoring', () => {
   assert.ok(road.reasons.some((r) => /Old State Rd/.test(r)));
   assert.ok(none.reasons.some((r) => /landlocked/.test(r)));
 });
+
+test('mixed hardwoods/fields/cutover outranks solid planted pine', () => {
+  const base = { ownerType: 'business', tags: [], absentee: 'far', distanceMi: 100, acres: 300, streams: null, mail: { state: 'SC' }, access: { type: 'road', roads: [] } };
+  const pine = scoreLead({ ...base, cover: { pines: 90, 'mixed woods': 10 } }, cfg);
+  const mix = scoreLead({ ...base, cover: { hardwoods: 30, 'wooded swamp': 15, crops: 25, 'shrub/cutover': 10, grass: 5, pines: 15 } }, cfg);
+  assert.ok(mix.score > pine.score + 15, `${mix.score} vs ${pine.score}`);
+  assert.ok(pine.reasons.some((r) => /planted pine/.test(r)));
+  assert.ok(mix.reasons.some((r) => /ag fields/.test(r)) && mix.reasons.some((r) => /clear-cut/.test(r)));
+});

@@ -80,3 +80,15 @@ export function woodsPct(c) {
   if (!c) return null;
   return (c.hardwoods || 0) + (c.pines || 0) + (c['mixed woods'] || 0) + (c['wooded swamp'] || 0) + (c['shrub/cutover'] || 0);
 }
+
+// Hunting-habitat groups. NLCD calls recently cut pine "grass" or "shrub", so both count as clear-cut/young growth.
+export function habitatMix(c) {
+  if (!c) return null;
+  const g = (k) => c[k] || 0;
+  return {
+    pines: g('pines'),
+    hard: g('hardwoods') + g('mixed woods') + g('wooded swamp'),
+    fields: g('crops') + g('pasture/hay'),
+    cut: g('shrub/cutover') + g('grass'),
+  };
+}

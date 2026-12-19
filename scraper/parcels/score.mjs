@@ -1,5 +1,5 @@
 // Lead score (0-100) for one owner's land in one county. Higher = better first letter to send.
-import { woodsPct } from './habitat.mjs';
+import { habitatMix } from './habitat.mjs';
 
 export function absenteeBand(distanceMi, outOfState) {
   if (outOfState) return 'out of state';
@@ -44,19 +44,18 @@ export function scoreLead(lead, cfg) {
   else if (lead.absentee === 'far') reasons.push(`owner lives ${lead.distanceMi} mi away`);
   else if (lead.absentee === 'local') reasons.push('owner lives nearby: may hunt it themselves');
 
-  // Habitat from land cover.
+  // Habitat from land cover: a mix of hardwoods/bottoms, ag fields and clear-cuts beats solid planted pine.
   const c = lead.cover;
-  const woods = woodsPct(c);
-  if (woods != null) {
-    let hp = woods >= 75 ? 15 : woods >= 50 ? 11 : woods >= 25 ? 6 : 0;
-    const hard = (c.hardwoods || 0) + (c['mixed woods'] || 0) + (c['wooded swamp'] || 0);
-    if (hard >= 30) { hp += 5; reasons.push(`${hard}% hardwoods/bottoms`); }
-    const open = (c.crops || 0) + (c['pasture/hay'] || 0) + (c.grass || 0);
-    if (woods >= 40 && open >= 10 && open <= 50) { hp += 3; reasons.push('woods with field edges'); }
+  const h = habitatMix(c);
+  if (h) {
+    let hp = Math.min(h.hard, 50) / 5; // up to 10 for hardwoods, mixed woods and wooded swamp
+    if (h.fields >= 10 && h.fields <= 60) { hp += 5; reasons.push(`${h.fields}% ag fields`); }
+    else if (h.fields > 60) { hp += 1; reasons.push(`mostly fields (${h.fields}%)`); }
+    if (h.cut >= 10) { hp += 3; reasons.push(`${h.cut}% clear-cut/young growth`); }
+    if (h.pines > 50) { hp -= ((h.pines - 50) / 50) * 10; reasons.push(`${h.pines}% planted pine`); }
+    if (h.hard >= 20) reasons.push(`${h.hard}% hardwoods/bottoms`);
     if ((c.developed || 0) > 15) { hp -= 8; reasons.push('lots of houses/roads'); }
     if ((c.water || 0) > 30) hp -= 5;
-    if (woods < 25) reasons.push(`mostly open (${woods}% woods)`);
-    else reasons.push(`${woods}% woods`);
     pts += hp;
   }
   if (lead.streams?.names?.length) { pts += 6; reasons.push(`creek: ${lead.streams.names.slice(0, 2).join(', ')}`); }
@@ -67,6 +66,6 @@ export function scoreLead(lead, cfg) {
   else if (lead.access?.type === 'none') { pts -= 6; reasons.push('no mapped road: may be landlocked'); }
   if (!lead.mail) { pts -= 4; reasons.push('mailing address: look up on county site'); }
 
-  const score = Math.max(0, Math.min(100, Math.round((pts / 92) * 100)));
+  const score = Math.max(0, Math.min(100, Math.round((pts / 87) * 100)));
   return { score, reasons };
 }

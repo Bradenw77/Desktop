@@ -104,6 +104,7 @@
             </select>
             <select id="landSort" aria-label="Sort">
               <option value="score">Best lead</option>
+              <option value="habitat">Best habitat mix</option>
               <option value="acres">Most acres</option>
               <option value="woods">Most woods</option>
               <option value="far">Owner farthest away</option>
@@ -123,6 +124,15 @@
             <datalist id="placeList"></datalist>
           </div>
           <p id="landNearMsg" class="small muted" hidden></p>
+          <div class="row wrap">
+            <select id="landPines" aria-label="Pines" style="flex:1">
+              <option value="100">Any amount of pine</option>
+              <option value="25">Pines 25% or less</option>
+              <option value="50">Pines 50% or less</option>
+              <option value="75">Pines 75% or less</option>
+            </select>
+          </div>
+          <div class="chips small" id="landWantChips" role="group" aria-label="Want" style="margin-top:8px"></div>
           <details class="more" id="landMoreFilters">
             <summary>More filters</summary>
             <div class="chips small" id="landTypeChips" role="group" aria-label="Owner type"></div>

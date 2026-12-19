@@ -39,7 +39,7 @@ export const STATE_ABBR = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN 
 
 // "SUMMERVILLE SC 294842005", "LURAY SC", "MACON, GA 31210-1234"
 export function parseCityStateZip(s) {
-  const t = T(s).toUpperCase().replace(/,/g, ' ').replace(/\s+/g, ' ');
+  const t = T(s).toUpperCase().replace(/[,.]/g, ' ').replace(/\s+/g, ' ').replace(/\b([A-Z]) ([A-Z])(?=(\s+\d|$))/, '$1$2');
   const m = t.match(/^(.*?)\s+([A-Z]{2})\s*(\d{5})?(?:-?\d{4})?$/);
   if (m && STATE_ABBR.has(m[2])) return { city: m[1].trim(), state: m[2], zip: m[3] || '' };
   return { city: t, state: '', zip: '' };
