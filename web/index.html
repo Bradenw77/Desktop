@@ -107,8 +107,22 @@
               <option value="acres">Most acres</option>
               <option value="woods">Most woods</option>
               <option value="far">Owner farthest away</option>
+              <option value="near">Closest to the town</option>
             </select>
           </div>
+          <div class="row wrap">
+            <input id="landNear" list="placeList" type="search" placeholder="Near a town (e.g. Olar)" autocomplete="off" style="flex:2;min-width:160px;margin:0">
+            <select id="landRadius" aria-label="Within" style="flex:1">
+              <option value="5">within 5 mi</option>
+              <option value="10">within 10 mi</option>
+              <option value="15">within 15 mi</option>
+              <option value="20">within 20 mi</option>
+              <option value="30">within 30 mi</option>
+              <option value="50">within 50 mi</option>
+            </select>
+            <datalist id="placeList"></datalist>
+          </div>
+          <p id="landNearMsg" class="small muted" hidden></p>
           <details class="more" id="landMoreFilters">
             <summary>More filters</summary>
             <div class="chips small" id="landTypeChips" role="group" aria-label="Owner type"></div>
@@ -117,6 +131,7 @@
               <label class="toggle"><input type="checkbox" id="landWoods"> Half+ woods</label>
               <label class="toggle"><input type="checkbox" id="landCreek"> Creek/river</label>
               <label class="toggle"><input type="checkbox" id="landMail" checked> Has address</label>
+              <label class="toggle"><input type="checkbox" id="landRoad"> Road access</label>
             </div>
             <div class="chips small" id="landStatusChips" role="group" aria-label="Outreach status" style="margin-top:8px"></div>
             <div class="btns">

@@ -20,9 +20,11 @@ const COVER = [
 const TYPES = [['all', 'All owners'], ['business', 'Business/LLC'], ['trust', 'Trust'], ['individual', 'Individual'], ['estate', 'Estate/heirs']];
 
 let leads = null;
+let places = [];
+let nearPt = null; // [lat, lon, name] of the town typed in 'Near a town'
 let meta = null;
 let shown = PAGE;
-const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '50-500', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '50-500', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {}, me: {} }; } catch { return { items: {}, me: {} }; } })();
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
 const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); };
@@ -53,6 +55,9 @@ async function unlock(pass, remember) {
     let payload;
     try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
     leads = payload.leads; meta = m;
+    places = await fetch('data/places.json').then((r) => (r.ok ? r.json() : { places: [] })).then((j) => j.places).catch(() => []);
+    $('#placeList').innerHTML = places.map(([n, st]) => `<option value="${esc(n)}, ${st}">`).join('');
+    resolveNear();
     if (remember) localStorage.setItem(PASS_KEY, pass); else localStorage.removeItem(PASS_KEY);
     $('#landLocked').hidden = true; $('#landOpen').hidden = false;
     $('#unlockMsg').textContent = '';
@@ -64,6 +69,26 @@ async function unlock(pass, remember) {
 }
 
 // ---------- filtering ----------
+const miles = (a, b) => {
+  const r = Math.PI / 180;
+  const x = Math.sin(((b[0] - a[0]) * r) / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(((b[1] - a[1]) * r) / 2) ** 2;
+  return 2 * 3958.8 * Math.asin(Math.sqrt(x));
+};
+function resolveNear() {
+  const q = ui.near.trim().toLowerCase().replace(/\./g, '');
+  nearPt = null;
+  if (q) {
+    const [name, st] = q.split(/\s*,\s*/);
+    const hit = places.find(([n, s]) => n.toLowerCase().replace(/\./g, '') === name && (!st || s.toLowerCase() === st))
+      || places.find(([n]) => n.toLowerCase().replace(/\./g, '').startsWith(name));
+    if (hit) nearPt = [hit[2], hit[3], `${hit[0]}, ${hit[1]}`];
+  }
+  const msg = $('#landNearMsg');
+  msg.hidden = !q;
+  msg.textContent = !q ? '' : nearPt ? `Showing land within ${ui.radius} mi of ${nearPt[2]} (straight line).` : `Couldn't find "${ui.near}". Pick a town from the list.`;
+  for (const l of leads || []) l._d = nearPt && l.center ? miles([nearPt[0], nearPt[1]], [l.center.lat, l.center.lon]) : null;
+}
+
 function filtered() {
   const [lo, hi] = ui.size.split('-').map(Number);
   return leads.filter((l) => {
@@ -75,6 +100,8 @@ function filtered() {
     if (ui.woods && !((l.woods ?? 0) >= 50)) return false;
     if (ui.creek && !l.streams) return false;
     if (ui.mail && !l.mail) return false;
+    if (ui.road && l.access?.type !== 'road') return false;
+    if (nearPt && !(l._d != null && l._d <= ui.radius)) return false;
     const s = st(l.id);
     if (ui.status === 'open' && (s === 'no' || s === 'leased')) return false;
     if (ui.status !== 'open' && ui.status !== 'all' && s !== ui.status) return false;
@@ -87,6 +114,7 @@ function sorted(xs) {
     score: (a, b) => b.score - a.score || b.acres - a.acres,
     acres: (a, b) => b.acres - a.acres,
     woods: (a, b) => (b.woods ?? -1) - (a.woods ?? -1) || b.score - a.score,
+    near: (a, b) => (a._d ?? 1e9) - (b._d ?? 1e9) || b.score - a.score,
     far: (a, b) => (b.absentee === 'out of state') - (a.absentee === 'out of state') || (b.distanceMi ?? -1) - (a.distanceMi ?? -1),
   }[ui.sort];
   return xs.slice().sort(by);
@@ -116,9 +144,11 @@ function card(l) {
     `<span class="tag owner-type">${esc(l.ownerType)}</span>`,
     ...(l.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`),
     l.absentee === 'out of state' ? `<span class="tag good">out of state (${esc(l.mail?.state)})</span>` : l.absentee === 'far' ? `<span class="tag good">lives ${l.distanceMi} mi away</span>` : l.absentee === 'local' ? '<span class="tag">lives nearby</span>' : '',
+    l.access?.type === 'road' ? `<span class="tag good">road${l.access.roads[0] ? `: ${esc(l.access.roads[0])}` : ' frontage'}</span>` : l.access?.type === 'track' ? '<span class="tag">private road/trail only</span>' : l.access?.type === 'none' ? '<span class="tag warn">no road: may be landlocked</span>' : '',
     l.streams?.names?.length ? `<span class="tag good">${esc(l.streams.names.slice(0, 2).join(', '))}</span>` : l.streams ? '<span class="tag good">stream</span>' : '',
   ].join('');
-  const where = `${esc(l.county)} Co., ${esc(l.state)} · ${l.acres.toLocaleString('en-US')} ac${l.parcels.length > 1 ? ` in ${l.parcels.length} parcels` : ''}`;
+  const near = l._d != null ? ` · ${Math.round(l._d)} mi from ${esc(nearPt[2].split(',')[0])}` : l.town ? ` · near ${esc(l.town.name)}${l.town.mi >= 2 ? ` (${l.town.mi} mi)` : ''}` : '';
+  const where = `${esc(l.county)} Co., ${esc(l.state)} · ${l.acres.toLocaleString('en-US')} ac${l.parcels.length > 1 ? ` in ${l.parcels.length} parcels` : ''}${near}`;
   const parcelLink = l.parcels.find((p) => p.link)?.link || l.viewer;
   return `<article class="card${l.score >= 70 ? ' strong' : ''}" data-lid="${esc(l.id)}">
     <span class="score" title="Lead score">${l.score}</span>
@@ -156,7 +186,8 @@ function render() {
   $('#landCounty').innerHTML = `<option value="ALL">All counties</option>` + counties.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join('');
   $('#landCounty').value = counties.some(([id]) => id === ui.county) ? ui.county : 'ALL';
   $('#landSize').value = ui.size; $('#landSort').value = ui.sort;
-  $('#landAbsentee').checked = ui.absentee; $('#landWoods').checked = ui.woods; $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail;
+  $('#landAbsentee').checked = ui.absentee; $('#landWoods').checked = ui.woods; $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail; $('#landRoad').checked = ui.road;
+  $('#landNear').value = ui.near; $('#landRadius').value = String(ui.radius);
   chips($('#landTypeChips'), TYPES, ui.type, set('type'));
   const counts = {};
   for (const l of leads) { const s = st(l.id); counts[s] = (counts[s] || 0) + 1; }
@@ -290,9 +321,12 @@ $('#unlockForm').onsubmit = (e) => { e.preventDefault(); unlock($('#passIn').val
 $('#landLock').onclick = () => { localStorage.removeItem(PASS_KEY); leads = null; $('#landOpen').hidden = true; $('#landLocked').hidden = false; $('#passIn').value = ''; };
 $('#landMore').onclick = () => { shown += PAGE; render(); };
 $('#landCounty').onchange = (e) => { ui.county = e.target.value; shown = PAGE; saveUi(); render(); };
+let nearT;
+$('#landNear').oninput = (e) => { clearTimeout(nearT); nearT = setTimeout(() => { ui.near = e.target.value; if (ui.near && ui.sort === 'score') ui.sort = 'near'; shown = PAGE; saveUi(); resolveNear(); render(); }, 250); };
+$('#landRadius').onchange = (e) => { ui.radius = +e.target.value; shown = PAGE; saveUi(); resolveNear(); render(); };
 $('#landSize').onchange = (e) => { ui.size = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
-for (const [id, k] of [['#landAbsentee', 'absentee'], ['#landWoods', 'woods'], ['#landCreek', 'creek'], ['#landMail', 'mail']]) {
+for (const [id, k] of [['#landAbsentee', 'absentee'], ['#landWoods', 'woods'], ['#landCreek', 'creek'], ['#landMail', 'mail'], ['#landRoad', 'road']]) {
   $(id).onchange = (e) => { ui[k] = e.target.checked; shown = PAGE; saveUi(); render(); };
 }
 $('#landList').addEventListener('click', (e) => {

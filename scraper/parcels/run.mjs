@@ -14,8 +14,9 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid } from './arcgis.mjs';
 import { classifyOwner, parseCityStateZip, zip5, titleCase, ownerKey, STATE_ABBR } from './owners.mjs';
-import { locate, miles } from './geo.mjs';
+import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
 import { habitatFor, combineCover, woodsPct } from './habitat.mjs';
+import { roadAccess } from './access.mjs';
 import { scoreLead, absenteeBand } from './score.mjs';
 import { encryptJSON } from './crypto.mjs';
 
@@ -111,7 +112,8 @@ for (const county of counties) {
   for (const { g } of cand) for (const p of g.parcels) {
     p.key = `${county.id}:${p.id || p.oid}:${Math.round(p.acres)}`;
     used.add(p.key);
-    if (p.acres >= cfg.habitatMinParcelAcres && !fresh(cache[p.key]) && !flag('--no-habitat')) need.push(p);
+    const e = cache[p.key];
+    if (p.acres >= cfg.habitatMinParcelAcres && (!fresh(e) || !e.road) && !flag('--no-habitat')) need.push(p);
   }
   if (need.length) {
     const geo = await geometries(county.url, res.oidField, need.map((p) => p.oid));
@@ -120,7 +122,12 @@ for (const county of counties) {
       const gm = geo.get(p.oid);
       if (!gm) return;
       if (p.lat == null) { const c = ringCentroid(gm); if (c) { p.lat = c.y; p.lon = c.x; } }
-      try { cache[p.key] = { ...(await habitatFor(gm)), lat: p.lat, lon: p.lon }; } catch {}
+      try {
+        const old = cache[p.key];
+        const hab = fresh(old) ? { cover: old.cover, water: old.water, at: old.at } : await habitatFor(gm);
+        const road = old?.road || (await roadAccess(gm).catch(() => null));
+        cache[p.key] = { ...hab, road, lat: p.lat ?? old?.lat, lon: p.lon ?? old?.lon };
+      } catch {}
       if (++done % 200 === 0) {
         console.log(`  ${county.name}: habitat ${done}/${need.length}`);
         await writeFile(cachePath, JSON.stringify(cache));
@@ -141,6 +148,16 @@ for (const county of counties) {
     const cover = combineCover(g.parcels.map((p) => ({ cover: cache[p.key]?.cover, acres: p.acres })));
     const names = new Set(); let count = 0;
     for (const p of g.parcels) { const w = cache[p.key]?.water; if (w) { count += w.count; w.names.forEach((n) => names.add(n)); } }
+    // Access: best of the owner's parcels (a public road on any of them counts).
+    const rk = { road: 3, track: 2, none: 1 };
+    let access = null; const roadNames = new Set();
+    for (const p of g.parcels) {
+      const r = cache[p.key]?.road;
+      if (!r) continue;
+      if (!access || rk[r.access] > rk[access]) access = r.access;
+      r.roads.forEach((n) => roadNames.add(n));
+    }
+    const town = center ? nearestPlace(center[0], center[1], county.state) : null;
     const lead = {
       id: `${county.id}:${createHash('sha1').update(ownerKey(g.owner, g.mail)).digest('hex').slice(0, 10)}`,
       county: county.name, countyId: county.id, state: county.state, region: county.region,
@@ -149,6 +166,8 @@ for (const county of counties) {
       acres: Math.round(total), parcels: g.parcels.map(({ id, acres, lat, lon, link }) => ({ id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}) })),
       center: center && { lat: +center[0].toFixed(5), lon: +center[1].toFixed(5) },
       cover, woods: woodsPct(cover), streams: count || names.size ? { count, names: [...names].slice(0, 4) } : null,
+      access: access ? { type: access, roads: [...roadNames].slice(0, 3) } : null,
+      town: town && { name: town.name, mi: Math.round(town.mi) },
       landClass: [...g.landClass].slice(0, 3), viewer: county.viewer, note: county.note || null,
     };
     Object.assign(lead, scoreLead(lead, cfg));
@@ -171,6 +190,8 @@ meta.byType = leads.reduce((m, l) => ((m[l.ownerType] = (m[l.ownerType] || 0) + 
 meta.strong = leads.filter((l) => l.score >= 70).length;
 
 const payload = { generated: meta.generated, leads };
+// Town list for the "near town" filter (public Census data, no owner info).
+await writeFile(path.join(ROOT, 'data/places.json'), JSON.stringify({ source: 'US Census 2024 Gazetteer places (towns and CDPs)', places: placesIn(['SC', 'GA']) }) + '\n');
 if (plainOut) await writeFile(plainOut, JSON.stringify(payload, null, 1));
 if (passphrase) {
   if (only) {

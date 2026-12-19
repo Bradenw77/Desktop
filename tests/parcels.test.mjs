@@ -77,3 +77,21 @@ test('lead score prefers ideal-size absentee business with woods and a creek', (
   assert.ok(b.score <= 100);
   assert.ok(b.reasons.some((r) => /Cow Castle Creek/.test(r)));
 });
+
+test('nearest town and SC/GA town list', async () => {
+  const { nearestPlace, placesIn } = await import('../scraper/parcels/geo.mjs');
+  assert.equal(nearestPlace(33.18, -81.19, 'SC').name, 'Olar');
+  const list = placesIn(['SC', 'GA']);
+  assert.ok(list.length > 1000);
+  assert.ok(list.some(([n, st]) => n === 'Orangeburg' && st === 'SC'));
+  assert.ok(!list.some(([n]) => / County$/.test(n)));
+});
+
+test('road access scoring', () => {
+  const base = { ownerType: 'individual', tags: [], absentee: 'local', acres: 300, cover: { pines: 80, crops: 20 }, streams: null, mail: { state: 'SC' } };
+  const road = scoreLead({ ...base, access: { type: 'road', roads: ['Old State Rd'] } }, cfg);
+  const none = scoreLead({ ...base, access: { type: 'none', roads: [] } }, cfg);
+  assert.ok(road.score > none.score);
+  assert.ok(road.reasons.some((r) => /Old State Rd/.test(r)));
+  assert.ok(none.reasons.some((r) => /landlocked/.test(r)));
+});

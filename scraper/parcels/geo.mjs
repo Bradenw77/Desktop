@@ -35,3 +35,29 @@ export function miles([lat1, lon1], [lat2, lon2]) {
   const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a));
 }
+
+// Closest Census place (town or community) to a point, same state.
+export function nearestPlace(lat, lon, state) {
+  load();
+  let best = null;
+  for (const [k, c] of places) {
+    if (!k.startsWith(`${state}|`)) continue;
+    const name = k.slice(3);
+    if (/ COUNTY$/.test(name)) continue;
+    const d = miles([lat, lon], c);
+    if (!best || d < best.mi) best = { name: titleish(name), mi: d };
+  }
+  return best;
+}
+
+export function placesIn(states) {
+  load();
+  const out = [];
+  for (const [k, [lat, lon]] of places) {
+    const [st, name] = k.split('|');
+    if (states.includes(st) && !/ COUNTY$/.test(name)) out.push([titleish(name), st, lat, lon]);
+  }
+  return out.sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+const titleish = (s) => s.toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bMc([a-z])/g, (_, c) => 'Mc' + c.toUpperCase());

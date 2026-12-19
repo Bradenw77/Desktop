@@ -62,8 +62,11 @@ export function scoreLead(lead, cfg) {
   if (lead.streams?.names?.length) { pts += 6; reasons.push(`creek: ${lead.streams.names.slice(0, 2).join(', ')}`); }
   else if (lead.streams?.count) { pts += 3; reasons.push('has a stream'); }
 
+  if (lead.access?.type === 'road') { pts += 3; reasons.push(`road frontage${lead.access.roads.length ? `: ${lead.access.roads[0]}` : ''}`); }
+  else if (lead.access?.type === 'track') reasons.push('only a private road or trail reaches it');
+  else if (lead.access?.type === 'none') { pts -= 6; reasons.push('no mapped road: may be landlocked'); }
   if (!lead.mail) { pts -= 4; reasons.push('mailing address: look up on county site'); }
 
-  const score = Math.max(0, Math.min(100, Math.round((pts / 89) * 100)));
+  const score = Math.max(0, Math.min(100, Math.round((pts / 92) * 100)));
   return { score, reasons };
 }
