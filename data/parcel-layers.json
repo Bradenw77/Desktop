@@ -1,0 +1,47 @@
+{
+ "sc-orangeburg": {
+  "url": "https://services2.arcgis.com/bUKn95BqgpYYTnx3/arcgis/rest/services/Main_Public_Tax_Parcel_Map_WFL1/FeatureServer/0"
+ },
+ "sc-colleton": {
+  "url": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/Public_Data/FeatureServer/2"
+ },
+ "sc-hampton": {
+  "url": "https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/Parcels_Published_view/FeatureServer/1"
+ },
+ "sc-dorchester": {
+  "url": "https://services.arcgis.com/ehmkfEMN55hUsomR/arcgis/rest/services/Parcel_PUBLIC/FeatureServer/0"
+ },
+ "ga-bibb": {
+  "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/ParcelCAMA_Current_2025/FeatureServer/0"
+ },
+ "ga-houston": {
+  "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/HoustonCoParcels_withOwner/FeatureServer/0"
+ },
+ "ga-twiggs": {
+  "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Twiggs_County_Parcels/FeatureServer/0"
+ },
+ "ga-wilkinson": {
+  "url": "https://services1.arcgis.com/ue5fMdTkPeHLCobS/arcgis/rest/services/Wilkinson_GA_gdb/FeatureServer/0"
+ },
+ "ga-johnson": {
+  "url": "https://services1.arcgis.com/ue5fMdTkPeHLCobS/arcgis/rest/services/Johnson_GA_Parcels_gdb/FeatureServer/0"
+ },
+ "ga-upson": {
+  "url": "https://services7.arcgis.com/TuQ8KXxdnKZCJwrs/arcgis/rest/services/Upson_County_Zoning_Map_2026_all_fields_WFL1/FeatureServer/1"
+ },
+ "ga-dooly": {
+  "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ParcelDooly3_2025/FeatureServer/0"
+ },
+ "sc-lexington": {
+  "url": "https://maps.lex-co.com/agstserver/rest/services/Property/MapServer/4"
+ },
+ "sc-sumter": {
+  "url": "https://gis.sumter-sc.com/server/rest/services/BaseMaps/Sumter_City_County/FeatureServer/7"
+ },
+ "sc-berkeley": {
+  "url": "https://gis.berkeleycountysc.gov/arcgis/rest/services/desktop/internet_map/MapServer/4"
+ },
+ "ga-emanuel": {
+  "url": "https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Emanuel_CountyWide_GeoData_View/FeatureServer/20"
+ }
+}

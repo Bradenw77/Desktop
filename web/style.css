@@ -184,3 +184,17 @@ details.more .toggle { font-size: .85rem; }
 .btns .button { cursor: pointer; }
 .btns button.primary { background: var(--green); color: var(--chip-on-ink); border-color: var(--green); }
 dialog menu { flex-wrap: wrap; } dialog menu button { flex: 1 1 auto; }
+
+/* Property-line map */
+.map-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #111; color: #fff; }
+.map-dialog[open] { display: flex; flex-direction: column; }
+.map-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top)); background: #1b1f1b; }
+.map-head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.map-head b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-head span { font-size: 12px; opacity: .75; }
+.map-head a, .map-head button { font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 8px; border: 1px solid #555; background: #2a2f2a; color: #fff; text-decoration: none; }
+.map-head button.primary { background: #4c7a34; border-color: #4c7a34; }
+#mapBox { flex: 1; min-height: 0; background: #222; }
+.map-msg { margin: 0; padding: 8px 10px; padding-bottom: max(8px, env(safe-area-inset-bottom)); font-size: 13px; background: #1b1f1b; }
+.map-msg .yl { color: #ffeb3b; }
+.leaflet-container img.leaflet-tile { mix-blend-mode: normal; width: 256.5px !important; height: 256.5px !important; }

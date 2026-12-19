@@ -164,7 +164,7 @@ for (const county of counties) {
       county: county.name, countyId: county.id, state: county.state, region: county.region,
       owner: titleCase(g.owner), careOf: g.careOf ? titleCase(g.careOf) : '', ownerType: cls.type, tags: cls.tags,
       mail: g.mail, distanceMi, absentee: absenteeBand(distanceMi, outOfState),
-      acres: Math.round(total), parcels: g.parcels.map(({ id, acres, lat, lon, link }) => ({ id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}) })),
+      acres: Math.round(total), parcels: g.parcels.map(({ oid, id, acres, lat, lon, link }) => ({ oid, id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}) })),
       center: center && { lat: +center[0].toFixed(5), lon: +center[1].toFixed(5) },
       cover, woods: woodsPct(cover), streams: count || names.size ? { count, names: [...names].slice(0, 4) } : null,
       access: access ? { type: access, roads: [...roadNames].slice(0, 3) } : null,
@@ -191,6 +191,8 @@ meta.byType = leads.reduce((m, l) => ((m[l.ownerType] = (m[l.ownerType] || 0) + 
 meta.strong = leads.filter((l) => l.score >= 70).length;
 
 const payload = { generated: meta.generated, leads };
+// Parcel map layers so the app can draw property lines live from each county (public, no owner info).
+await writeFile(path.join(ROOT, 'data/parcel-layers.json'), JSON.stringify(Object.fromEntries(cfg.counties.map((c) => [c.id, { url: c.url }])), null, 1) + '\n');
 // Town list for the "near town" filter (public Census data, no owner info).
 await writeFile(path.join(ROOT, 'data/places.json'), JSON.stringify({ source: 'US Census 2024 Gazetteer places (towns and CDPs)', places: placesIn(['SC', 'GA']) }) + '\n');
 if (plainOut) await writeFile(plainOut, JSON.stringify(payload, null, 1));

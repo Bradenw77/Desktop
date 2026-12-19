@@ -1,5 +1,6 @@
 // Landowners tab: decrypts data/leads.enc.json in the browser, ranks private landowners,
 // drafts letters and tracks outreach. Everything you enter stays in this phone's localStorage.
+import { openBoundary } from './boundary.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -177,7 +178,8 @@ function card(l) {
     ${l.mail ? `<div class="addr">${esc(mailBlock(l))}</div>` : '<div class="addr muted">No mailing address in this county\'s data: tap County record, search the parcel number, and copy the owner\'s mailing address.</div>'}
     ${t?.notes ? `<div class="note">${esc(t.notes)}</div>` : ''}
     <div class="btns">
-      ${l.center ? `<a href="${esc(satUrl(l.center))}" target="_blank" rel="noopener">Satellite</a>` : ''}
+      <button data-land="map" class="primary">Property lines</button>
+      ${l.center ? `<a href="${esc(satUrl(l.center))}" target="_blank" rel="noopener">Google</a>` : ''}
       <a href="${esc(parcelLink)}" target="_blank" rel="noopener">Tax record</a>
       <button data-land="letter">Letter</button>
       <button data-land="note">${s === 'new' ? 'Track' : 'Update'}</button>
@@ -358,6 +360,7 @@ $('#landList').addEventListener('click', (e) => {
   const b = e.target.closest('[data-land]');
   if (!b) return;
   const id = b.closest('[data-lid]').dataset.lid;
+  if (b.dataset.land === 'map') openBoundary(leads.find((x) => x.id === id));
   if (b.dataset.land === 'letter') openLetter(id);
   if (b.dataset.land === 'note') openNote(id);
 });

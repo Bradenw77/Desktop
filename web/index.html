@@ -244,6 +244,17 @@
     </form>
   </dialog>
 
+  <dialog id="mapDialog" class="map-dialog">
+    <header class="map-head">
+      <div><b id="mapTitle"></b><span id="mapSub"></span></div>
+      <a id="mapGoogle" target="_blank" rel="noopener">Google</a>
+      <button type="button" id="mapMe" title="Show where I am">Me</button>
+      <button type="button" id="mapClose" class="primary">Close</button>
+    </header>
+    <div id="mapBox"></div>
+    <p id="mapMsg" class="map-msg"></p>
+  </dialog>
+
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="app.js" type="module"></script>
   <script src="landowners.js" type="module"></script>
