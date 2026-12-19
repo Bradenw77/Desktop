@@ -1,0 +1,84 @@
+# Lease Scout
+
+Finds hunting leases and club openings in **South Carolina, Georgia and Alabama** (primary) and **Tennessee** (secondary), scores them against a **$3,000/person/year** cap, alerts you on new matches, and shows everything on a phone-friendly dashboard.
+
+Everything runs free on **GitHub Actions + GitHub Pages**. The scrapers use Playwright with headless Chromium, because several portals (Rayonier's Salesforce map, the Orbis RLMS sites, GON behind Cloudflare) only render in a real browser. That rules out Cloudflare Workers.
+
+```
+.github/workflows/
+  scrape.yml      daily 11:17 UTC: scrape → dedupe → commit if new → alert → deploy dashboard
+  discover.yml    Mondays: find new lease sources and append them to data/sources.json for review
+  pages.yml       redeploy the dashboard when web/ or data/ is pushed to main
+config/criteria.json   budget, states, keyword boosts and filters (edit freely)
+data/sources.json      every source found in research, with scrapable flag, type and notes
+data/listings.json     deduplicated listings (committed only when something changes)
+data/watch.json        fingerprints of "watch" pages that have no structured listings
+data/counties.json     Census county list used for the Facebook county links
+scraper/               run.mjs (daily), discover.mjs (weekly), sources/*.mjs (one per strategy)
+web/                   static 3-tab dashboard
+```
+
+## Setup (about 5 minutes)
+
+1. **Pages:** Settings → Pages → Source: **GitHub Actions**. On a free account, Pages only works on **public** repos; a private repo needs a paid plan (GitHub Pro or higher). The Pages site is public either way. It shows scraped listing data only: no contact details are stored, and your saved/contacted list never leaves your phone.
+2. **Secrets** (Settings → Secrets and variables → Actions). All are optional; set the ones you want:
+   | Secret | What for |
+   |---|---|
+   | `DISCORD_WEBHOOK_URL` | Discord alert (Server settings → Integrations → Webhooks → Copy URL) |
+   | `RESEND_API_KEY`, `ALERT_EMAIL_TO` | Email alert through [Resend](https://resend.com) (free tier) |
+   | `ALERT_EMAIL_FROM` | Optional sender, e.g. `Lease Scout <scout@yourdomain.com>` once your domain is verified in Resend; defaults to `onboarding@resend.dev`, which can only send to your own Resend account email |
+   | `BRAVE_API_KEY` | Better weekly discovery through the [Brave Search API](https://brave.com/search/api/) free tier. Without it, discovery uses the Contors directories plus best-effort Bing results, which are thin from Actions runners |
+3. **First run:** Actions → *Daily lease scrape* → **Run workflow**. The first run seeds the store and sends **no** alerts, unless you tick *alert_on_seed*. After that you get alerts only for listings that are new **and** at or under $3,000/person.
+4. Open `https://<your-user>.github.io/<repo>/` on your phone and use **Add to Home Screen**.
+
+## How scoring works (`config/criteria.json`)
+
+- **$/person:** the price the listing states, or the tract price ÷ member cap (e.g. Base Camp's "Max Hunters", "7 members"). Timber tracts that only give a tract price and acres (Rayonier, Orbis, Weyerhaeuser, AFM, Larson & McGowin) get an **estimate at 1 member per 100 acres**, labeled *estimated* everywhere. Change `acresPerMemberForEstimate` to suit, or set `alertOnEstimated: false`.
+- **Points:** ≤ $2,500 is a strong match (⭐, +20 to +30); ≤ $3,000 is +15; over the cap is filtered out of New Matches. Primary state +10. Guests allowed +10 ("no guests" −8). Boosts for QDM, still hunt, bow, hardwoods, swamp, creek bottom, and 1 member per 100 (+10). ≥ 100 ac/member +8.
+- **Filtered out (still viewable under "Show filtered"):** dog-hunting-only, leased/expired (status, title, or a term end date in the past), "looking for a club" posts, and anything over your max.
+- **Flagged:** posts that only mention a past season ("old season?", −15).
+
+## Sources (Phase 1 research, 19 Dec 2026)
+
+Full notes are in `data/sources.json`. In short:
+
+| Scraped daily (structured) | How |
+|---|---|
+| Weyerhaeuser Recreation | public JSON: leases (sold out until ~May) + clubs seeking members |
+| Rayonier / PotlatchDeltic | Salesforce map's `getFullListOfProducts` (≈1,200 GA/AL/SC units; sale event late May) |
+| Green Diamond, Legacy Wildlife, Premier (TIR), J.P. Morgan cglease | one Orbis RLMS scraper for all four |
+| American Forest Management | public JSON (found by the discovery job's Contors channel) |
+| Westervelt Wildlife Services | Available Leases + Clubs Seeking Members |
+| Larson & McGowin | lease list (posts in April) |
+| HuntingLocator, Base Camp Leasing | marketplace cards (Base Camp gives max hunters, so $/person is real) |
+| GON Forum (GA + outside GA) | newest threads and first posts |
+
+**Watched for changes** (no structured listings, so the page is fingerprinted and flagged when it changes): AFOA leases, RMS, Steed Timber, Timberland Resource Services, Four Rivers, Alabama State Lands, Alabama Power, Valley Creek, FRC Hunt Solutions.
+
+**Not scraped** (login, waitlist, phone-only, or bot wall): HLRBO, Outdoor Access, Hunting Lease Network, Contors (it re-lists sources this app already reads), Superior Pine, Beasley, FIA, Saunders, Delaney, Scotch Land (bot wall), Auburn/UA/Mobile County bids, AFOA clubs, Outdoors Trader (Cloudflare wall), LeaseHunter, HuntLease, AHLA.
+
+The seed name `wyrecreation.com` now redirects to `recreation.weyerhaeuser.com`. Rayonier's site now also covers PotlatchDeltic land (merged Jan 2026).
+
+## Adding or approving a source
+
+Discovery appends entries with `"review": "pending"` and `"scrapable": false`. To use one, set `"scrapable": true` with `"strategy": "watch"` (change alerts), or write a module in `scraper/sources/` and register it in `scraper/run.mjs`. To silence a bad candidate for good, set `"rejected": true`.
+
+## Local use
+
+```bash
+npm ci
+npx playwright install chromium        # once
+npm test                               # parser + scoring tests
+node scraper/run.mjs --only=green-diamond,weyerhaeuser --no-alert
+node scraper/discover.mjs --dry --max=5
+node scraper/run.mjs --rescore         # re-score stored listings after editing config/criteria.json
+npm run serve                          # http://localhost:8080
+```
+
+## Saved / Contacted
+
+Saved / Contacted lives in your phone's `localStorage`. **Export** saves a JSON file (on phones it opens the share sheet), and **Import** merges a file back in, keeping the newer copy of each item. Use it to back up your list or move it between devices.
+
+## Good manners
+
+One request at a time, delays between pages, HuntingLocator's `Crawl-Delay: 20` honored, and robots.txt checked for every scraped site. No Facebook scraping: the Sources tab only builds Facebook group-search links for each of the 367 counties. Contact names, phones and emails on club boards are dropped, and the dashboard links back to the source page instead.

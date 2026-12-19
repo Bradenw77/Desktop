@@ -1,0 +1,574 @@
+{
+  "updated": "2026-12-19",
+  "notes": "Phase 1 research, checked 19 Dec 2026 with headless Chromium from a cloud runner. 'scrapable' means a scraper strategy exists and the listing data loads without a login, waitlist or bot wall. 'strategy' names the module in scraper/sources/. Sources with strategy 'watch' have no structured listings, so the scraper fingerprints the page text and flags it when it changes. Entries with \"review\": \"pending\" were added by the weekly discovery job and need a human look before they are trusted.",
+  "sources": [
+    {
+      "id": "weyerhaeuser",
+      "name": "Weyerhaeuser Recreation",
+      "url": "https://recreation.weyerhaeuser.com/Leases/Search",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "public",
+      "category": "timber",
+      "scrapable": true,
+      "strategy": "weyerhaeuser",
+      "notes": "Public JSON at /api/Catalog/leases (tracts with price and acres) and /api/Catalog/clubs (clubs seeking members). Leases are sold out right now (Dec 2026). Most tracts post May to late August. The site says it is protected by reCAPTCHA, but that only covers the purchase step. Old seed domain wyrecreation.com redirects here. The scraper does not store club contact names, phones or emails."
+    },
+    {
+      "id": "rayonier",
+      "name": "Rayonier Hunting (incl. PotlatchDeltic / CatchMark land)",
+      "url": "https://www.rayonierhunting.com/s/map?type=0128X000001NYNNQA4",
+      "states": [
+        "AL",
+        "GA",
+        "SC"
+      ],
+      "type": "public",
+      "category": "timber",
+      "scrapable": true,
+      "strategy": "rayonier",
+      "notes": "Salesforce site. The map page loads every Recreational Lease Unit (RLU) in one Visualforce call (getFullListOfProducts) with state, county, acres, price and status. On 19 Dec 2026: 2,283 products, about 1,200 in GA/AL/SC, all 'Unavailable' or 'Sold Out'. Next RLU sale event is 28 May 2027 (it was 28 May in 2026). An account is needed to buy, not to browse. Rayonier and PotlatchDeltic merged in Jan 2026."
+    },
+    {
+      "id": "green-diamond",
+      "name": "Green Diamond Recreation",
+      "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
+      "states": [
+        "AL",
+        "GA",
+        "SC"
+      ],
+      "type": "public",
+      "category": "timber",
+      "scrapable": true,
+      "strategy": "orbis",
+      "notes": "Orbis RLMS platform (ASP.NET). 'Show Property List' returns RLU number, acres, county, price and term with no login. Open AL units were listed on 19 Dec 2026 (Jefferson Co. ~$13.5/ac). The program covers about 350,000 acres in SC, GA, AL, FL and MS."
+    },
+    {
+      "id": "legacy-wildlife",
+      "name": "Legacy Wildlife Services",
+      "url": "https://huntingleases.legacywildlife.com/AvailableAreas/SearchProperties.aspx",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "type": "public",
+      "category": "lease-manager",
+      "scrapable": true,
+      "strategy": "orbis",
+      "notes": "Orbis RLMS. Over 1 million acres across the Southeast. Paid members get advance notice, but public listings show without a login. On 19 Dec 2026: 1 AL unit (Randolph Co., 40 ac, $500)."
+    },
+    {
+      "id": "premier-tir",
+      "name": "Premier Hunting Leases (Timberland Investment Resources)",
+      "url": "https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx",
+      "states": [
+        "AL",
+        "GA",
+        "TN"
+      ],
+      "type": "public",
+      "category": "timo",
+      "scrapable": true,
+      "strategy": "orbis",
+      "notes": "Orbis RLMS. Units can be bid on or licensed now. On 19 Dec 2026: AL 1, GA 1, TN 1. The same TIR inventory is at rlms.myoutdooragent.com/tir_HL. Orbis also hosts other managers' portals under rlms.myoutdooragent.com/<client>/."
+    },
+    {
+      "id": "jpm-natural-capital",
+      "name": "J.P. Morgan Natural Capital (formerly Campbell Global) – cglease.com",
+      "url": "https://www.cglease.com/AvailableAreas/SearchProperties.aspx",
+      "states": [
+        "AL"
+      ],
+      "type": "public",
+      "category": "timo",
+      "scrapable": true,
+      "strategy": "orbis",
+      "notes": "Orbis RLMS. Mostly AR and LA; one Tuscaloosa County, AL unit on 19 Dec 2026 (38 ac, $301)."
+    },
+    {
+      "id": "westervelt",
+      "name": "Westervelt Wildlife Services",
+      "url": "https://westerveltwildlife.com/hunting-leases/available-leases/",
+      "states": [
+        "AL",
+        "GA",
+        "SC"
+      ],
+      "type": "public",
+      "category": "timber",
+      "scrapable": true,
+      "strategy": "westervelt",
+      "notes": "WordPress pages. 'Available Leases' said 'No Available Leases' on 19 Dec 2026. 'Clubs Seeking Members' (/hunting-leases/clubs-seeking-members/) is public and lists county, state and club. The scraper keeps the club and county and drops the personal phone numbers and emails. Plain curl gets a Cloudflare 525 error, but Chromium loads the pages."
+    },
+    {
+      "id": "larson-mcgowin",
+      "name": "Larson & McGowin",
+      "url": "https://larsonmcgowin.com/properties/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "public",
+      "category": "forestry-consultant",
+      "scrapable": true,
+      "strategy": "larson",
+      "notes": "Static list of leases with county, acres, term and price ('$X including insurance'). Leased tracts are marked ***LEASED***. New leases usually post in April; email huntinglease@larsonmcgowin.com to get notified. On 19 Dec 2026: Bibb Co. AL, 546 ac, $5,547."
+    },
+    {
+      "id": "american-forest-management",
+      "name": "American Forest Management – Hunters Portal",
+      "url": "https://afmhuntportal.com/HuntersPortal",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "public",
+      "category": "forestry-consultant",
+      "scrapable": true,
+      "strategy": "afm",
+      "notes": "Found by the discovery job's Contors channel during testing; the seed list named AFM but its portal didn't turn up in web searches. Public JSON at /HuntersPortal/Properties/GetData?Page=N (10 per page) with state, county, acres and price. On 19 Dec 2026: 33 properties nationwide, AL included. Login or registration is only needed to lease."
+    },
+    {
+      "id": "huntinglocator",
+      "name": "HuntingLocator",
+      "url": "https://huntinglocator.com/leases/state/alabama",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "marketplace",
+      "scrapable": true,
+      "strategy": "huntinglocator",
+      "notes": "Owner and club classifieds. The state pages (article.property-item) show title, price range and description for free; exact location and contact need Premium. robots.txt sets Crawl-Delay 20, so the scraper waits 20 s between state pages. Plain curl gets a 403; Chromium loads fine. Many posts are stale, so check the season in the text."
+    },
+    {
+      "id": "basecamp",
+      "name": "Base Camp Leasing",
+      "url": "https://www.basecampleasing.com/land/hunting-lease.htm?Show=All",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "marketplace",
+      "scrapable": true,
+      "strategy": "basecamp",
+      "notes": "Nationwide paged list showing price, acres and 'Max Hunters', so $/person can be computed. Paid members see new releases before the public ('New releases Saturday 8 PM ET'). The state filter is not a URL parameter, so the scraper reads pages and keeps AL/GA/SC/TN by the county/state slug. Mostly Midwest farm ground."
+    },
+    {
+      "id": "gon-forum-ga",
+      "name": "GON Forum – Land or Club Available (Georgia only)",
+      "url": "https://forum.gon.com/forums/land-or-club-available-georgia-only.100/",
+      "states": [
+        "GA"
+      ],
+      "type": "forum",
+      "category": "forum",
+      "scrapable": true,
+      "strategy": "gon",
+      "notes": "XenForo forum with public thread lists (102 pages). The RSS feed is behind a Cloudflare challenge, but Chromium loads the HTML list. The scraper reads page 1 (newest threads) and the first post of new threads. GON Classifieds (gon.com/classifieds) hide contact details from non-subscribers."
+    },
+    {
+      "id": "gon-forum-outside",
+      "name": "GON Forum – Land or Club Available (Outside Georgia)",
+      "url": "https://forum.gon.com/forums/land-or-club-available-outside-of-georgia.119/",
+      "states": [
+        "AL",
+        "SC",
+        "TN"
+      ],
+      "type": "forum",
+      "category": "forum",
+      "scrapable": true,
+      "strategy": "gon",
+      "notes": "Same forum, other states (e.g. 'Carolina Moon Hunt Club - 840 acres / 7 members - dues approx $2K', 14 Dec 2026). Threads outside the target states are dropped by state keyword."
+    },
+    {
+      "id": "afoa-leases",
+      "name": "Alabama Forest Owners' Association – Hunting Land Leases",
+      "url": "https://afoa.org/hunt/",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "type": "public",
+      "category": "landowner-coop",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "main, #content, .entry-content, body",
+      "notes": "A short landowner-posted list (about 2 listings). There is no structured format, so the page is fingerprinted and flagged when it changes. Its sister page afoa.org/huntfee/ lists hunters seeking clubs. robots.txt Crawl-delay 3."
+    },
+    {
+      "id": "rms",
+      "name": "Resource Management Service (RMS)",
+      "url": "https://landsales.resourcemgt.com/hunting-recreation/search",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "waitlist",
+      "category": "timo",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "main, body",
+      "notes": "Search page said 'Hunting tracts coming soon' on 19 Dec 2026. Renewals are due 30 June, so open tracts tend to appear in July. There is a waiting list by application. Watched for changes."
+    },
+    {
+      "id": "steed-timber",
+      "name": "Steed Timber Company",
+      "url": "https://www.steedtimber.com/hunting.html",
+      "states": [
+        "AL"
+      ],
+      "type": "waitlist",
+      "category": "timber",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "body",
+      "notes": "Lincoln, AL. 'No Tracts available' on 19 Dec 2026, with an email sign-up for notices. Watched for changes."
+    },
+    {
+      "id": "timberland-resource",
+      "name": "Timberland Resource Services (Russ Falk)",
+      "url": "https://www.timberlandresource.net/huntlease/index.html",
+      "states": [
+        "GA"
+      ],
+      "type": "public",
+      "category": "forestry-consultant",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "body",
+      "notes": "Central GA, mostly Laurens County. A hand-edited page ('Updated 5/12/26'); tracts link to photos and maps. Offers by email or mail. Watched for changes."
+    },
+    {
+      "id": "four-rivers",
+      "name": "Four Rivers Land & Timber",
+      "url": "https://fourriversltc.com/our-land/recreational-leases/",
+      "states": [
+        "GA"
+      ],
+      "type": "waitlist",
+      "category": "timber",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "main, body",
+      "notes": "Over 500,000 acres in north FL and south GA, leased mostly to long-standing clubs with low turnover. Open tracts appear on this page. Watched for changes."
+    },
+    {
+      "id": "alabama-state-lands",
+      "name": "Alabama State Lands Division – Hunting Leases",
+      "url": "https://outdooralabama.com/Sept2025HuntingLeaseBids",
+      "states": [
+        "AL"
+      ],
+      "type": "public",
+      "category": "public-program",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "main, body",
+      "notes": "Five-year leases (2025–2030 cycle). Tracts that got no bid are taken as written bids by email. There is an email list for the program. Watched for changes."
+    },
+    {
+      "id": "alabama-power",
+      "name": "Alabama Power Hunting License Program",
+      "url": "https://apcshorelines.com/recreation/hunting/",
+      "states": [
+        "AL"
+      ],
+      "type": "public",
+      "category": "utility",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "main, body",
+      "notes": "Over 80,000 acres licensed to clubs on 5-year terms, billed yearly. Online bidding runs once a year (2–27 Feb in 2026). Watched for changes."
+    },
+    {
+      "id": "valley-creek",
+      "name": "Valley Creek Land & Timber",
+      "url": "https://valleycreekland.com/",
+      "states": [
+        "AL"
+      ],
+      "type": "public",
+      "category": "timber",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "main, body",
+      "notes": "Bessemer, AL. Has a 'Search For Lease' page and also handles Claw Forestry hunting leases. The /lease-properties/ link redirects to the home page. Watched for changes."
+    },
+    {
+      "id": "frc-hunt-solutions",
+      "name": "Forest Resource Consultants (Hunt Solutions)",
+      "url": "https://frc.us.com/forestry-consulting-services/hunt-lease-administration/",
+      "states": [
+        "AL",
+        "GA",
+        "SC"
+      ],
+      "type": "public",
+      "category": "forestry-consultant",
+      "scrapable": true,
+      "strategy": "watch",
+      "watchSelector": "main, body",
+      "notes": "Runs leases for landowners and posts open tracts with acres and a per-acre rate. Only Mississippi tracts were shown at last check. Watched for changes."
+    },
+    {
+      "id": "hlrbo",
+      "name": "HLRBO (Hunting Lease Rentals By Owner)",
+      "url": "https://www.hlrbo.com/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "marketplace",
+      "scrapable": false,
+      "notes": "Listings are browsable, but a yearly subscription is needed to message owners. No scraper yet; a good first candidate if wanted."
+    },
+    {
+      "id": "outdoor-access",
+      "name": "Outdoor Access",
+      "url": "https://outdooraccess.com/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "marketplace",
+      "scrapable": false,
+      "notes": "Day, season and year access on private land. A JavaScript app with premium tiers. Mostly day hunts, not lease memberships. No scraper."
+    },
+    {
+      "id": "hunting-lease-network",
+      "name": "Hunting Lease Network (Farmers National)",
+      "url": "https://www.huntingleasenetwork.com/",
+      "states": [
+        "TN"
+      ],
+      "type": "waitlist",
+      "category": "marketplace",
+      "scrapable": false,
+      "notes": "Online bidding with insurance included. The state list includes TN but not AL/GA/SC. 'New website coming shortly' on 19 Dec 2026, so wait before building a scraper. Free membership sends new-lease notices."
+    },
+    {
+      "id": "contors",
+      "name": "Contors Lease Listings",
+      "url": "https://contors.com/leases/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "aggregator",
+      "scrapable": false,
+      "notes": "A free directory of about 125 lease companies, updated twice a day; it was the best source map in this research. Not scraped: it re-lists the same primary sources this app already reads, and duplicating it would double-count. Use it by hand for the 'opening next' calendar."
+    },
+    {
+      "id": "superior-pine",
+      "name": "Superior Pine Products",
+      "url": "https://superiorpine.com/land-leases/",
+      "states": [
+        "GA",
+        "AL"
+      ],
+      "type": "waitlist",
+      "category": "timber",
+      "scrapable": false,
+      "notes": "South GA and southeast AL. Call 912-637-5261 or use the contact form; no listings are posted."
+    },
+    {
+      "id": "beasley",
+      "name": "Beasley Group lands",
+      "url": "https://beasleygroup.com/blands.cms",
+      "states": [
+        "GA"
+      ],
+      "type": "waitlist",
+      "category": "timber",
+      "scrapable": false,
+      "notes": "Leases nearly all its land for hunting on 1–5 year terms. Call for availability; nothing is posted."
+    },
+    {
+      "id": "forest-investment-associates",
+      "name": "Forest Investment Associates (FIA)",
+      "url": "https://www.forestinvest.com/hunting-leases/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "waitlist",
+      "category": "timo",
+      "scrapable": false,
+      "notes": "A TIMO with about 83,000 ac in AL. Request form only: give county, state and parcel number."
+    },
+    {
+      "id": "saunders",
+      "name": "Saunders Real Estate – Hunting Lease team",
+      "url": "https://land.saundersrealestate.com/land-services/hunting-lease/",
+      "states": [
+        "GA",
+        "AL"
+      ],
+      "type": "waitlist",
+      "category": "lease-manager",
+      "scrapable": false,
+      "notes": "Manages leases for landowners in FL, GA, AL, AR, LA and MS. Contact form only."
+    },
+    {
+      "id": "delaney",
+      "name": "Delaney Land & Realty",
+      "url": "https://delaneylandandrealty.com/services/#hunting",
+      "states": [
+        "AL"
+      ],
+      "type": "waitlist",
+      "category": "timber",
+      "scrapable": false,
+      "notes": "Mobile, AL. Leases recreational timberland; call 251-460-0910. No listings page (the old /hunting-leases/ link redirects to services)."
+    },
+    {
+      "id": "scotch-land",
+      "name": "Scotch Land Management",
+      "url": "https://www.scotchplywood.com/scotch-land-management/",
+      "states": [
+        "AL"
+      ],
+      "type": "waitlist",
+      "category": "timber",
+      "scrapable": false,
+      "notes": "Bot wall ('Confirm you are human', 403) in headless Chromium. Check by hand."
+    },
+    {
+      "id": "auburn-bids",
+      "name": "Auburn University hunting lease bids",
+      "url": "https://ba.auburn.edu/procurement-and-business-services/",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "type": "public",
+      "category": "public-program",
+      "scrapable": false,
+      "notes": "Sealed bids, one tract at a time, multi-year terms; recent bids closed late Aug to late Oct. Needs a supplier account on the bid portal."
+    },
+    {
+      "id": "ua-lands",
+      "name": "University of Alabama lands – recreational license bids",
+      "url": "https://universitylands.ua.edu/bids/",
+      "states": [
+        "AL"
+      ],
+      "type": "public",
+      "category": "public-program",
+      "scrapable": false,
+      "notes": "Posted bid notices with maps; the 2026 bid opening was 9 July. Good candidate for a 'watch' strategy."
+    },
+    {
+      "id": "mobile-county-bids",
+      "name": "Mobile County Commission bids",
+      "url": "https://www.mobilecountyal.gov/government/bids",
+      "states": [
+        "AL"
+      ],
+      "type": "public",
+      "category": "public-program",
+      "scrapable": false,
+      "notes": "Puts hunting leases on county land out for sealed bid now and then (late January in 2025)."
+    },
+    {
+      "id": "afoa-clubs",
+      "name": "AFOA – Hunting Clubs directory",
+      "url": "https://afoa.org/huntfee/",
+      "states": [
+        "AL"
+      ],
+      "type": "forum",
+      "category": "landowner-coop",
+      "scrapable": false,
+      "notes": "Hunters seeking clubs and clubs listing memberships. Free-form text; check by hand."
+    },
+    {
+      "id": "outdoors-trader",
+      "name": "The Outdoors Trader – Hunting Clubs forum",
+      "url": "https://www.theoutdoorstrader.com/",
+      "states": [
+        "GA",
+        "AL"
+      ],
+      "type": "forum",
+      "category": "forum",
+      "scrapable": false,
+      "notes": "A Georgia club-opening forum with active posts (e.g. Troup Co. 609 ac / 10 members). Cloudflare 'security verification' blocks headless Chromium (403)."
+    },
+    {
+      "id": "leasehunter",
+      "name": "LeaseHunter",
+      "url": "https://www.leasehunter.com/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "marketplace",
+      "scrapable": false,
+      "notes": "Mostly Texas (24 leases site-wide on 19 Dec 2026). Not worth a scraper for the Southeast."
+    },
+    {
+      "id": "huntlease-co",
+      "name": "HuntLease",
+      "url": "https://huntlease.co/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "marketplace",
+      "scrapable": false,
+      "notes": "Owner-direct leases plus public-land tools. Thin Southeast inventory at last check."
+    },
+    {
+      "id": "ahla-leasespotter",
+      "name": "AHLA LeaseSpotter",
+      "url": "https://ahuntinglease.org/leasespotter",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "marketplace",
+      "scrapable": false,
+      "notes": "Lease listings bundled with liability insurance. Low volume."
+    }
+  ]
+}

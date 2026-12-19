@@ -1,0 +1,24 @@
+{
+  "states": { "primary": ["SC", "GA", "AL"], "secondary": ["TN"] },
+  "maxPerPerson": 3000,
+  "strongPerPerson": 2500,
+  "acresPerMemberForEstimate": 100,
+  "alertOnEstimated": true,
+  "keywords": {
+    "boost": [
+      { "label": "QDM", "pattern": "\\bQDM\\b|quality deer management|\\bQDMA\\b", "points": 8 },
+      { "label": "still hunt", "pattern": "still[- ]?hunt", "points": 8 },
+      { "label": "bow", "pattern": "\\bbow(hunt\\w*)?\\b|\\barchery\\b", "points": 6 },
+      { "label": "hardwoods", "pattern": "hard ?woods?", "points": 6 },
+      { "label": "swamp", "pattern": "\\bswamps?\\b", "points": 5 },
+      { "label": "creek bottom", "pattern": "creek ?bottoms?|river ?bottoms?", "points": 6 },
+      { "label": "1 member per 100", "pattern": "\\b1\\s*(member|man|hunter|person)s?\\s*(per|/|every|for each)\\s*100\\b|one\\s+(member|man|hunter)\\s+per\\s+100", "points": 10 }
+    ],
+    "guestsYes": "guests? (are )?(allowed|welcome|ok|permitted)|allow(s|ed)? guests?|guest (privileges|passes?|policy)|bring a guest",
+    "guestsNo": "no guests|guests? (are )?not (allowed|permitted)",
+    "dogOnly": "dog hunt(ing|ers)? only|dogs? only|deer dog club|dog (hunting )?club",
+    "seeking": "^(looking for|wanted|wtb|iso\\b|in search of|seeking (a )?(club|lease|land)|need(ing)? (a )?(club|lease|place))|\\blooking for (a )?(hunting )?(club|lease|land)\\b",
+    "guided": "\\b(outfitters?|guided|guide service|lodge|per hunt|day hunts?|hunts? (will be|are|start at|from) \\$|hunting packages?|all[- ]inclusive|trophy fee|per day)\\b",
+    "expired": "\\b(leased|sold out|expired|no longer available|filled|closed|taken)\\b"
+  }
+}

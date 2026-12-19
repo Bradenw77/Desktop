@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3d2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lease Scout">
+  <title>Lease Scout</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 14h5l-3 6h12l-3-6h5z" fill="currentColor"/></svg>
+      <div>
+        <h1>Lease Scout</h1>
+        <p id="updated" class="muted">Loading…</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- New Matches -->
+    <section id="tab-matches" class="tab" data-tab="matches">
+      <div class="filters">
+        <div class="chips" id="stateChips" role="group" aria-label="State"></div>
+        <div class="row">
+          <label class="range">
+            <span>Max $/person <b id="maxOut">$3,000</b></span>
+            <input id="maxPP" type="range" min="500" max="3000" step="100" value="3000">
+          </label>
+        </div>
+        <div class="row wrap">
+          <div class="chips small" id="kindChips" role="group" aria-label="Type"></div>
+          <label class="toggle"><input type="checkbox" id="showUnknown" checked> Price unknown</label>
+          <select id="sortBy" aria-label="Sort">
+            <option value="newest">Newest + score</option>
+            <option value="score">Best score</option>
+            <option value="price">Lowest $/person</option>
+          </select>
+        </div>
+      </div>
+      <div id="watchBanner"></div>
+      <div id="matchList" class="list"></div>
+      <button id="toggleHidden" class="linkish"></button>
+      <div id="hiddenList" class="list" hidden></div>
+    </section>
+
+    <!-- Saved / Contacted -->
+    <section id="tab-saved" class="tab" data-tab="saved" hidden>
+      <div class="filters">
+        <div class="chips small" id="statusChips" role="group" aria-label="Status"></div>
+        <div class="row wrap actions">
+          <button id="exportBtn">Export</button>
+          <label class="button">Import<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+          <button id="copyBtn">Copy as text</button>
+        </div>
+      </div>
+      <div id="savedList" class="list"></div>
+    </section>
+
+    <!-- Sources & Facebook -->
+    <section id="tab-sources" class="tab" data-tab="sources" hidden>
+      <h2>Facebook lease groups by county</h2>
+      <p class="muted small">One tap opens a Facebook group search for that county. Nothing on Facebook is scraped; you browse and join groups yourself.</p>
+      <div class="chips" id="fbStateChips" role="group" aria-label="Facebook state"></div>
+      <input id="fbSearch" type="search" placeholder="Filter counties…" autocomplete="off">
+      <div id="fbStatewide" class="statewide"></div>
+      <ul id="fbList" class="counties"></ul>
+
+      <h2>Timber portals, waitlists &amp; forums</h2>
+      <div class="chips small" id="srcTypeChips" role="group" aria-label="Source type"></div>
+      <div id="sourceList" class="list"></div>
+    </section>
+  </main>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-go="matches" aria-selected="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg>
+      <span>New Matches</span><i id="badgeMatches"></i>
+    </button>
+    <button role="tab" data-go="saved" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      <span>Saved</span><i id="badgeSaved"></i>
+    </button>
+    <button role="tab" data-go="sources" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z"/></svg>
+      <span>Sources</span>
+    </button>
+  </nav>
+
+  <dialog id="noteDialog">
+    <form method="dialog">
+      <h3 id="noteTitle"></h3>
+      <label>Status
+        <select id="noteStatus"></select>
+      </label>
+      <label>Notes (who you talked to, price, next step)
+        <textarea id="noteText" rows="5"></textarea>
+      </label>
+      <div id="noteLog" class="log"></div>
+      <menu>
+        <button value="remove" id="noteRemove" class="danger">Remove</button>
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

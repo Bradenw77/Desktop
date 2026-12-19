@@ -1,0 +1,104 @@
+name: Daily lease scrape
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC daily (6:17 AM Eastern in winter)
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated source ids to scrape (blank = all)"
+        required: false
+      alert_on_seed:
+        description: "Send alerts even on the very first run"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lease-scout-data
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Scrape
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          ALERT_ON_SEED: ${{ inputs.alert_on_seed && 'true' || 'false' }}
+          DASHBOARD_URL: ${{ format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then
+            node scraper/run.mjs --only="${{ inputs.only }}"
+          else
+            node scraper/run.mjs
+          fi
+
+      - name: Commit new listings (only when something changed)
+        run: |
+          git config user.name "lease-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/listings.json data/watch.json
+          if git diff --cached --quiet; then
+            echo "No new or changed listings; nothing to commit."
+            exit 0
+          fi
+          NEW=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/status.json','utf8')).summary?.new ?? 0)")
+          git commit -m "Lease Scout: ${NEW} new listing(s) $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            git push && break
+            git pull --rebase --strategy-option=theirs || true
+            sleep $((i * 5))
+          done
+
+      - name: Build site
+        run: node scripts/build-site.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: scrape
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

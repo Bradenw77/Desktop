@@ -1,0 +1,69 @@
+name: Weekly source discovery
+
+on:
+  schedule:
+    - cron: "43 13 * * 1"   # Mondays 13:43 UTC
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Max new sources to add"
+        required: false
+        default: "15"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lease-scout-data
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Discover new lease sources
+        env:
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+        run: node scraper/discover.mjs --max="${{ inputs.max || '15' }}"
+
+      - name: Commit appended sources
+        run: |
+          git config user.name "lease-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sources.json
+          if git diff --cached --quiet; then
+            echo "No new sources this week."
+            exit 0
+          fi
+          ADDED=$(git diff --cached -U0 data/sources.json | grep -c '"review": "pending"' || true)
+          git commit -m "Lease Scout discovery: ${ADDED} source(s) to review"
+          for i in 1 2 3 4; do
+            git push && break
+            git pull --rebase || true
+            sleep $((i * 5))
+          done
