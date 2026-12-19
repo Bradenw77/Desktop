@@ -39,7 +39,7 @@ export async function queryAll(url, { where = '1=1', outFields = '*', pageSize }
   const out = [];
   for (let offset = 0; ; offset += size) {
     const j = await getJSON(`${url}/query`, {
-      where, outFields, returnGeometry: 'false', returnCentroid: 'true', outSR: '4326',
+      where, outFields, returnGeometry: 'false', ...(/\/MapServer\//.test(url) ? {} : { returnCentroid: 'true' }), outSR: '4326',
       orderByFields: oid, resultOffset: String(offset), resultRecordCount: String(size), f: 'json',
     });
     for (const f of j.features || []) out.push({ oid: f.attributes[oid], a: f.attributes, c: f.centroid || null });

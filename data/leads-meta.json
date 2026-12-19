@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T16:03:13.199Z",
+ "generated": "2026-12-19T16:32:25.297Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -8,7 +8,7 @@
    "region": "SC Lowcountry / Midlands",
    "parcels": 6501,
    "owners": 4377,
-   "leads": 2266,
+   "leads": 2265,
    "viewer": "https://gis2.orangeburgcounty.org/maps/",
    "note": null,
    "dataDate": "2026-12-17"
@@ -44,7 +44,7 @@
    "region": "SC Lowcountry / Midlands",
    "parcels": 2983,
    "owners": 1807,
-   "leads": 798,
+   "leads": 796,
    "viewer": "https://gisservices.dorchestercounty.net/imap/GISsplash.html",
    "note": null,
    "dataDate": "2026-11-25"
@@ -56,7 +56,7 @@
    "region": "Middle Georgia",
    "parcels": 1567,
    "owners": 791,
-   "leads": 311,
+   "leads": 310,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-08-19"
@@ -80,7 +80,7 @@
    "region": "Middle Georgia",
    "parcels": 1354,
    "owners": 900,
-   "leads": 482,
+   "leads": 481,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TwiggsCountyGA&Layer=Parcels&PageType=Search",
    "note": "Tax assessor data from Aug 2024, owner name only: look up the mailing address on qPublic.",
    "dataDate": "2025-03-20"
@@ -92,7 +92,7 @@
    "region": "Middle Georgia",
    "parcels": 1684,
    "owners": 1193,
-   "leads": 763,
+   "leads": 761,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WilkinsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-10-05"
@@ -132,19 +132,67 @@
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoolyCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2025-03-03"
+  },
+  {
+   "id": "sc-lexington",
+   "name": "Lexington",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 3910,
+   "owners": 3071,
+   "leads": 1082,
+   "viewer": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc",
+   "note": null,
+   "dataDate": null
+  },
+  {
+   "id": "sc-sumter",
+   "name": "Sumter",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 3721,
+   "owners": 1917,
+   "leads": 919,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1154&LayerID=30904&PageTypeID=2&PageID=12532",
+   "note": null,
+   "dataDate": null
+  },
+  {
+   "id": "sc-berkeley",
+   "name": "Berkeley",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 2414,
+   "owners": 1757,
+   "leads": 654,
+   "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html",
+   "note": null,
+   "dataDate": null
+  },
+  {
+   "id": "ga-emanuel",
+   "name": "Emanuel",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 2978,
+   "owners": 2274,
+   "leads": 1325,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EmanuelCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": "2025-09-16"
   }
  ],
  "excluded": {
-  "no owner on record": 7,
-  "over 800 acres": 323,
-  "under 50 acres": 7726,
-  "timber company": 51,
-  "hunting club": 16,
-  "utility": 38,
-  "government": 220,
-  "conservation": 28,
-  "large holder (1,500+ acres)": 276,
-  "church/nonprofit": 94
+  "no owner on record": 10,
+  "over 800 acres": 447,
+  "under 50 acres": 12235,
+  "timber company": 68,
+  "hunting club": 20,
+  "utility": 89,
+  "government": 388,
+  "conservation": 40,
+  "large holder (1,500+ acres)": 378,
+  "church/nonprofit": 150
  },
  "manualCounties": [
   {
@@ -178,16 +226,6 @@
    "name": "Clarendon",
    "state": "SC",
    "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=795&LayerID=11833&PageTypeID=1&PageID=5731"
-  },
-  {
-   "name": "Berkeley",
-   "state": "SC",
-   "url": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html"
-  },
-  {
-   "name": "Lexington",
-   "state": "SC",
-   "url": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc"
   },
   {
    "name": "Jones",
@@ -238,14 +276,44 @@
    "name": "Washington",
    "state": "GA",
    "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WashingtonCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Dodge",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=DodgeCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Wilcox",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WilcoxCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Treutlen",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=TreutlenCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Telfair",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=TelfairCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Montgomery",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=MontgomeryCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Wheeler",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WheelerCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
- "total": 9963,
+ "total": 13936,
  "byType": {
-  "business": 1976,
-  "trust": 620,
-  "individual": 6592,
-  "estate": 775
+  "business": 2821,
+  "trust": 941,
+  "individual": 9058,
+  "estate": 1116
  },
- "strong": 1749
+ "strong": 2329
 }
