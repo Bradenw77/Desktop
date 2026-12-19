@@ -1,0 +1,346 @@
+// Landowners tab: decrypts data/leads.enc.json in the browser, ranks private landowners,
+// drafts letters and tracks outreach. Everything you enter stays in this phone's localStorage.
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PASS_KEY = 'leaseScout.landPass';
+const TRACK_KEY = 'leaseScout.land.v1';
+const UI_KEY = 'leaseScout.landUi.v1';
+const PAGE = 30;
+
+const STATUSES = [
+  ['new', 'Not contacted'], ['queued', 'Letter queued'], ['mailed', 'Letter mailed'], ['talking', 'Talking'],
+  ['interested', 'Interested'], ['deal', 'Deal / lease signed'], ['leased', 'Already leased'], ['no', 'Not interested'],
+];
+const statusLabel = Object.fromEntries(STATUSES);
+const COVER = [
+  ['hardwoods', '#2e7d32'], ['mixed woods', '#558b2f'], ['pines', '#1b5e20'], ['wooded swamp', '#00695c'],
+  ['shrub/cutover', '#9e9d24'], ['marsh', '#4db6ac'], ['grass', '#c0ca33'], ['pasture/hay', '#d4b84a'],
+  ['crops', '#e6a23c'], ['water', '#1e88e5'], ['developed', '#9e9e9e'], ['barren', '#bcaaa4'],
+];
+const TYPES = [['all', 'All owners'], ['business', 'Business/LLC'], ['trust', 'Trust'], ['individual', 'Individual'], ['estate', 'Estate/heirs']];
+
+let leads = null;
+let meta = null;
+let shown = PAGE;
+const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '50-500', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {}, me: {} }; } catch { return { items: {}, me: {} }; } })();
+const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
+const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); };
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); };
+const st = (id) => track.items[id]?.status || 'new';
+
+// ---------- decrypt ----------
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decrypt(box, pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(box.salt), iterations: box.iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.data));
+  const stream = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+
+async function unlock(pass, remember) {
+  $('#unlockMsg').textContent = 'Opening…';
+  try {
+    const [box, m] = await Promise.all([
+      fetch(`data/leads.enc.json?v=${Date.now() >> 16}`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('no landowner data published yet'); return r.json(); }),
+      fetch(`data/leads-meta.json?v=${Date.now() >> 16}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
+    let payload;
+    try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
+    leads = payload.leads; meta = m;
+    if (remember) localStorage.setItem(PASS_KEY, pass); else localStorage.removeItem(PASS_KEY);
+    $('#landLocked').hidden = true; $('#landOpen').hidden = false;
+    $('#unlockMsg').textContent = '';
+    render(); badge();
+  } catch (e) {
+    $('#unlockMsg').textContent = e.message;
+    if (e.message === 'Wrong passphrase') localStorage.removeItem(PASS_KEY);
+  }
+}
+
+// ---------- filtering ----------
+function filtered() {
+  const [lo, hi] = ui.size.split('-').map(Number);
+  return leads.filter((l) => {
+    if (ui.state !== 'ALL' && l.state !== ui.state) return false;
+    if (ui.county !== 'ALL' && l.countyId !== ui.county) return false;
+    if (l.acres < lo || l.acres > hi) return false;
+    if (ui.type !== 'all' && l.ownerType !== ui.type) return false;
+    if (ui.absentee && !(l.absentee === 'far' || l.absentee === 'out of state')) return false;
+    if (ui.woods && !((l.woods ?? 0) >= 50)) return false;
+    if (ui.creek && !l.streams) return false;
+    if (ui.mail && !l.mail) return false;
+    const s = st(l.id);
+    if (ui.status === 'open' && (s === 'no' || s === 'leased')) return false;
+    if (ui.status !== 'open' && ui.status !== 'all' && s !== ui.status) return false;
+    return true;
+  });
+}
+
+function sorted(xs) {
+  const by = {
+    score: (a, b) => b.score - a.score || b.acres - a.acres,
+    acres: (a, b) => b.acres - a.acres,
+    woods: (a, b) => (b.woods ?? -1) - (a.woods ?? -1) || b.score - a.score,
+    far: (a, b) => (b.absentee === 'out of state') - (a.absentee === 'out of state') || (b.distanceMi ?? -1) - (a.distanceMi ?? -1),
+  }[ui.sort];
+  return xs.slice().sort(by);
+}
+
+// ---------- rendering ----------
+const mapsUrl = (c) => `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}&basemap=satellite`;
+const satUrl = (c) => `https://www.google.com/maps/@${c.lat},${c.lon},1200m/data=!3m1!1e3`;
+const topoUrl = (c) => `https://caltopo.com/map.html#ll=${c.lat},${c.lon}&z=15&b=t&o=r&n=0.5`;
+const mailBlock = (l) => {
+  if (!l.mail) return '';
+  const m = l.mail;
+  return [l.owner, l.careOf ? `c/o ${l.careOf}` : '', m.street, [m.city, m.state].filter(Boolean).join(', ') + (m.zip ? ` ${m.zip}` : '')].filter((x) => x && x.trim()).join('\n');
+};
+
+function coverBar(c) {
+  if (!c) return '<div class="sub small muted">Land cover not read yet</div>';
+  const parts = COVER.filter(([k]) => c[k]).map(([k, col]) => [k, col, c[k]]);
+  return `<div class="cover">${parts.map(([k, col, p]) => `<span title="${esc(k)} ${p}%" style="width:${p}%;background:${col}"></span>`).join('')}</div>
+    <div class="cover-key">${parts.filter((p) => p[2] >= 4).map(([k, col, p]) => `<span><b style="background:${col}"></b>${esc(k)} ${p}%</span>`).join('')}</div>`;
+}
+
+function card(l) {
+  const s = st(l.id);
+  const t = track.items[l.id];
+  const tags = [
+    `<span class="tag owner-type">${esc(l.ownerType)}</span>`,
+    ...(l.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`),
+    l.absentee === 'out of state' ? `<span class="tag good">out of state (${esc(l.mail?.state)})</span>` : l.absentee === 'far' ? `<span class="tag good">lives ${l.distanceMi} mi away</span>` : l.absentee === 'local' ? '<span class="tag">lives nearby</span>' : '',
+    l.streams?.names?.length ? `<span class="tag good">${esc(l.streams.names.slice(0, 2).join(', '))}</span>` : l.streams ? '<span class="tag good">stream</span>' : '',
+  ].join('');
+  const where = `${esc(l.county)} Co., ${esc(l.state)} · ${l.acres.toLocaleString('en-US')} ac${l.parcels.length > 1 ? ` in ${l.parcels.length} parcels` : ''}`;
+  const parcelLink = l.parcels.find((p) => p.link)?.link || l.viewer;
+  return `<article class="card${l.score >= 70 ? ' strong' : ''}" data-lid="${esc(l.id)}">
+    <span class="score" title="Lead score">${l.score}</span>
+    <h3>${esc(l.owner)}</h3>
+    <div class="meta">${where}${s !== 'new' ? ` · <span class="status-pill s-${s}">${esc(statusLabel[s])}</span>` : ''}</div>
+    ${coverBar(l.cover)}
+    <div class="tags">${tags}</div>
+    ${l.mail ? `<div class="addr">${esc(mailBlock(l))}</div>` : '<div class="addr muted">No mailing address in this county\'s data: tap County record, search the parcel number, and copy the owner\'s mailing address.</div>'}
+    ${t?.notes ? `<div class="note">${esc(t.notes)}</div>` : ''}
+    <div class="btns">
+      ${l.center ? `<a href="${esc(satUrl(l.center))}" target="_blank" rel="noopener">Satellite</a>` : ''}
+      <a href="${esc(parcelLink)}" target="_blank" rel="noopener">Tax record</a>
+      <button data-land="letter">Letter</button>
+      <button data-land="note">${s === 'new' ? 'Track' : 'Update'}</button>
+    </div>
+    <details class="why"><summary>Why this lead · parcels</summary>
+      ${(l.reasons || []).map(esc).join('<br>')}
+      <br><br>Parcel${l.parcels.length > 1 ? 's' : ''}: ${l.parcels.map((p) => `${esc(p.id)} (${p.acres} ac)${p.lat ? ` <a href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">map</a>` : ''}`).join(' · ')}
+      ${l.center ? `<br><a href="${esc(topoUrl(l.center))}" target="_blank" rel="noopener">Topo map</a>` : ''}
+      ${l.note ? `<br><em>${esc(l.note)}</em>` : ''}
+    </details>
+  </article>`;
+}
+
+function chips(el, items, cur, onPick) {
+  el.innerHTML = items.map(([v, label, n]) => `<button aria-pressed="${v === cur}" data-v="${esc(v)}">${esc(label)}${n != null ? `<i>${n}</i>` : ''}</button>`).join('');
+  el.querySelectorAll('button').forEach((b) => { b.onclick = () => onPick(b.dataset.v); });
+}
+
+function render() {
+  if (!leads) return;
+  const set = (k) => (v) => { ui[k] = v; shown = PAGE; saveUi(); render(); };
+  chips($('#landStateChips'), [['ALL', 'SC + GA'], ['SC', 'South Carolina'], ['GA', 'Middle Georgia']], ui.state, (v) => { ui.state = v; ui.county = 'ALL'; shown = PAGE; saveUi(); render(); });
+  const counties = [...new Map(leads.filter((l) => ui.state === 'ALL' || l.state === ui.state).map((l) => [l.countyId, `${l.county}, ${l.state}`])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  $('#landCounty').innerHTML = `<option value="ALL">All counties</option>` + counties.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join('');
+  $('#landCounty').value = counties.some(([id]) => id === ui.county) ? ui.county : 'ALL';
+  $('#landSize').value = ui.size; $('#landSort').value = ui.sort;
+  $('#landAbsentee').checked = ui.absentee; $('#landWoods').checked = ui.woods; $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail;
+  chips($('#landTypeChips'), TYPES, ui.type, set('type'));
+  const counts = {};
+  for (const l of leads) { const s = st(l.id); counts[s] = (counts[s] || 0) + 1; }
+  chips($('#landStatusChips'), [['open', 'Still open'], ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
+  const list = sorted(filtered());
+  $('#landCount').textContent = `${list.length.toLocaleString('en-US')} landowners match · data from ${meta?.generated ? new Date(meta.generated).toLocaleDateString() : 'county tax maps'}`;
+  $('#landList').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">No landowners match these filters.</div>';
+  $('#landMore').hidden = list.length <= shown;
+  $('#landMore').textContent = `Show more (${(list.length - shown).toLocaleString('en-US')} left)`;
+  const q = Object.values(track.items).filter((i) => i.status === 'queued').length;
+  $('#queueBtn').textContent = q ? `Print ${q} queued letter${q > 1 ? 's' : ''}` : 'Letter queue (empty)';
+  renderAbout();
+}
+
+function renderAbout() {
+  if (!meta) { $('#landAboutBody').innerHTML = ''; return; }
+  const rows = (meta.counties || []).map((c) => `<li><b>${esc(c.name)}, ${esc(c.state)}</b>: ${c.error ? `<span class="muted">couldn't load (${esc(c.error)})</span>` : `${c.leads.toLocaleString('en-US')} owners${c.dataDate ? ` · county data updated ${esc(c.dataDate)}` : ''}`} · <a href="${esc(c.viewer)}" target="_blank" rel="noopener">county map</a>${c.note ? `<br><span class="muted">${esc(c.note)}</span>` : ''}</li>`).join('');
+  const manual = (meta.manualCounties || []).map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}, ${esc(c.state)}</a>${c.note ? ` <span class="muted">(${esc(c.note)})</span>` : ''}</li>`).join('');
+  const ex = Object.entries(meta.excluded || {}).map(([k, v]) => `${esc(k)} ${v.toLocaleString('en-US')}`).join(' · ');
+  $('#landAboutBody').innerHTML = `
+    <p>Owners come from each county's public tax-parcel map. Land cover is USGS NLCD (30 m satellite classification) and streams are USGS NHD. Score = size fit (200–400 ac best) + owner type + how far the owner lives from the land + woods, hardwoods/bottoms and creeks.</p>
+    <p><b>Left out:</b> ${ex}. Timber companies (Weyerhaeuser, Rayonier, etc.) were dropped because they already lease through their own programs; you'll find those in New Matches.</p>
+    <p><b>Can't tell from records:</b> whether land is already leased. The letter asks politely, and you can mark "Already leased".</p>
+    <p><b>Counties in the data</b></p><ul class="about-list">${rows}</ul>
+    <p><b>Nearby counties to check by hand</b> (their tax maps don't allow bulk download): open the county map, turn on satellite, click big wooded tracts and note the owner.</p><ul class="about-list">${manual}</ul>`;
+}
+
+// ---------- letters ----------
+const LETTERS = [['lease', 'Lease hunting rights'], ['permission', 'Ask permission'], ['call', 'Phone script']];
+let letterFor = null, letterKind = 'lease';
+
+function salutation(l) {
+  if (l.ownerType === 'business') return `Dear ${l.owner} owners and managers,`;
+  if (l.ownerType === 'trust') return 'Dear Trustee,';
+  if (l.ownerType === 'estate') return `Dear ${l.owner.replace(/\s+(Estate|Etal|Et Al|Heirs).*$/i, '')} family,`;
+  return 'Dear Landowner,';
+}
+
+function letterText(l, kind) {
+  const me = track.me || {};
+  const name = me.name || '[Your name]';
+  const dad = me.dad || '[your father’s name]';
+  const town = me.town || '[your town]';
+  const contact = [me.phone || '[phone]', me.email].filter(Boolean).join(' · ');
+  const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const parcels = l.parcels.map((p) => p.id).join(', ');
+  const habitat = l.streams?.names?.length ? ` along ${l.streams.names[0]}` : '';
+  const head = `${me.name ? `${me.name}\n` : ''}${me.addr ? `${me.addr}\n` : ''}${contact}\n\n${date}\n\n${mailBlock(l) || l.owner}\n\nRe: Your land in ${l.county} County, ${l.state === 'SC' ? 'South Carolina' : 'Georgia'} (tax parcel ${parcels}, about ${l.acres} acres)\n\n${salutation(l)}\n\n`;
+  const biz = l.ownerType === 'business'
+    ? 'A hunting lease is steady income from land that is otherwise just carrying costs, and it fits fine alongside timber or farm operations. '
+    : '';
+  if (kind === 'call') {
+    return `PHONE SCRIPT — ${l.owner} (${l.county} Co., ${l.acres} ac)\n\n"Hi, ${l.ownerType === 'individual' && l.owner.split(' ').length > 1 ? `is this ${l.owner.split(' ')[1]} ${l.owner.split(' ')[0]}` : `may I speak with whoever handles the land for ${l.owner}`}? My name is ${name}. I'm calling about your land in ${l.county} County${habitat}, about ${l.acres} acres off ${'[road]'}.\n\nMy dad and I are looking for one place the two of us can deer hunt, and I wanted to ask if you'd ever consider leasing the hunting rights. It'd just be the two of us: no club, no dogs. We'd carry liability insurance naming you, pay up front, and keep an eye on the place for you.\n\nIs that something you'd be open to talking about?"\n\nIf yes → ask: Is it leased now? Any rules (gates, timber cutting, seasons)? What would you want per year? Could we walk it?\nIf no → "I understand, thank you for your time. If anything changes, I'd love to hear from you." Leave your number.\n\nNotes:\n`;
+  }
+  if (kind === 'permission') {
+    return `${head}My name is ${name}, and my father ${dad} and I are hunters from ${town}. We noticed your property in ${l.county} County${habitat} and wanted to ask, respectfully, whether you would consider letting the two of us hunt it.\n\nWe'd be just two people, on foot, quiet and careful. We will follow any rules you set, sign a liability release, keep gates closed, pack out everything we bring in, and let you know about trespassers, dumping or storm damage we see. We'd also gladly help with chores like clearing roads, hanging posted signs or fixing fence.\n\nIf you already hunt it or have it leased, I completely understand, and thank you for reading this. If you'd be open to talking, I'd be grateful for a call or a text.\n\n${contact}\n\nThank you,\n\n${name} and ${dad}\n`;
+  }
+  return `${head}My name is ${name}. My father ${dad} and I are lifelong hunters from ${town}, and we are looking for one piece of land the two of us can hunt and help look after for years. Your ${l.acres}-acre property in ${l.county} County${habitat} caught our attention, and I'm writing to ask whether you would consider leasing the hunting rights to us.\n\nWhat we have in mind:\n\n  •  Just the two of us: no club, no crowds, no dogs, and guests only with your OK.\n  •  A yearly lease payment, paid up front, at a price that works for you.\n  •  A simple written lease, plus a hunting-lease liability insurance policy that names you as additional insured, so you carry no risk.\n  •  Your rules on gates, roads, timber work and seasons, and the land left cleaner than we found it.\n  •  Another set of eyes on the property: we'll report trespassing, poaching, dumping, downed fences or storm damage.\n\n${biz}If it's already leased, or you hunt it yourself, I completely understand, and thank you for reading. If you might be open to it, I'd welcome a short phone call or the chance to meet you at the property.\n\n${contact}\n\nThank you for your time,\n\n${name} and ${dad}\n`;
+}
+
+function openLetter(id) {
+  letterFor = leads.find((l) => l.id === id);
+  if (!letterFor) return;
+  if (!track.me?.name) toast('Tip: add your name and phone under "Your info"');
+  $('#letterTitle').textContent = `Letter to ${letterFor.owner}`;
+  const draw = () => {
+    chips($('#letterKind'), LETTERS, letterKind, (v) => { letterKind = v; draw(); });
+    $('#letterText').value = track.items[id]?.letter?.[letterKind] || letterText(letterFor, letterKind);
+  };
+  draw();
+  $('#letterDialog').showModal();
+}
+
+function printLetters(texts) {
+  let area = $('#printArea');
+  if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
+  area.innerHTML = texts.map((t) => `<div class="letter">${esc(t)}</div>`).join('');
+  window.print();
+}
+
+function setStatus(id, status, extra = {}) {
+  const now = new Date().toISOString();
+  const cur = track.items[id] || { id, status: 'new', notes: '', log: [] };
+  const l = leads.find((x) => x.id === id);
+  track.items[id] = { ...cur, ...extra, status, updatedAt: now, log: [...(cur.log || []), { at: now, status }], snapshot: l ? { owner: l.owner, county: l.county, state: l.state, acres: l.acres } : cur.snapshot };
+  saveTrack();
+}
+
+function openNote(id) {
+  const l = leads.find((x) => x.id === id);
+  const t = track.items[id] || {};
+  $('#landNoteTitle').textContent = `${l.owner} · ${l.acres} ac`;
+  $('#landNoteStatus').innerHTML = STATUSES.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
+  $('#landNoteStatus').value = t.status && t.status !== 'new' ? t.status : 'queued';
+  $('#landNoteText').value = t.notes || '';
+  $('#landNoteLog').innerHTML = (t.log || []).map((e) => `${new Date(e.at).toLocaleDateString()} — ${esc(statusLabel[e.status] || e.status)}`).reverse().join('<br>');
+  $('#landNoteDialog').dataset.id = id;
+  $('#landNoteDialog').showModal();
+}
+
+function badge() {
+  const n = Object.values(track.items).filter((i) => ['mailed', 'talking', 'interested'].includes(i.status)).length;
+  const b = $('#badgeLand'); if (b) b.textContent = n || '';
+}
+
+function exportTrack() {
+  const blob = new Blob([JSON.stringify({ ...track, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+  const name = `landowners-${new Date().toISOString().slice(0, 10)}.json`;
+  const file = new File([blob], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'Landowner outreach backup' }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+async function importTrack(f) {
+  try {
+    const inc = JSON.parse(await f.text());
+    if (!inc || typeof inc.items !== 'object') throw new Error('not a landowner export');
+    let n = 0;
+    for (const [id, it] of Object.entries(inc.items)) {
+      const mine = track.items[id];
+      if (!mine || (it.updatedAt || '') > (mine.updatedAt || '')) { track.items[id] = it; n++; }
+    }
+    if (inc.me && !track.me?.name) track.me = inc.me;
+    saveTrack(); render(); toast(`Imported ${n}`);
+  } catch (e) { toast(`Import failed: ${e.message}`); }
+}
+
+// ---------- wiring ----------
+$('#unlockForm').onsubmit = (e) => { e.preventDefault(); unlock($('#passIn').value.trim(), $('#passRemember').checked); };
+$('#landLock').onclick = () => { localStorage.removeItem(PASS_KEY); leads = null; $('#landOpen').hidden = true; $('#landLocked').hidden = false; $('#passIn').value = ''; };
+$('#landMore').onclick = () => { shown += PAGE; render(); };
+$('#landCounty').onchange = (e) => { ui.county = e.target.value; shown = PAGE; saveUi(); render(); };
+$('#landSize').onchange = (e) => { ui.size = e.target.value; shown = PAGE; saveUi(); render(); };
+$('#landSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
+for (const [id, k] of [['#landAbsentee', 'absentee'], ['#landWoods', 'woods'], ['#landCreek', 'creek'], ['#landMail', 'mail']]) {
+  $(id).onchange = (e) => { ui[k] = e.target.checked; shown = PAGE; saveUi(); render(); };
+}
+$('#landList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-land]');
+  if (!b) return;
+  const id = b.closest('[data-lid]').dataset.lid;
+  if (b.dataset.land === 'letter') openLetter(id);
+  if (b.dataset.land === 'note') openNote(id);
+});
+$('#letterCopy').onclick = () => navigator.clipboard.writeText($('#letterText').value).then(() => toast('Copied'), () => toast('Copy failed'));
+$('#letterShare').onclick = () => { if (navigator.share) navigator.share({ title: $('#letterTitle').textContent, text: $('#letterText').value }).catch(() => {}); else toast('Sharing not supported here'); };
+$('#letterPrint').onclick = () => printLetters([$('#letterText').value]);
+$('#letterText').oninput = () => {
+  if (!letterFor) return;
+  const cur = track.items[letterFor.id] || { id: letterFor.id, status: 'new', log: [] };
+  track.items[letterFor.id] = { ...cur, letter: { ...(cur.letter || {}), [letterKind]: $('#letterText').value } };
+  saveTrack();
+};
+$('#letterDialog').addEventListener('close', () => {
+  if (!letterFor) return;
+  const v = $('#letterDialog').returnValue;
+  if (v === 'sent') { setStatus(letterFor.id, 'mailed'); toast('Marked mailed'); }
+  else if (st(letterFor.id) === 'new' && letterKind !== 'call') { setStatus(letterFor.id, 'queued'); toast('Added to letter queue'); }
+  render();
+});
+$('#queueBtn').onclick = () => {
+  const q = Object.values(track.items).filter((i) => i.status === 'queued').map((i) => leads.find((l) => l.id === i.id)).filter(Boolean);
+  if (!q.length) { toast('Tap "Letter" on a landowner to queue it'); return; }
+  printLetters(q.map((l) => track.items[l.id]?.letter?.lease || letterText(l, 'lease')));
+  setTimeout(() => {
+    if (confirm(`Mark ${q.length} queued letter${q.length > 1 ? 's' : ''} as mailed?`)) { q.forEach((l) => setStatus(l.id, 'mailed')); render(); }
+  }, 600);
+};
+$('#meBtn').onclick = () => {
+  const me = track.me || {};
+  for (const k of ['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr']) $(`#me${k}`).value = me[k.toLowerCase()] || '';
+  $('#meDialog').showModal();
+};
+$('#meDialog').addEventListener('close', () => {
+  if ($('#meDialog').returnValue !== 'save') return;
+  track.me = Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()]));
+  saveTrack(); toast('Saved');
+});
+$('#landNoteDialog').addEventListener('close', () => {
+  const d = $('#landNoteDialog');
+  if (d.returnValue !== 'save') return;
+  setStatus(d.dataset.id, $('#landNoteStatus').value, { notes: $('#landNoteText').value.trim() });
+  render();
+});
+$('#landExport').onclick = exportTrack;
+$('#landImport').onchange = (e) => { if (e.target.files[0]) importTrack(e.target.files[0]); e.target.value = ''; };
+
+badge();
+const remembered = localStorage.getItem(PASS_KEY);
+if (remembered) unlock(remembered, true);

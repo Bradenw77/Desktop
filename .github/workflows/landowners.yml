@@ -1,0 +1,74 @@
+name: Landowner leads (monthly)
+
+# Re-pulls county parcel maps, refreshes land cover for new parcels and re-encrypts data/leads.enc.json.
+# Needs the Actions secret LEADS_PASSPHRASE (the same passphrase you type in the Landowners tab).
+# Without it the job does nothing.
+
+on:
+  schedule:
+    - cron: '23 9 3 * *'   # 3rd of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lease-scout-data
+  cancel-in-progress: false
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Build encrypted leads
+        env:
+          LEADS_PASSPHRASE: ${{ secrets.LEADS_PASSPHRASE }}
+        run: node scraper/parcels/run.mjs
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "lease-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/leads.enc.json data/leads-meta.json cache/habitat.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Landowner leads refresh $(date -u +%F)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: leads
+    if: needs.leads.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-site.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

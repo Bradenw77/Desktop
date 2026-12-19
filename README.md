@@ -9,13 +9,19 @@ Everything runs free on **GitHub Actions + GitHub Pages**. The scrapers use Play
   scrape.yml      daily 11:17 UTC: scrape → dedupe → commit if new → alert → deploy dashboard
   discover.yml    Mondays: find new lease sources and append them to data/sources.json for review
   pages.yml       redeploy the dashboard when web/ or data/ is pushed to main
+  landowners.yml  3rd of each month: rebuild the encrypted private-landowner leads
 config/criteria.json   budget, states, keyword boosts and filters (edit freely)
 data/sources.json      every source found in research, with scrapable flag, type and notes
 data/listings.json     deduplicated listings (committed only when something changes)
 data/watch.json        fingerprints of "watch" pages that have no structured listings
 data/counties.json     Census county list used for the Facebook county links
-scraper/               run.mjs (daily), discover.mjs (weekly), sources/*.mjs (one per strategy)
-web/                   static 3-tab dashboard
+config/parcels.json    county parcel layers + field mapping for the landowner finder
+data/leads.enc.json    landowner leads, AES-256-GCM encrypted (owner names never sit in the repo in plain text)
+data/leads-meta.json   counts per county, no names
+cache/habitat.json     land cover + streams per parcel id (so monthly runs only read new parcels)
+scraper/               run.mjs (daily), discover.mjs (weekly), sources/*.mjs (one per strategy),
+                       parcels/ (landowner finder)
+web/                   static 4-tab dashboard
 ```
 
 ## Setup (about 5 minutes)
@@ -58,6 +64,20 @@ Full notes are in `data/sources.json`. In short:
 **Not scraped** (login, waitlist, phone-only, or bot wall): HuntingLocator (removed: posts can't be dated and many are years old), HLRBO, Outdoor Access, Hunting Lease Network, Contors (it re-lists sources this app already reads), Superior Pine, Beasley, FIA, Saunders, Delaney, Scotch Land (bot wall), Auburn/UA/Mobile County bids, AFOA clubs, Outdoors Trader (Cloudflare wall), LeaseHunter, HuntLease, AHLA.
 
 The seed name `wyrecreation.com` now redirects to `recreation.weyerhaeuser.com`. Rayonier's site now also covers PotlatchDeltic land (merged Jan 2026).
+
+## Landowners tab (private land to ask about)
+
+The fourth tab lists **private owners of 50–800 acres** (sized for two hunters; 200–400 ranks highest) in the Orangeburg area and Middle Georgia, so you can write to them about leasing the hunting rights.
+
+* **Where it comes from:** each county's public tax-parcel map (ArcGIS layers the counties publish). Covered now: **Orangeburg, Colleton, Hampton, Dorchester (SC)** and **Macon-Bibb, Houston, Twiggs, Wilkinson, Johnson, Upson, Dooly (GA)**. Counties that only offer qPublic lookups (Calhoun, Bamberg, Barnwell, Allendale, Aiken, Jones, Baldwin, Laurens, Bleckley, Pulaski, Putnam, Monroe, Peach, Crawford, Washington, ...) are linked in the tab for checking by hand: their terms don't allow bulk download.
+* **Left out:** government, utilities and railroads, churches and nonprofits, land trusts, hunting clubs, and the big timber companies (they lease through their own programs, which New Matches already watches). Owners with more than 1,500 acres in a county are left out too.
+* **Each owner is grouped** across their parcels of 20+ acres in the county. The score adds up: size fit, owner type (LLC/business > trust > individual > estate/heirs), how far they live from the land (out-of-state and 60+ mile owners rank higher), woods and hardwood/bottomland share (USGS NLCD land cover), and named creeks or rivers (USGS NHD).
+* **Not knowable from records:** whether it's already leased. The letter asks, and you can mark it.
+* **Outreach:** each card has Satellite, County record, **Letter** (lease request, permission request, or phone script, filled in with the parcel, acres and creek name) and **Track** (status + notes). Tapping Letter puts the owner in the **letter queue**; *Print queued letters* prints them all, one per page, ready for window envelopes. Your name/phone (under *Your info*) and all tracking stay on your phone; use Export/Import to back up.
+* **Privacy:** the repo and Pages site are public, so the leads are encrypted (AES-256-GCM, key from your passphrase via PBKDF2-SHA256, 310k rounds) and decrypted only in your browser. Plain owner names are never committed.
+* **Monthly refresh:** add the Actions secret **`LEADS_PASSPHRASE`** (the same passphrase you type in the tab). The `landowners.yml` job then re-pulls the county maps on the 3rd of each month. Without the secret it skips, and the leads you have stay as they are. To change the passphrase, set the secret to the new one and run the workflow by hand.
+
+Run locally: `LEADS_PASSPHRASE=... node scraper/parcels/run.mjs` (add `--plain /tmp/leads.json` to also write a plain copy **outside** the repo, `--only ga-bibb` to test one county).
 
 ## Adding or approving a source
 

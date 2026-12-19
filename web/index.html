@@ -76,6 +76,64 @@
       <div class="chips small" id="srcTypeChips" role="group" aria-label="Source type"></div>
       <div id="sourceList" class="list"></div>
     </section>
+
+    <!-- Landowners (private land, encrypted) -->
+    <section id="tab-land" class="tab" data-tab="land" hidden>
+      <div id="landLocked" class="filters">
+        <h2 style="margin-top:4px">Private landowners</h2>
+        <p class="small">Private owners of 50–500 acre tracts in the Orangeburg area and Middle Georgia, pulled from public county tax maps and ranked for woods, creeks, owner type and whether they live far from the land. Write to them about hunting rights.</p>
+        <p class="small muted">Owner names and addresses are encrypted on this public site. Enter the passphrase to open them on this phone.</p>
+        <form id="unlockForm" class="row wrap">
+          <input id="passIn" type="password" autocomplete="current-password" placeholder="Passphrase" required style="flex:1;min-width:180px">
+          <button class="primary" type="submit">Unlock</button>
+          <label class="toggle"><input type="checkbox" id="passRemember" checked> Remember on this phone</label>
+        </form>
+        <p id="unlockMsg" class="small"></p>
+      </div>
+
+      <div id="landOpen" hidden>
+        <div class="filters">
+          <div class="chips" id="landStateChips" role="group" aria-label="State"></div>
+          <div class="row wrap">
+            <select id="landCounty" aria-label="County"></select>
+            <select id="landSize" aria-label="Acres">
+              <option value="50-500">50–500 ac</option>
+              <option value="200-400">200–400 ac (ideal)</option>
+              <option value="100-500">100–500 ac</option>
+              <option value="50-800">50–800 ac</option>
+            </select>
+            <select id="landSort" aria-label="Sort">
+              <option value="score">Best lead</option>
+              <option value="acres">Most acres</option>
+              <option value="woods">Most woods</option>
+              <option value="far">Owner farthest away</option>
+            </select>
+          </div>
+          <details class="more" id="landMoreFilters">
+            <summary>More filters</summary>
+            <div class="chips small" id="landTypeChips" role="group" aria-label="Owner type"></div>
+            <div class="row wrap">
+              <label class="toggle"><input type="checkbox" id="landAbsentee"> Owner 60+ mi away</label>
+              <label class="toggle"><input type="checkbox" id="landWoods"> Half+ woods</label>
+              <label class="toggle"><input type="checkbox" id="landCreek"> Creek/river</label>
+              <label class="toggle"><input type="checkbox" id="landMail" checked> Has address</label>
+            </div>
+            <div class="chips small" id="landStatusChips" role="group" aria-label="Outreach status" style="margin-top:8px"></div>
+            <div class="btns">
+              <button id="meBtn">Your info</button>
+              <button id="landExport">Export</button>
+              <label class="button">Import<input id="landImport" type="file" accept="application/json,.json" hidden></label>
+            </div>
+          </details>
+          <div class="btns"><button id="queueBtn" class="primary">Letter queue</button></div>
+        </div>
+        <p id="landCount" class="small muted"></p>
+        <div id="landList" class="list"></div>
+        <button id="landMore" class="linkish" hidden>Show more</button>
+        <details class="why" id="landAbout"><summary>Where this comes from · counties to check by hand</summary><div id="landAboutBody"></div></details>
+        <button id="landLock" class="linkish">Lock</button>
+      </div>
+    </section>
   </main>
 
   <nav class="tabs" role="tablist">
@@ -86,6 +144,10 @@
     <button role="tab" data-go="saved" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
       <span>Saved</span><i id="badgeSaved"></i>
+    </button>
+    <button role="tab" data-go="land" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M3 20h18L14 7l-3 5-2-3z"/></svg>
+      <span>Landowners</span><i id="badgeLand"></i>
     </button>
     <button role="tab" data-go="sources" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z"/></svg>
@@ -111,7 +173,54 @@
     </form>
   </dialog>
 
+
+  <dialog id="letterDialog" class="wide">
+    <form method="dialog">
+      <h3 id="letterTitle">Letter</h3>
+      <div class="chips small" id="letterKind" role="group" aria-label="Letter type"></div>
+      <textarea id="letterText" rows="16"></textarea>
+      <menu>
+        <button type="button" id="letterCopy">Copy</button>
+        <button type="button" id="letterShare">Share</button>
+        <button type="button" id="letterPrint">Print</button>
+        <button value="sent" class="primary">Mark mailed</button>
+        <button value="cancel">Close</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="meDialog">
+    <form method="dialog">
+      <h3>Your info for letters</h3>
+      <p class="small muted">Stays on this phone only.</p>
+      <label>Your name <input id="meName" autocomplete="name"></label>
+      <label>Your father's name <input id="meDad"></label>
+      <label>Hometown (city, state) <input id="meTown"></label>
+      <label>Phone <input id="mePhone" type="tel" autocomplete="tel"></label>
+      <label>Email <input id="meEmail" type="email" autocomplete="email"></label>
+      <label>Mailing address (for the letter header) <textarea id="meAddr" rows="2"></textarea></label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="landNoteDialog">
+    <form method="dialog">
+      <h3 id="landNoteTitle"></h3>
+      <label>Status <select id="landNoteStatus"></select></label>
+      <label>Notes (what they said, price, next step) <textarea id="landNoteText" rows="5"></textarea></label>
+      <div id="landNoteLog" class="log"></div>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="app.js" type="module"></script>
+  <script src="landowners.js" type="module"></script>
 </body>
 </html>

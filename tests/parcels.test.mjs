@@ -1,0 +1,79 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { classifyOwner, parseCityStateZip, zip5, titleCase } from '../scraper/parcels/owners.mjs';
+import { encryptJSON, decryptJSON } from '../scraper/parcels/crypto.mjs';
+import { scoreLead, absenteeBand } from '../scraper/parcels/score.mjs';
+import { combineCover, woodsPct } from '../scraper/parcels/habitat.mjs';
+import { locate, miles } from '../scraper/parcels/geo.mjs';
+import { readFileSync } from 'node:fs';
+
+const cfg = JSON.parse(readFileSync(new URL('../config/parcels.json', import.meta.url)));
+
+test('owner classes', () => {
+  const t = (n) => classifyOwner(n).type;
+  assert.equal(t('CORBIN FAMILY FARM LLC'), 'business');
+  assert.equal(t('GORDON LOGGING CO'), 'business');
+  assert.equal(t('SMITH BERTIE J SR & SARAH B CO-TRUSTEES'), 'trust');
+  assert.equal(t('HARRIET L HUTTO REVOCABLE TRUST'), 'trust');
+  assert.equal(t('ALTMAN A E HEIRS'), 'estate');
+  assert.equal(t('FURTICK REGINALD'), 'individual');
+  assert.equal(t('DUKE JOHN'), 'individual');
+  assert.equal(t('POWER MARY'), 'individual');
+});
+
+test('excluded owners', () => {
+  const x = (n) => classifyOwner(n).exclude;
+  assert.equal(x('ORANGEBURG COUNTY'), 'government');
+  assert.equal(x('SOUTH CAROLINA DEPT OF NATURAL RESOURCES'), 'government');
+  assert.equal(x('UNITED STATES OF AMERICA'), 'government');
+  assert.equal(x('WEYERHAEUSER COMPANY'), 'timber company');
+  assert.equal(x('RAYONIER FOREST RESOURCES LP'), 'timber company');
+  assert.equal(x('EDISTO HUNT CLUB INC'), 'hunting club');
+  assert.equal(x('DUKE ENERGY CAROLINAS LLC'), 'utility');
+  assert.equal(x('MT PISGAH BAPTIST CHURCH'), 'church/nonprofit');
+  assert.equal(x('LOWCOUNTRY LAND TRUST INC'), 'conservation');
+  assert.equal(x('JONES TIMBER CO'), undefined);
+});
+
+test('mailing address parts', () => {
+  assert.deepEqual(parseCityStateZip('SUMMERVILLE SC 294842005'), { city: 'SUMMERVILLE', state: 'SC', zip: '29484' });
+  assert.deepEqual(parseCityStateZip('LURAY SC'), { city: 'LURAY', state: 'SC', zip: '' });
+  assert.deepEqual(parseCityStateZip('Macon, GA 31210-1234'), { city: 'MACON', state: 'GA', zip: '31210' });
+  assert.equal(zip5('30022-5211      '), '30022');
+  assert.equal(titleCase('MCDONALD JOHN LLC'), 'McDonald John LLC');
+});
+
+test('distance from mailing ZIP / city', () => {
+  const orangeburg = locate({ zip: '29115' });
+  const atlanta = locate({ city: 'Atlanta', state: 'GA' });
+  assert.ok(orangeburg && atlanta);
+  const d = miles(orangeburg, atlanta);
+  assert.ok(d > 200 && d < 260, `got ${d}`);
+  assert.equal(absenteeBand(5, false), 'local');
+  assert.equal(absenteeBand(90, false), 'far');
+  assert.equal(absenteeBand(20, true), 'out of state');
+});
+
+test('encryption round trip and wrong passphrase', () => {
+  const obj = { leads: [{ owner: 'Test Owner', acres: 250 }] };
+  const box = encryptJSON(obj, 'correct-horse-battery-staple');
+  assert.ok(!box.data.includes('Test Owner'));
+  assert.deepEqual(decryptJSON(box, 'correct-horse-battery-staple'), obj);
+  assert.throws(() => decryptJSON(box, 'wrong-passphrase-here'));
+  assert.throws(() => encryptJSON(obj, 'short'));
+});
+
+test('cover combine + woods', () => {
+  const c = combineCover([{ cover: { pines: 100 }, acres: 100 }, { cover: { crops: 100 }, acres: 100 }]);
+  assert.deepEqual(c, { pines: 50, crops: 50 });
+  assert.equal(woodsPct({ hardwoods: 20, 'wooded swamp': 30, crops: 50 }), 50);
+});
+
+test('lead score prefers ideal-size absentee business with woods and a creek', () => {
+  const base = { ownerType: 'individual', tags: [], absentee: 'local', acres: 60, cover: { crops: 90, developed: 10 }, streams: null, mail: { state: 'SC' } };
+  const good = { ownerType: 'business', tags: [], absentee: 'out of state', distanceMi: 300, acres: 300, cover: { hardwoods: 40, pines: 30, 'wooded swamp': 20, crops: 10 }, streams: { count: 2, names: ['Cow Castle Creek'] }, mail: { state: 'NC' } };
+  const a = scoreLead(base, cfg), b = scoreLead(good, cfg);
+  assert.ok(b.score > a.score + 40, `${b.score} vs ${a.score}`);
+  assert.ok(b.score <= 100);
+  assert.ok(b.reasons.some((r) => /Cow Castle Creek/.test(r)));
+});

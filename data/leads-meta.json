@@ -1,0 +1,251 @@
+{
+ "generated": "2026-12-19T14:33:49.648Z",
+ "counties": [
+  {
+   "id": "sc-orangeburg",
+   "name": "Orangeburg",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 6501,
+   "owners": 4377,
+   "leads": 2266,
+   "viewer": "https://gis2.orangeburgcounty.org/maps/",
+   "note": null,
+   "dataDate": "2026-12-17"
+  },
+  {
+   "id": "sc-colleton",
+   "name": "Colleton",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 6110,
+   "owners": 3838,
+   "leads": 2053,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1046&LayerID=23500&PageTypeID=1&PageID=9797",
+   "note": null,
+   "dataDate": "2026-11-23"
+  },
+  {
+   "id": "sc-hampton",
+   "name": "Hampton",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 14871,
+   "owners": 1502,
+   "leads": 877,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671",
+   "note": "County layer last refreshed 2022: confirm the owner on the county site before writing.",
+   "dataDate": "2022-09-15"
+  },
+  {
+   "id": "sc-dorchester",
+   "name": "Dorchester",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 2983,
+   "owners": 1807,
+   "leads": 798,
+   "viewer": "https://gisservices.dorchestercounty.net/imap/GISsplash.html",
+   "note": null,
+   "dataDate": "2026-11-25"
+  },
+  {
+   "id": "ga-bibb",
+   "name": "Macon-Bibb",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 1567,
+   "owners": 791,
+   "leads": 311,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": "2026-08-19"
+  },
+  {
+   "id": "ga-houston",
+   "name": "Houston",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 1512,
+   "owners": 863,
+   "leads": 406,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=HoustonCountyGA&Layer=Parcels&PageType=Search",
+   "note": "This layer has the owner's name but not their mailing address: look it up on the county's qPublic page.",
+   "dataDate": "2025-03-20"
+  },
+  {
+   "id": "ga-twiggs",
+   "name": "Twiggs",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 1354,
+   "owners": 900,
+   "leads": 482,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TwiggsCountyGA&Layer=Parcels&PageType=Search",
+   "note": "Tax assessor data from Aug 2024, owner name only: look up the mailing address on qPublic.",
+   "dataDate": "2025-03-20"
+  },
+  {
+   "id": "ga-wilkinson",
+   "name": "Wilkinson",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 1684,
+   "owners": 1193,
+   "leads": 763,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WilkinsonCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": "2026-10-05"
+  },
+  {
+   "id": "ga-johnson",
+   "name": "Johnson",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 1666,
+   "owners": 1245,
+   "leads": 768,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=JohnsonCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": "2026-10-05"
+  },
+  {
+   "id": "ga-upson",
+   "name": "Upson",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 1555,
+   "owners": 1213,
+   "leads": 566,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": "2026-12-18"
+  },
+  {
+   "id": "ga-dooly",
+   "name": "Dooly",
+   "state": "GA",
+   "region": "Middle Georgia",
+   "parcels": 1835,
+   "owners": 1013,
+   "leads": 673,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoolyCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": "2025-03-03"
+  }
+ ],
+ "excluded": {
+  "no owner on record": 7,
+  "over 800 acres": 323,
+  "under 50 acres": 7726,
+  "timber company": 51,
+  "hunting club": 16,
+  "utility": 38,
+  "government": 220,
+  "conservation": 28,
+  "large holder (1,500+ acres)": 276,
+  "church/nonprofit": 94
+ },
+ "manualCounties": [
+  {
+   "name": "Calhoun",
+   "state": "SC",
+   "url": "https://gis.aecomonline.net/Calhounparcel/"
+  },
+  {
+   "name": "Bamberg",
+   "state": "SC",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652",
+   "note": "free login"
+  },
+  {
+   "name": "Barnwell",
+   "state": "SC",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643"
+  },
+  {
+   "name": "Allendale",
+   "state": "SC",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=900&LayerID=17022&PageTypeID=1&PageID=7656",
+   "note": "free login"
+  },
+  {
+   "name": "Aiken",
+   "state": "SC",
+   "url": "https://beacon.schneidercorp.com/Application.aspx?AppID=844&LayerID=15264&PageTypeID=1&PageID=6876"
+  },
+  {
+   "name": "Clarendon",
+   "state": "SC",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=795&LayerID=11833&PageTypeID=1&PageID=5731"
+  },
+  {
+   "name": "Berkeley",
+   "state": "SC",
+   "url": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html"
+  },
+  {
+   "name": "Lexington",
+   "state": "SC",
+   "url": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc"
+  },
+  {
+   "name": "Jones",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=JonesCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Baldwin",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=BaldwinCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Laurens",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=LaurensCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Bleckley",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=BleckleyCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Pulaski",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=PulaskiCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Putnam",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=PutnamCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Monroe",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=MonroeCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Peach",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=PeachCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Crawford",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=CrawfordCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "name": "Washington",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WashingtonCountyGA&Layer=Parcels&PageType=Search"
+  }
+ ],
+ "total": 9963,
+ "byType": {
+  "business": 1976,
+  "trust": 620,
+  "individual": 6592,
+  "estate": 775
+ },
+ "strong": 1651
+}
