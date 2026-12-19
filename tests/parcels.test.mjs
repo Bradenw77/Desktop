@@ -104,3 +104,11 @@ test('mixed hardwoods/fields/cutover outranks solid planted pine', () => {
   assert.ok(pine.reasons.some((r) => /planted pine/.test(r)));
   assert.ok(mix.reasons.some((r) => /ag fields/.test(r)) && mix.reasons.some((r) => /clear-cut/.test(r)));
 });
+
+test('woods with some ag beats mostly open ag fields', () => {
+  const base = { ownerType: 'business', tags: [], absentee: 'far', distanceMi: 100, acres: 300, streams: null, mail: { state: 'SC' }, access: { type: 'road', roads: [] } };
+  const open = scoreLead({ ...base, cover: { crops: 70, 'pasture/hay': 15, hardwoods: 15 } }, cfg);
+  const edge = scoreLead({ ...base, cover: { crops: 20, hardwoods: 50, 'mixed woods': 20, 'shrub/cutover': 10 } }, cfg);
+  assert.ok(edge.score > open.score + 10, `${edge.score} vs ${open.score}`);
+  assert.ok(open.reasons.some((r) => /little cover/.test(r)));
+});

@@ -26,7 +26,7 @@ let places = [];
 let nearPt = null; // [lat, lon, name] of the town typed in 'Near a town'
 let meta = null;
 let shown = PAGE;
-const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '50-500', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '50-500', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {}, me: {} }; } catch { return { items: {}, me: {} }; } })();
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
 const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); };
@@ -97,11 +97,11 @@ const mix = (c) => {
   const g = (k) => c[k] || 0;
   return { pines: g('pines'), hard: g('hardwoods') + g('mixed woods') + g('wooded swamp'), fields: g('crops') + g('pasture/hay'), cut: g('shrub/cutover') + g('grass') };
 };
-const WANTS = [['hard', 'Hardwoods/bottoms 20%+', (m) => m.hard >= 20], ['fields', 'Ag fields 10%+', (m) => m.fields >= 10], ['cut', 'Clear-cuts 10%+', (m) => m.cut >= 10]];
+const WANTS = [['hard', 'Hardwoods/bottoms 20%+', (m) => m.hard >= 20], ['fields', 'Some ag fields/plots', (m) => m.fields >= 5], ['cut', 'Clear-cuts 10%+', (m) => m.cut >= 10]];
 const habitatFit = (l) => {
   const m = mix(l.cover);
   if (!m) return -1;
-  return Math.min(m.hard, 50) + (m.fields >= 10 && m.fields <= 60 ? 20 : m.fields > 60 ? 5 : m.fields) + Math.min(m.cut, 25) - Math.max(0, m.pines - 40) * 1.5 - (l.cover.developed || 0);
+  return Math.min(m.hard, 50) + (m.fields >= 5 && m.fields <= 35 ? 20 : m.fields > 35 && m.fields <= 50 ? 12 : m.fields > 50 ? -(m.fields - 50) : m.fields * 2) + Math.min(m.cut, 25) - Math.max(0, m.pines - 40) * 1.5 - (l.cover.developed || 0);
 };
 
 function filtered() {
@@ -118,6 +118,7 @@ function filtered() {
     if (ui.road && l.access?.type !== 'road') return false;
     const m = mix(l.cover);
     if (ui.pines < 100 && (!m || m.pines > ui.pines)) return false;
+    if (ui.ag < 100 && (!m || m.fields > ui.ag)) return false;
     for (const w of ui.want) { const t = WANTS.find(([k]) => k === w); if (t && (!m || !t[2](m))) return false; }
     if (nearPt && !(l._d != null && l._d <= ui.radius)) return false;
     const s = st(l.id);
@@ -208,6 +209,7 @@ function render() {
   $('#landSize').value = ui.size; $('#landSort').value = ui.sort;
   $('#landAbsentee').checked = ui.absentee; $('#landWoods').checked = ui.woods; $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail; $('#landRoad').checked = ui.road;
   $('#landPines').value = String(ui.pines);
+  $('#landAg').value = String(ui.ag);
   chips($('#landWantChips'), [['any', 'Any cover'], ...WANTS.map(([k, n]) => [k, n])], ui.want.length ? null : 'any', (v) => {
     ui.want = v === 'any' ? [] : ui.want.includes(v) ? ui.want.filter((x) => x !== v) : [...ui.want, v];
     shown = PAGE; saveUi(); render();
@@ -351,6 +353,7 @@ let nearT;
 $('#landNear').oninput = (e) => { clearTimeout(nearT); nearT = setTimeout(() => { ui.near = e.target.value; if (ui.near && ui.sort === 'score') ui.sort = 'near'; shown = PAGE; saveUi(); resolveNear(); render(); }, 250); };
 $('#landRadius').onchange = (e) => { ui.radius = +e.target.value; shown = PAGE; saveUi(); resolveNear(); render(); };
 $('#landPines').onchange = (e) => { ui.pines = +e.target.value; shown = PAGE; saveUi(); render(); };
+$('#landAg').onchange = (e) => { ui.ag = +e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landSize').onchange = (e) => { ui.size = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
 for (const [id, k] of [['#landAbsentee', 'absentee'], ['#landWoods', 'woods'], ['#landCreek', 'creek'], ['#landMail', 'mail'], ['#landRoad', 'road']]) {

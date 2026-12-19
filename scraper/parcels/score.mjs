@@ -49,8 +49,11 @@ export function scoreLead(lead, cfg) {
   const h = habitatMix(c);
   if (h) {
     let hp = Math.min(h.hard, 50) / 5; // up to 10 for hardwoods, mixed woods and wooded swamp
-    if (h.fields >= 10 && h.fields <= 60) { hp += 5; reasons.push(`${h.fields}% ag fields`); }
-    else if (h.fields > 60) { hp += 1; reasons.push(`mostly fields (${h.fields}%)`); }
+    // Deer bed in cover and feed on edges: a few fields or plots next to woods is best; mostly open ag has little cover.
+    if (h.fields >= 5 && h.fields <= 35) { hp += 5; reasons.push(`${h.fields}% ag fields: food next to cover`); }
+    else if (h.fields > 35 && h.fields <= 50) { hp += 3; reasons.push(`${h.fields}% ag fields`); }
+    else if (h.fields > 50 && h.fields <= 70) { hp -= 3; reasons.push(`mostly ag fields (${h.fields}%): limited cover`); }
+    else if (h.fields > 70) { hp -= 8; reasons.push(`almost all ag fields (${h.fields}%): little cover`); }
     if (h.cut >= 10) { hp += 3; reasons.push(`${h.cut}% clear-cut/young growth`); }
     if (h.pines > 50) { hp -= ((h.pines - 50) / 50) * 10; reasons.push(`${h.pines}% planted pine`); }
     if (h.hard >= 20) reasons.push(`${h.hard}% hardwoods/bottoms`);

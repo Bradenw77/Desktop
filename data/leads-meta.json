@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T17:15:13.083Z",
+ "generated": "2026-12-19T17:35:46.714Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -315,5 +315,5 @@
   "individual": 9058,
   "estate": 1116
  },
- "strong": 1352
+ "strong": 1343
 }
