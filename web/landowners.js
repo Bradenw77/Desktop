@@ -342,5 +342,13 @@ $('#landExport').onclick = exportTrack;
 $('#landImport').onchange = (e) => { if (e.target.files[0]) importTrack(e.target.files[0]); e.target.value = ''; };
 
 badge();
+// A bookmarked link like .../#land=PASSPHRASE opens the tab already unlocked. The part after # never
+// leaves the phone (browsers don't send it to the server); it is saved locally and removed from the address bar.
+const fromLink = new URLSearchParams(location.hash.slice(1)).get('land');
+if (fromLink) {
+  localStorage.setItem(PASS_KEY, fromLink);
+  history.replaceState(null, '', location.pathname + location.search);
+  document.querySelector('[data-go=land]')?.click();
+}
 const remembered = localStorage.getItem(PASS_KEY);
 if (remembered) unlock(remembered, true);
