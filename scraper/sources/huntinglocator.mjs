@@ -5,6 +5,7 @@ import { STATE_NAMES } from '../lib/normalize.mjs';
 export async function scrape({ context, wanted, log }) {
   const page = await context.newPage();
   const out = [];
+  const failed = []; // states whose page failed or came back empty: their stored listings must not be marked gone
   try {
     for (const [i, st] of wanted.entries()) {
       if (i > 0) await sleep(20_000);
@@ -16,6 +17,7 @@ export async function scrape({ context, wanted, log }) {
           await sleep(30_000);
           await goto(page, url, { waitUntil: 'domcontentloaded', settle: 3000 });
         }
+        if (!(await page.locator('article.property-item').count())) failed.push(st);
         const items = await page.$$eval('article.property-item', (as) => as.map((a) => ({
           href: a.querySelector('a.property-link, a[href*="/leases/details/"]')?.href,
           title: a.querySelector('.property-title h3, h3')?.innerText?.trim(),
@@ -40,11 +42,14 @@ export async function scrape({ context, wanted, log }) {
           });
         }
       } catch (e) {
+        failed.push(st);
         log(`  huntinglocator ${st}: ${e.message.split('\n')[0]}`);
       }
     }
   } finally {
     await page.close();
   }
+  if (failed.length) log(`  huntinglocator: incomplete for ${failed.join(', ')}; keeping their stored listings`);
+  out.incompleteStates = failed;
   return out;
 }

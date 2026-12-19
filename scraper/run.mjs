@@ -63,6 +63,7 @@ async function main() {
   const status = { runAt: nowIso, sources: {} };
   const fresh = new Map(); // id → normalized listing
   const okSources = new Set();
+  const incomplete = new Map(); // source id → states it could not read this run
   const pageChanges = [];
   const { browser, context } = await launch();
 
@@ -84,6 +85,7 @@ async function main() {
           log(`✓ ${source.id}: watched${prev && prev.hash !== res.watch.hash ? ' — CHANGED' : ''}`);
         } else {
           const rows = (res || []).map(makeListing).filter((l) => l.state && l.title);
+          if (res?.incompleteStates?.length) incomplete.set(source.id, new Set(res.incompleteStates));
           for (const l of rows) fresh.set(l.id, l);
           okSources.add(source.id);
           status.sources[source.id] = { ok: true, count: rows.length, ms: Date.now() - t0 };
@@ -119,6 +121,7 @@ async function main() {
   // nothing at all is more likely a flaky page load than a sell-out, so its listings are kept (and expire by term).
   const freshBySource = new Set([...fresh.values()].map((l) => l.source));
   for (const [id, l] of known) {
+    if (incomplete.get(l.source)?.has(l.state)) continue;
     if (l.active && okSources.has(l.source) && freshBySource.has(l.source) && !fresh.has(id)) {
       known.set(id, { ...l, active: false, goneAt: nowIso });
       changed = true;
