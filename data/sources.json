@@ -149,9 +149,9 @@
       ],
       "type": "aggregator",
       "category": "marketplace",
-      "scrapable": true,
-      "strategy": "huntinglocator",
-      "notes": "Owner and club classifieds. The state pages (article.property-item) show title, price range and description for free; exact location and contact need Premium. robots.txt sets Crawl-Delay 20, so the scraper waits 20 s between state pages. Plain curl gets a 403; Chromium loads fine. Many posts are stale, so check the season in the text."
+      "scrapable": false,
+      "notes": "Removed 19 Dec 2026 at the user's request: posts can't be dated (no posted date on cards or detail pages, and every <lastmod> in its sitemap is empty), and many listings are years old. It also blocks GitHub Actions runners. Kept here only as a link; 'rejected' keeps the discovery job from re-adding it.",
+      "rejected": true
     },
     {
       "id": "basecamp",

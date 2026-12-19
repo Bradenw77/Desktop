@@ -50,12 +50,12 @@ Full notes are in `data/sources.json`. In short:
 | American Forest Management | public JSON (found by the discovery job's Contors channel) |
 | Westervelt Wildlife Services | Available Leases + Clubs Seeking Members |
 | Larson & McGowin | lease list (posts in April) |
-| HuntingLocator, Base Camp Leasing | marketplace cards (Base Camp gives max hunters, so $/person is real) |
+| Base Camp Leasing | marketplace cards with max hunters, so $/person is real |
 | GON Forum (GA + outside GA) | newest threads and first posts |
 
 **Watched for changes** (no structured listings, so the page is fingerprinted and flagged when it changes): AFOA leases, RMS, Steed Timber, Timberland Resource Services, Four Rivers, Alabama State Lands, Alabama Power, Valley Creek, FRC Hunt Solutions.
 
-**Not scraped** (login, waitlist, phone-only, or bot wall): HLRBO, Outdoor Access, Hunting Lease Network, Contors (it re-lists sources this app already reads), Superior Pine, Beasley, FIA, Saunders, Delaney, Scotch Land (bot wall), Auburn/UA/Mobile County bids, AFOA clubs, Outdoors Trader (Cloudflare wall), LeaseHunter, HuntLease, AHLA.
+**Not scraped** (login, waitlist, phone-only, or bot wall): HuntingLocator (removed: posts can't be dated and many are years old), HLRBO, Outdoor Access, Hunting Lease Network, Contors (it re-lists sources this app already reads), Superior Pine, Beasley, FIA, Saunders, Delaney, Scotch Land (bot wall), Auburn/UA/Mobile County bids, AFOA clubs, Outdoors Trader (Cloudflare wall), LeaseHunter, HuntLease, AHLA.
 
 The seed name `wyrecreation.com` now redirects to `recreation.weyerhaeuser.com`. Rayonier's site now also covers PotlatchDeltic land (merged Jan 2026).
 
@@ -81,4 +81,4 @@ Saved / Contacted lives in your phone's `localStorage`. **Export** saves a JSON 
 
 ## Good manners
 
-One request at a time, delays between pages, HuntingLocator's `Crawl-Delay: 20` honored, and robots.txt checked for every scraped site. No Facebook scraping: the Sources tab only builds Facebook group-search links for each of the 367 counties. Contact names, phones and emails on club boards are dropped, and the dashboard links back to the source page instead.
+One request at a time, delays between pages, and robots.txt checked for every scraped site. No Facebook scraping: the Sources tab only builds Facebook group-search links for each of the 367 counties. Contact names, phones and emails on club boards are dropped, and the dashboard links back to the source page instead.
