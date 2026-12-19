@@ -39,11 +39,15 @@ async function decrypt(box, pass) {
   return JSON.parse(await new Response(stream).text());
 }
 
+// Phones auto-capitalize, add spaces or turn "-" into a dash; passphrases are lowercase words joined by "-".
+const normPass = (p) => String(p || '').trim().toLowerCase().replace(/[\s\u2010-\u2015_]+/g, '-');
+
 async function unlock(pass, remember) {
+  pass = normPass(pass);
   $('#unlockMsg').textContent = 'Opening…';
   try {
     const [box, m] = await Promise.all([
-      fetch(`data/leads.enc.json?v=${Date.now() >> 16}`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('no landowner data published yet'); return r.json(); }),
+      fetch(`data/leads.enc.json?v=${Date.now()}`, { cache: 'reload' }).then((r) => { if (!r.ok) throw new Error('no landowner data published yet'); return r.json(); }),
       fetch(`data/leads-meta.json?v=${Date.now() >> 16}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     let payload;
