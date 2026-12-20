@@ -19,7 +19,7 @@ const COVER = [
   ['crops', '#e6a23c'], ['water', '#1e88e5'], ['developed', '#9e9e9e'], ['barren', '#bcaaa4'],
 ];
 const COVER_LABEL = { pines: 'planted pine', grass: 'grass/clear-cut', 'shrub/cutover': 'young growth/cutover', 'pasture/hay': 'pasture', crops: 'ag fields' };
-const TYPES = [['all', 'All owners'], ['business', 'Business/LLC'], ['trust', 'Trust'], ['individual', 'Individual'], ['estate', 'Estate/heirs']];
+const TYPES = [['all', 'All owners'], ['farm', 'Farms'], ['business', 'Business/LLC'], ['trust', 'Trust'], ['individual', 'Individual'], ['estate', 'Estate/heirs']];
 
 let leads = null;
 let noMailCounties = new Set();
@@ -107,13 +107,15 @@ const habitatFit = (l) => {
   return Math.min(m.hard, 50) + (m.fields >= 5 && m.fields <= 35 ? 20 : m.fields > 35 && m.fields <= 50 ? 12 : m.fields > 50 ? -(m.fields - 50) : m.fields * 2) + Math.min(m.cut, 25) - Math.max(0, m.pines - 40) * 1.5 - (l.cover.developed || 0);
 };
 
+// A farmer: "Farm(s)/Ranch/Dairy" in the owner name, or a tract that is at least 30% crop or pasture fields.
+const isFarm = (l) => (l.tags || []).includes('farm') || (l.cover ? (l.cover.crops || 0) + (l.cover['pasture/hay'] || 0) >= 30 : false);
 function filtered() {
   const [lo, hi] = ui.size.split('-').map(Number);
   return leads.filter((l) => {
     if (ui.state !== 'ALL' && l.state !== ui.state) return false;
     if (ui.county !== 'ALL' && l.countyId !== ui.county) return false;
     if (l.acres < lo || l.acres > hi) return false;
-    if (ui.type !== 'all' && l.ownerType !== ui.type) return false;
+    if (ui.type === 'farm') { if (!isFarm(l)) return false; } else if (ui.type !== 'all' && l.ownerType !== ui.type) return false;
     if (ui.absentee && !(l.absentee === 'far' || l.absentee === 'out of state')) return false;
     if (ui.woods && !((l.woods ?? 0) >= 50)) return false;
     if (ui.creek && !l.streams) return false;
@@ -411,6 +413,41 @@ $('#landNoteDialog').addEventListener('close', () => {
   render();
 });
 $('#landExport').onclick = exportTrack;
+
+// ---------- mail-service CSV ----------
+// One row per queued letter for an online print-and-mail service (Lob, PostGrid, Thanks.io and similar):
+// upload it, match the columns, and use {{letter}} as the whole letter body. Built on this phone only.
+const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+export function mailCsv() {
+  const q = Object.values(track.items).filter((i) => i.status === 'queued').map((i) => leads?.find((l) => l.id === i.id)).filter((l) => l && l.mail);
+  const head = ['name', 'address_line1', 'address_line2', 'city', 'state', 'zip', 'county', 'parcel', 'acres', 'letter'];
+  const rows = q.map((l) => {
+    const text = track.items[l.id]?.letter?.lease || letterText(l, 'lease');
+    // Services print their own address block and date, so start the body at the greeting.
+    const body = text.slice(Math.max(0, text.indexOf(salutation(l))));
+    return [l.owner, l.careOf ? `c/o ${l.careOf}` : l.mail.street, l.careOf ? l.mail.street : '', l.mail.city, l.mail.state, l.mail.zip, l.county, l.parcels.map((p) => p.id).join(' '), l.acres, body];
+  });
+  return { count: q.length, skipped: Object.values(track.items).filter((i) => i.status === 'queued').length - q.length, csv: [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') };
+}
+function downloadMailCsv() {
+  if (!leads) { toast('Unlock Landowners first'); document.querySelector('[data-go=land]')?.click(); return; }
+  const { count, skipped, csv } = mailCsv();
+  if (!count) { toast('No queued letters with a mailing address yet. Tap "Letter" on landowners to queue them.'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `letters-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast(`${count} letter${count > 1 ? 's' : ''} exported${skipped ? ` · ${skipped} skipped (no address)` : ''}`);
+}
+$('#mailCsvBtn').onclick = downloadMailCsv;
+window.addEventListener('network:mailcsv', downloadMailCsv);
+// The Network tab's "Farm owners near Olar" button.
+window.addEventListener('network:farms', (e) => {
+  Object.assign(ui, { type: 'farm', near: e.detail?.near || 'Olar, SC', radius: e.detail?.radius || 15, sort: 'near', status: 'open', county: 'ALL', state: 'ALL', size: '50-500', ag: 100, mail: false, want: [] });
+  shown = PAGE; saveUi();
+  document.querySelector('[data-go=land]')?.click();
+  if (leads) { resolveNear(); render(); } else toast('Enter the passphrase to see farm owners');
+});
 $('#landImport').onchange = (e) => { if (e.target.files[0]) importTrack(e.target.files[0]); e.target.value = ''; };
 
 badge();

@@ -1,0 +1,56 @@
+{
+  "updated": "2026-12-20",
+  "area": "Olar & Denmark, SC (Bamberg and Barnwell counties)",
+  "note": "Business and public-office listings only, gathered from web directories and agency sites in December 2026. Numbers can change: if one is wrong, use the map link. Nothing here is a private person's home number.",
+  "contacts": [
+    { "group": "office", "name": "Clemson Extension – Barnwell County office", "phone": "803-259-7141", "address": "34 Pechmann St, Barnwell, SC 29812", "hours": "Mon–Fri 8–12 and 1–4:30", "source": "Clemson Extension listing", "why": "Agents know the farmers and landowners in the county and run landowner meetings." },
+    { "group": "office", "name": "Clemson Extension – Bamberg County office", "phone": "803-245-2661", "address": "847 Calhoun St, Bamberg, SC", "source": "Clemson Extension listing", "why": "Same as Barnwell; ask who handles forestry and wildlife." },
+    { "group": "office", "name": "Janet Steele – Clemson forestry & wildlife agent (covers Bamberg and Barnwell)", "phone": "803-874-2354", "source": "Clemson Extension listing", "why": "Works directly with timber and wildlife landowners: the single best person to ask who might lease." },
+    { "group": "office", "name": "USDA Farm Service Agency – Bamberg", "phone": "803-245-4311", "address": "3828 Main Hwy, Bamberg, SC", "source": "USDA office listing", "why": "Every farmer in the county comes through here. Staff can't give out names, but many offices keep a bulletin board." },
+    { "group": "office", "name": "USDA Farm Service Agency – Barnwell", "phone": "803-259-7143", "address": "100 Fuldner Rd, Barnwell, SC", "source": "USDA office listing", "why": "Same as Bamberg: ask about the bulletin board." },
+    { "group": "office", "name": "SC Farm Link (SC Dept. of Agriculture)", "phone": "803-734-2210", "email": "farmlink@scda.sc.gov", "url": "https://agriculture.sc.gov/sc-farm-link", "source": "agriculture.sc.gov/sc-farm-link", "why": "State program that matches landowners with people looking for land. Its 2026 landowner map lists counties with acreage available." },
+    { "group": "office", "name": "SC Forestry Commission – headquarters", "phone": "803-896-8800", "address": "5500 Broad River Rd, Columbia, SC", "source": "third-party directory listing", "why": "Ask for the project forester who covers Bamberg and Barnwell. Foresters write management plans for private tracts." },
+    { "group": "office", "name": "Bamberg County delinquent tax office", "phone": "803-245-3005", "address": "1234 North St, Bamberg, SC", "source": "county listing", "why": "Runs the yearly tax sale (early December)." },
+    { "group": "forester", "name": "Pritchard, Salley & Associates (consulting foresters)", "address": "Orangeburg, SC", "source": "web listing", "why": "Consulting foresters manage timber for absentee owners and often arrange the hunting lease too." },
+    { "group": "processor", "name": "Palmetto Pride Deer Processing", "phone": "803-584-3337", "address": "4243 Barnwell Hwy, Allendale, SC", "source": "Yellow Pages", "why": "Processors see every hunter and club in the area all season." },
+    { "group": "processor", "name": "Skinning Shed Deer Processing", "phone": "803-682-1294", "address": "Cope, SC", "source": "web directory", "why": "Close to Denmark; ask about clubs with openings." },
+    { "group": "processor", "name": "Fat Boys Deer Processing", "phone": "803-564-3661", "address": "361 Walker Rd, Salley, SC", "source": "web directory", "why": "Ask about clubs with openings." },
+    { "group": "taxidermy", "name": "New Life Taxidermy", "address": "71 Bazzle Rd, Ehrhardt, SC 29081", "source": "BBB listing", "why": "Taxidermists know which properties grow good deer and who owns them." },
+    { "group": "store", "name": "Tractor Supply – Denmark", "address": "18104 Heritage Hwy, Denmark, SC", "source": "store listing", "why": "Feed stores have a bulletin board; ask to pin your card." },
+    { "group": "store", "name": "Tractor Supply – Barnwell", "address": "Barnwell, SC", "source": "store listing", "why": "Bulletin board for your card." },
+    { "group": "store", "name": "Congaree Feed & Seed", "address": "16477 Heritage Hwy, Denmark, SC", "source": "web directory (address unconfirmed)", "why": "Local feed and seed store: farmers and food-plot hunters shop here." },
+    { "group": "store", "name": "Sharp and Sharp Certified Seed Co.", "address": "187 Seed Place, Allendale, SC", "source": "web directory", "why": "Seed dealer for row-crop farmers in the area." },
+    { "group": "shop", "name": "Priesters Outdoor Store", "address": "1752 SC-64, Barnwell, SC", "source": "web directory", "why": "Local outdoor store: ask the counter who has a club with openings." },
+    { "group": "shop", "name": "Waynes Woods and Water", "address": "3754 Bamberg Rd, Orangeburg, SC", "source": "web directory", "why": "Gun shop and gunsmith on the Bamberg road." },
+    { "group": "shop", "name": "Paul's Gun & Reel Shop", "address": "Burke Rd, Orangeburg, SC", "source": "web directory", "why": "Local gun shop." },
+    { "group": "club", "name": "Ducks Unlimited – SC regional director (Hollis Lumpkin)", "phone": "803-609-5111", "source": "Ducks Unlimited listing", "why": "Ask which DU chapter banquets are closest to Bamberg/Barnwell and their dates." },
+    { "group": "club", "name": "NWTF Zach Farmer chapter (Orangeburg) – Tyler Reeves", "phone": "706-871-6495", "source": "NWTF chapter listing", "why": "Chapter contact; ask the 2027 banquet date." }
+  ],
+  "events": [
+    { "when": "February (yearly)", "name": "NWTF chapter banquets: Aiken County (Aiken Shrine Club) and Turkey Creek (Barnwell National Guard Armory)", "note": "Both have held February banquets in past years. 2027 dates not posted yet.", "search": "NWTF banquet 2027 Barnwell OR Aiken South Carolina" },
+    { "when": "Spring (yearly)", "name": "NWTF Zach Farmer chapter banquet (Orangeburg)", "note": "Call the chapter contact on the Call list for the date.", "search": "NWTF Zach Farmer chapter banquet Orangeburg 2027" },
+    { "when": "Winter–spring", "name": "Ducks Unlimited banquets near Bamberg, Barnwell, Orangeburg and Walterboro", "note": "The ACE Basin chapter's first banquet was Dec 11, 2026 in Walterboro, so expect it again next winter.", "search": "Ducks Unlimited banquet 2027 Orangeburg OR Barnwell OR Bamberg OR Walterboro" },
+    { "when": "Through the year", "name": "SC Wildlife Federation chapter banquets", "note": "Tickets are sold online; check for a chapter near you.", "search": "South Carolina Wildlife Federation banquet 2027" },
+    { "when": "Through the year", "name": "National Deer Association branch events in South Carolina", "note": "Small crowds of serious deer hunters and landowners.", "search": "National Deer Association South Carolina branch banquet 2027" },
+    { "when": "Early December (yearly)", "name": "Bamberg County delinquent tax sale", "note": "Land changes hands here; new owners may want a hunting tenant. The 2025 sale was Dec 8 at 10 am.", "search": "Bamberg County SC delinquent tax sale" }
+  ],
+  "papers": [
+    { "name": "SC Market Bulletin (SC Dept. of Agriculture)", "how": "Free ad, twice a month, read by farmers statewide. It has a \"Want land to lease\" section and hunters use it. Submit online at agriculture.sc.gov/market-bulletin, by email to marketbulletin@scda.sc.gov (subject \"Market Bulletin ad\"), or by mail to PO Box 11280, Columbia, SC 29211. Deadline is noon Tuesday the week before each issue (1st and 3rd Thursday). They need your name, full address with county, and phone (address isn't printed). Check agriculture.sc.gov/market-bulletin-policies first: ads have to be about South Carolina, and agents or businesses can't post.", "url": "https://agriculture.sc.gov/market-bulletin/" },
+    { "name": "The People-Sentinel (Barnwell weekly)", "phone": "803-259-3501", "how": "Call and ask for a classified ad in \"Wanted\". The number is from one of the paper's published notices.", "search": "Barnwell People-Sentinel classifieds" },
+    { "name": "The Times and Democrat (Orangeburg daily)", "phone": "866-735-4407", "how": "Main line from a directory listing; ask for classifieds. Covers Orangeburg, Bamberg and Calhoun.", "url": "https://thetandd.com/" },
+    { "name": "Bamberg (Advertizer-Herald)", "how": "The Bamberg paper stopped printing in 2020. Use the Market Bulletin and Facebook instead." }
+  ],
+  "posts": [
+    { "name": "Facebook: South Carolina hunting lease groups", "url": "https://www.facebook.com/search/groups/?q=south%20carolina%20hunting%20lease", "how": "Join 3–5 active groups (look for posts this week). Read the rules, then post the Facebook ad." },
+    { "name": "Facebook: Bamberg / Barnwell / Denmark community groups", "url": "https://www.facebook.com/search/groups/?q=Bamberg%20County%20SC", "how": "Local buy-sell and community groups. Landowners who never use hunting sites are here. Use the short post." },
+    { "name": "Facebook Marketplace", "url": "https://www.facebook.com/marketplace/", "how": "Not for wanted ads, but search \"hunting lease\" and \"hunting land\" near Denmark weekly." },
+    { "name": "GON Forum – Land or Club wanted", "url": "https://forum.gon.com/", "how": "Free account. Post in the land/club wanted section; mention South Carolina in the title." },
+    { "name": "SC Market Bulletin", "url": "https://agriculture.sc.gov/market-bulletin/", "how": "Free. Use the Market Bulletin ad draft below (short, all the details in about 20 words)." },
+    { "name": "Craigslist – Augusta and Charleston", "url": "https://augusta.craigslist.org/", "how": "Post a free \"wanted\" ad under For Sale → Wanted. Augusta's area reaches Barnwell and Aiken." }
+  ],
+  "mail": [
+    { "name": "Lob", "url": "https://www.lob.com/", "how": "Upload the CSV as a letter campaign, use {{letter}} as the body." },
+    { "name": "PostGrid", "url": "https://www.postgrid.com/", "how": "Upload contacts from the CSV and use a letter template with the letter column." },
+    { "name": "Thanks.io", "url": "https://www.thanks.io/", "how": "Mails real handwritten-style letters and notecards; upload the CSV as a mailing list. Good for a personal touch." }
+  ]
+}

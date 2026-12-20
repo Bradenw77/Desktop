@@ -136,7 +136,7 @@ details.why summary { cursor: pointer; }
   background: var(--card); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom); height: calc(var(--nav-h) + env(safe-area-inset-bottom));
 }
-.tabs button { flex: 1; border: 0; border-radius: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: .75rem; color: var(--muted); position: relative; }
+.tabs button { flex: 1; border: 0; border-radius: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: .68rem; min-width: 0; padding: 0 1px; white-space: nowrap; color: var(--muted); position: relative; }
 .tabs svg { width: 24px; height: 24px; fill: currentColor; }
 .tabs button[aria-selected=true] { color: var(--green-2); font-weight: 700; }
 .tabs i { position: absolute; top: 6px; left: 50%; margin-left: 8px; font-style: normal; font-size: .68rem; background: #d84315; color: #fff; border-radius: 999px; padding: 0 6px; min-width: 18px; line-height: 18px; }
@@ -204,3 +204,13 @@ dialog menu { flex-wrap: wrap; } dialog menu button { flex: 1 1 auto; }
 .sale-photo { float: right; width: 108px; height: 81px; object-fit: cover; border-radius: 8px; margin: 0 0 6px 10px; background: #ddd; }
 .card.sale .btns { clear: both; align-items: center; }
 .card.sale .btns a.primary { background: var(--green-2, #4c7a34); color: #fff; border-color: transparent; }
+/* Network tab */
+.card .script { white-space: pre-wrap; font: .88rem/1.45 inherit; font-family: inherit; background: var(--chip); padding: 8px 10px; border-radius: 10px; margin: 8px 0; }
+.card textarea { width: 100%; }
+.card .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+@media print {
+  .letter.flyer { font: 20pt/1.4 Arial, sans-serif; text-align: center; padding: .5in; }
+  .tabs-tear { display: flex; margin-top: .4in; border-top: 1px dashed #000; }
+  .tabs-tear span { flex: 1; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10pt; border-left: 1px dashed #000; padding: 6px 2px; height: 2in; text-align: left; }
+}
+#netDraft { font: inherit; font-size: .92rem; line-height: 1.45; padding: 8px; border-radius: 10px; border: 1px solid var(--line); }
