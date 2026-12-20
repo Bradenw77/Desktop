@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T11:25:36.408Z",
+  "updated": "2026-12-20T16:12:46.892Z",
   "listings": [
     {
       "id": "gon-forum-outside:1092084",
@@ -18,7 +18,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-12-13. Posted 2026-12-13. Hey Folks - Carolina Moon (CMHC) is gonna be looking for 2 members for 2027. Tractor or equipment owners MAY get moved to the front of the line. Bare details: * 840 acres in 6 tracts - all close to each other (247, 181, 260, 62, 45, 45) * 120 acres / member - * Memberships run 1 Jan to 31 Dec. * 2 bucks per member and addl does * Limited family harvest counts toward any totals * Limited guest days - after the rut * Lowcountry of SC / Bamberg County - tracts are just west of Denmark * Privately owned * 15 year club * Planted p",
+      "text": "Posted 2026-12-13. Posted 2026-12-13. Posted 2026-12-13. Hey Folks - Carolina Moon (CMHC) is gonna be looking for 2 members for 2027. Tractor or equipment owners MAY get moved to the front of the line. Bare details: * 840 acres in 6 tracts - all close to each other (247, 181, 260, 62, 45, 45) * 120 acres / member - * Memberships run 1 Jan to 31 Dec. * 2 bucks per member and addl does * Limited family harvest counts toward any totals * Limited guest days - after the rut * Lowcountry of SC / Bamberg County - tracts are just west of Denmark * Privately owned * 15 ye",
       "score": {
         "score": 90,
         "perPersonEffective": 2000,
@@ -29,7 +29,7 @@
         ],
         "reasons": [
           "+10 SC (primary)",
-          "+22 \u2264 $2500/person",
+          "+22 ≤ $2500/person",
           "+8 120 ac/member"
         ],
         "dogOnly": false,
@@ -47,7 +47,7 @@
       "id": "basecamp:8123",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Colbert County, AL \u2013 190 ac (Base Camp #8123)",
+      "title": "Colbert County, AL – 190 ac (Base Camp #8123)",
       "url": "https://www.basecampleasing.com/8123/Colbert-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Colbert",
@@ -55,7 +55,7 @@
       "total": 3775,
       "members": 4,
       "perPerson": 943.75,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -69,7 +69,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+26 \u2264 $2500/person"
+          "+26 ≤ $2500/person"
         ],
         "dogOnly": false,
         "expired": false,
@@ -86,7 +86,7 @@
       "id": "jpm-natural-capital:TB-5421",
       "source": "jpm-natural-capital",
       "kind": "lease",
-      "title": "RLU TB-5421 \u2013 Tuscaloosa-AL",
+      "title": "RLU TB-5421 – Tuscaloosa-AL",
       "url": "https://www.cglease.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Tuscaloosa",
@@ -108,8 +108,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+29 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+29 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -139,7 +139,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-10-03. Posted 2026-10-03. 500 Acres 1500 each 2 spots available PM for details",
+      "text": "Posted 2026-10-03. Posted 2026-10-03. Posted 2026-10-03. 500 Acres 1500 each 2 spots available PM for details",
       "score": {
         "score": 84,
         "perPersonEffective": 1500,
@@ -148,7 +148,7 @@
         "tags": [],
         "reasons": [
           "+10 GA (primary)",
-          "+24 \u2264 $2500/person"
+          "+24 ≤ $2500/person"
         ],
         "dogOnly": false,
         "expired": false,
@@ -165,7 +165,7 @@
       "id": "legacy-wildlife:AL-CHA-178",
       "source": "legacy-wildlife",
       "kind": "lease",
-      "title": "RLU AL-CHA-178 \u2013 Randolph County, AL",
+      "title": "RLU AL-CHA-178 – Randolph County, AL",
       "url": "https://huntingleases.legacywildlife.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Randolph",
@@ -187,8 +187,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+28 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+28 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -205,7 +205,7 @@
       "id": "basecamp:11903",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Weakley County, TN \u2013 140 ac (Base Camp #11903)",
+      "title": "Weakley County, TN – 140 ac (Base Camp #11903)",
       "url": "https://www.basecampleasing.com/11903/Weakley-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Weakley",
@@ -213,7 +213,7 @@
       "total": 2400,
       "members": 3,
       "perPerson": 800,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -229,7 +229,7 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+27 \u2264 $2500/person",
+          "+27 ≤ $2500/person",
           "+6 hardwoods"
         ],
         "dogOnly": false,
@@ -247,7 +247,7 @@
       "id": "green-diamond:BH-10133",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10133 \u2013 Jefferson County, AL",
+      "title": "RLU BH-10133 – Jefferson County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Jefferson",
@@ -269,8 +269,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+27 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+27 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -287,7 +287,7 @@
       "id": "green-diamond:BS-10184",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BS-10184 \u2013 Russell County, AL",
+      "title": "RLU BS-10184 – Russell County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Russell",
@@ -309,8 +309,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+27 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+27 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -327,7 +327,7 @@
       "id": "westervelt:club-SHELBY, AL-Back Track Hunting Club",
       "source": "westervelt",
       "kind": "club",
-      "title": "Back Track Hunting Club seeking members \u2013 SHELBY, AL",
+      "title": "Back Track Hunting Club seeking members – SHELBY, AL",
       "url": "https://westerveltwildlife.com/hunting-leases/clubs-seeking-members/",
       "state": "AL",
       "county": "Shelby",
@@ -340,7 +340,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "we are add 1400 aces this year we will have 4434 aces and going to need some 7 members the membership will be $2000 with 25 members and 4434 aces in shelby and Bibb county\u2019s we need 4 members",
+      "text": "we are add 1400 aces this year we will have 4434 aces and going to need some 7 members the membership will be $2000 with 25 members and 4434 aces in shelby and Bibb county’s we need 4 members",
       "score": {
         "score": 82,
         "perPersonEffective": 2000,
@@ -349,7 +349,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+22 \u2264 $2500/person"
+          "+22 ≤ $2500/person"
         ],
         "dogOnly": false,
         "expired": false,
@@ -366,7 +366,7 @@
       "id": "american-forest-management:55048",
       "source": "american-forest-management",
       "kind": "lease",
-      "title": "AFM property 55048 \u2013 Jefferson Co., AL",
+      "title": "AFM property 55048 – Jefferson Co., AL",
       "url": "https://afmhuntportal.com/HuntersPortal",
       "state": "AL",
       "county": "Jefferson",
@@ -388,8 +388,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+27 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+27 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -406,7 +406,7 @@
       "id": "green-diamond:BH-10100",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10100 \u2013 Jefferson County, AL",
+      "title": "RLU BH-10100 – Jefferson County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Jefferson",
@@ -428,8 +428,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+26 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+26 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -446,7 +446,7 @@
       "id": "premier-tir:402120101",
       "source": "premier-tir",
       "kind": "lease",
-      "title": "RLU 402120101 \u2013 Tallapoosa County, AL",
+      "title": "RLU 402120101 – Tallapoosa County, AL",
       "url": "https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Tallapoosa",
@@ -468,8 +468,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+26 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+26 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -486,7 +486,7 @@
       "id": "larson-mcgowin:old-brook-timber-management-approximately-546-03-acres-in-bibb-county-alabama",
       "source": "larson-mcgowin",
       "kind": "lease",
-      "title": "Old Brook Timber Management \u2013 Approximately 546.03 acres in",
+      "title": "Old Brook Timber Management – Approximately 546.03 acres in",
       "url": "https://larsonmcgowin.com/properties/old-brook-timber-management-approximately-546-03-acres-in-bibb-county-alabama/",
       "state": "AL",
       "county": "Bibb",
@@ -499,7 +499,7 @@
       "priceNote": null,
       "tract": true,
       "status": "available",
-      "text": "Old Brook Timber Management \u2013 Approximately 546.03 acres in Bibb County, Alabama Bibb County, Alabama 546.03 Acres May 1, 2026 thru April 30, 2027 $10.16/Acre including insurance MORE INFORMATION",
+      "text": "Old Brook Timber Management – Approximately 546.03 acres in Bibb County, Alabama Bibb County, Alabama 546.03 Acres May 1, 2026 thru April 30, 2027 $10.16/Acre including insurance MORE INFORMATION",
       "score": {
         "score": 81,
         "perPersonEffective": 1109.53,
@@ -508,8 +508,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+26 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+26 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -526,7 +526,7 @@
       "id": "green-diamond:BH-10091",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10091 \u2013 Tuscaloosa County, AL",
+      "title": "RLU BH-10091 – Tuscaloosa County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Tuscaloosa",
@@ -548,8 +548,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+25 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+25 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -566,7 +566,7 @@
       "id": "green-diamond:DM-10057",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU DM-10057 \u2013 Escambia County, AL",
+      "title": "RLU DM-10057 – Escambia County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Escambia",
@@ -588,8 +588,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+25 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+25 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -606,7 +606,7 @@
       "id": "green-diamond:BH-10035",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10035 \u2013 Jefferson County, AL",
+      "title": "RLU BH-10035 – Jefferson County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Jefferson",
@@ -628,8 +628,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+24 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+24 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -646,7 +646,7 @@
       "id": "green-diamond:BH-10069",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10069 \u2013 Jefferson County, AL",
+      "title": "RLU BH-10069 – Jefferson County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Jefferson",
@@ -668,8 +668,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+24 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+24 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -686,7 +686,7 @@
       "id": "green-diamond:BH-10130",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10130 \u2013 Jefferson County, AL",
+      "title": "RLU BH-10130 – Jefferson County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Jefferson",
@@ -708,8 +708,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+24 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+24 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -726,7 +726,7 @@
       "id": "basecamp:12697",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 65 ac (Base Camp #12697)",
+      "title": "Lawrence County, TN – 65 ac (Base Camp #12697)",
       "url": "https://www.basecampleasing.com/12697/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -734,7 +734,7 @@
       "total": 700,
       "members": 2,
       "perPerson": 350,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -750,8 +750,8 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+29 \u2264 $2500/person",
-          "\u22126 crowded: 33 ac/member",
+          "+29 ≤ $2500/person",
+          "−6 crowded: 33 ac/member",
           "+6 bow"
         ],
         "dogOnly": false,
@@ -769,7 +769,7 @@
       "id": "basecamp:12110",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Putnam County, TN \u2013 405 ac (Base Camp #12110)",
+      "title": "Putnam County, TN – 405 ac (Base Camp #12110)",
       "url": "https://www.basecampleasing.com/12110/Putnam-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Putnam",
@@ -777,7 +777,7 @@
       "total": 10390,
       "members": 6,
       "perPerson": 1731.67,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -793,7 +793,7 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+23 \u2264 $2500/person",
+          "+23 ≤ $2500/person",
           "+6 hardwoods"
         ],
         "dogOnly": false,
@@ -811,7 +811,7 @@
       "id": "premier-tir:402200102",
       "source": "premier-tir",
       "kind": "lease",
-      "title": "RLU 402200102 \u2013 Randolph County, GA",
+      "title": "RLU 402200102 – Randolph County, GA",
       "url": "https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx",
       "state": "GA",
       "county": "Randolph",
@@ -833,8 +833,8 @@
         "tags": [],
         "reasons": [
           "+10 GA (primary)",
-          "+22 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+22 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -851,7 +851,7 @@
       "id": "basecamp:13107",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Scott County, TN \u2013 50 ac (Base Camp #13107)",
+      "title": "Scott County, TN – 50 ac (Base Camp #13107)",
       "url": "https://www.basecampleasing.com/13107/Scott-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Scott",
@@ -859,7 +859,7 @@
       "total": 1750,
       "members": 2,
       "perPerson": 875,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -875,8 +875,8 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+27 \u2264 $2500/person",
-          "\u22126 crowded: 25 ac/member",
+          "+27 ≤ $2500/person",
+          "−6 crowded: 25 ac/member",
           "+6 hardwoods"
         ],
         "dogOnly": false,
@@ -894,7 +894,7 @@
       "id": "green-diamond:BH-10115",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10115 \u2013 Tuscaloosa County, AL",
+      "title": "RLU BH-10115 – Tuscaloosa County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Tuscaloosa",
@@ -916,8 +916,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+21 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+21 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -934,7 +934,7 @@
       "id": "green-diamond:BH-10137",
       "source": "green-diamond",
       "kind": "lease",
-      "title": "RLU BH-10137 \u2013 Jefferson County, AL",
+      "title": "RLU BH-10137 – Jefferson County, AL",
       "url": "https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx",
       "state": "AL",
       "county": "Jefferson",
@@ -956,8 +956,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "+21 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+21 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -974,7 +974,7 @@
       "id": "basecamp:12368",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Fentress County, TN \u2013 244 ac (Base Camp #12368)",
+      "title": "Fentress County, TN – 244 ac (Base Camp #12368)",
       "url": "https://www.basecampleasing.com/12368/Fentress-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Fentress",
@@ -982,7 +982,7 @@
       "total": 6405,
       "members": 6,
       "perPerson": 1067.5,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -996,7 +996,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+26 \u2264 $2500/person"
+          "+26 ≤ $2500/person"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1013,7 +1013,7 @@
       "id": "basecamp:12523",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Jackson County, TN \u2013 792 ac (Base Camp #12523)",
+      "title": "Jackson County, TN – 792 ac (Base Camp #12523)",
       "url": "https://www.basecampleasing.com/12523/Jackson-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Jackson",
@@ -1021,7 +1021,7 @@
       "total": 20790,
       "members": 15,
       "perPerson": 1386,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1035,7 +1035,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+24 \u2264 $2500/person"
+          "+24 ≤ $2500/person"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1052,7 +1052,7 @@
       "id": "premier-tir:401100901",
       "source": "premier-tir",
       "kind": "lease",
-      "title": "RLU 401100901 \u2013 Decatur County, TN",
+      "title": "RLU 401100901 – Decatur County, TN",
       "url": "https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx",
       "state": "TN",
       "county": "Decatur",
@@ -1074,8 +1074,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+28 \u2264 $2500/person",
-          "\u22125 $/person estimated at 1 per 100 ac"
+          "+28 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1092,7 +1092,7 @@
       "id": "basecamp:7885",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Monroe County, TN \u2013 64 ac (Base Camp #7885)",
+      "title": "Monroe County, TN – 64 ac (Base Camp #7885)",
       "url": "https://www.basecampleasing.com/7885/Monroe-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Monroe",
@@ -1100,12 +1100,12 @@
       "total": 1692,
       "members": 6,
       "perPerson": 282,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Property #: 7885 Monroe County, TN Hunting Lease $1692 AVAILABLE MONROE COUNTY, TN 64 ACRES MAX HUNTERS: 6 How about a little mountain hunting? This 64-acre Monroe County Tennessee Deer and Turkey Lease is the place to be. The trails are obvious the deer travel through the small valleys in between. Fresh tracks were noted in various locations. I also found a sweet tree that\u00ef\u00bf\u00bds currently dropping acorns that the deer were hitting right now. Good logging r... VIEW LEASE",
+      "text": "Property #: 7885 Monroe County, TN Hunting Lease $1692 AVAILABLE MONROE COUNTY, TN 64 ACRES MAX HUNTERS: 6 How about a little mountain hunting? This 64-acre Monroe County Tennessee Deer and Turkey Lease is the place to be. The trails are obvious the deer travel through the small valleys in between. Fresh tracks were noted in various locations. I also found a sweet tree thatï¿½s currently dropping acorns that the deer were hitting right now. Good logging r... VIEW LEASE",
       "score": {
         "score": 73,
         "perPersonEffective": 282,
@@ -1114,8 +1114,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+29 \u2264 $2500/person",
-          "\u22126 crowded: 11 ac/member"
+          "+29 ≤ $2500/person",
+          "−6 crowded: 11 ac/member"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1132,7 +1132,7 @@
       "id": "basecamp:13336",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 24 ac (Base Camp #13336)",
+      "title": "Wayne County, TN – 24 ac (Base Camp #13336)",
       "url": "https://www.basecampleasing.com/13336/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -1140,12 +1140,12 @@
       "total": 800,
       "members": 2,
       "perPerson": 400,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Property #: 13336 Wayne County, TN Hunting Lease $800 AVAILABLE WAYNE COUNTY, TN 24 ACRES MAX HUNTERS: 2 Here is a nice affordable hunting lease with a lot to offer. This one is thick and harder to access but for those willing to put in some walking or minimal clearing on the underbrush about the pine timber\u00ef\u00bf\u00bdI really believe this one will produce some great hunting. With the pines being approximately head tall, you can cover some serious ground this... VIEW LEASE",
+      "text": "Property #: 13336 Wayne County, TN Hunting Lease $800 AVAILABLE WAYNE COUNTY, TN 24 ACRES MAX HUNTERS: 2 Here is a nice affordable hunting lease with a lot to offer. This one is thick and harder to access but for those willing to put in some walking or minimal clearing on the underbrush about the pine timberï¿½I really believe this one will produce some great hunting. With the pines being approximately head tall, you can cover some serious ground this... VIEW LEASE",
       "score": {
         "score": 72,
         "perPersonEffective": 400,
@@ -1154,8 +1154,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+28 \u2264 $2500/person",
-          "\u22126 crowded: 12 ac/member"
+          "+28 ≤ $2500/person",
+          "−6 crowded: 12 ac/member"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1172,7 +1172,7 @@
       "id": "basecamp:12056",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Crockett County, TN \u2013 44 ac (Base Camp #12056)",
+      "title": "Crockett County, TN – 44 ac (Base Camp #12056)",
       "url": "https://www.basecampleasing.com/12056/Crockett-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Crockett",
@@ -1180,7 +1180,7 @@
       "total": 1200,
       "members": 2,
       "perPerson": 600,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1194,8 +1194,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+28 \u2264 $2500/person",
-          "\u22126 crowded: 22 ac/member"
+          "+28 ≤ $2500/person",
+          "−6 crowded: 22 ac/member"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1212,7 +1212,7 @@
       "id": "basecamp:10449",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 64 ac (Base Camp #10449)",
+      "title": "Lawrence County, TN – 64 ac (Base Camp #10449)",
       "url": "https://www.basecampleasing.com/10449/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -1220,7 +1220,7 @@
       "total": 1000,
       "members": 2,
       "perPerson": 500,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1234,8 +1234,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+28 \u2264 $2500/person",
-          "\u22126 crowded: 32 ac/member"
+          "+28 ≤ $2500/person",
+          "−6 crowded: 32 ac/member"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1252,7 +1252,7 @@
       "id": "basecamp:11834",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Weakley County, TN \u2013 25 ac (Base Camp #11834)",
+      "title": "Weakley County, TN – 25 ac (Base Camp #11834)",
       "url": "https://www.basecampleasing.com/11834/Weakley-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Weakley",
@@ -1260,7 +1260,7 @@
       "total": 1060,
       "members": 1,
       "perPerson": 1060,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1274,8 +1274,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+26 \u2264 $2500/person",
-          "\u22126 crowded: 25 ac/member"
+          "+26 ≤ $2500/person",
+          "−6 crowded: 25 ac/member"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1292,7 +1292,7 @@
       "id": "basecamp:11904",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Weakley County, TN \u2013 196 ac (Base Camp #11904)",
+      "title": "Weakley County, TN – 196 ac (Base Camp #11904)",
       "url": "https://www.basecampleasing.com/11904/Weakley-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Weakley",
@@ -1300,7 +1300,7 @@
       "total": 5800,
       "members": 5,
       "perPerson": 1160,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1314,8 +1314,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "+25 \u2264 $2500/person",
-          "\u22126 crowded: 39 ac/member"
+          "+25 ≤ $2500/person",
+          "−6 crowded: 39 ac/member"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1332,7 +1332,7 @@
       "id": "weyerhaeuser:club-1ea01e87-f124-410f-b251-4ccf313a5dce",
       "source": "weyerhaeuser",
       "kind": "club",
-      "title": "Henson Hunt Club seeking members \u2013 Choctaw Co., AL",
+      "title": "Henson Hunt Club seeking members – Choctaw Co., AL",
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Choctaw",
@@ -1370,7 +1370,7 @@
       "id": "weyerhaeuser:club-6af04326-67a8-4ef1-98d4-6d344f4547f0",
       "source": "weyerhaeuser",
       "kind": "club",
-      "title": "Black Creek Hunting Club seeking members \u2013 Greene Co., AL",
+      "title": "Black Creek Hunting Club seeking members – Greene Co., AL",
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Greene",
@@ -1408,7 +1408,7 @@
       "id": "weyerhaeuser:club-a7cbdad4-faca-411b-8ded-9129b4779ff1",
       "source": "weyerhaeuser",
       "kind": "club",
-      "title": "Black Creek Hunting Club seeking members \u2013 Greene Co., AL",
+      "title": "Black Creek Hunting Club seeking members – Greene Co., AL",
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Greene",
@@ -1446,7 +1446,7 @@
       "id": "weyerhaeuser:club-ed23586c-074f-4df4-8fc1-e175003e3472",
       "source": "weyerhaeuser",
       "kind": "club",
-      "title": "Tenn-Tom Hunting Club seeking members \u2013 Greene Co., AL",
+      "title": "Tenn-Tom Hunting Club seeking members – Greene Co., AL",
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Greene",
@@ -1484,7 +1484,7 @@
       "id": "weyerhaeuser:club-43556608-40a2-46d3-9ab6-ea6724de8940",
       "source": "weyerhaeuser",
       "kind": "club",
-      "title": "Tenn-Tom Hunting Club seeking members \u2013 Greene Co., AL",
+      "title": "Tenn-Tom Hunting Club seeking members – Greene Co., AL",
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Greene",
@@ -1522,7 +1522,7 @@
       "id": "weyerhaeuser:club-1adf4eab-1908-49d2-ac2b-b02c3b2bf928",
       "source": "weyerhaeuser",
       "kind": "club",
-      "title": "Shewmake Hills Hunting Club seeking members \u2013 Clarke Co., AL",
+      "title": "Shewmake Hills Hunting Club seeking members – Clarke Co., AL",
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Clarke",
@@ -1560,7 +1560,7 @@
       "id": "westervelt:club-CLINCH, GA-Back 40 Hunt Club",
       "source": "westervelt",
       "kind": "club",
-      "title": "Back 40 Hunt Club seeking members \u2013 CLINCH, GA",
+      "title": "Back 40 Hunt Club seeking members – CLINCH, GA",
       "url": "https://westerveltwildlife.com/hunting-leases/clubs-seeking-members/",
       "state": "GA",
       "county": "Clinch",
@@ -1598,7 +1598,7 @@
       "id": "westervelt:club-GREENE, AL-Cullman Hunting Club",
       "source": "westervelt",
       "kind": "club",
-      "title": "Cullman Hunting Club seeking members \u2013 GREENE, AL",
+      "title": "Cullman Hunting Club seeking members – GREENE, AL",
       "url": "https://westerveltwildlife.com/hunting-leases/clubs-seeking-members/",
       "state": "AL",
       "county": "Greene",
@@ -1636,7 +1636,7 @@
       "id": "westervelt:club-GREENE, AL-Twin Rivers Hunting Club",
       "source": "westervelt",
       "kind": "club",
-      "title": "Twin Rivers Hunting Club seeking members \u2013 GREENE, AL",
+      "title": "Twin Rivers Hunting Club seeking members – GREENE, AL",
       "url": "https://westerveltwildlife.com/hunting-leases/clubs-seeking-members/",
       "state": "AL",
       "county": "Greene",
@@ -1674,7 +1674,7 @@
       "id": "westervelt:club-TUSCALOOSA, AL-Big W Hunting Club",
       "source": "westervelt",
       "kind": "club",
-      "title": "Big W Hunting Club seeking members \u2013 TUSCALOOSA, AL",
+      "title": "Big W Hunting Club seeking members – TUSCALOOSA, AL",
       "url": "https://westerveltwildlife.com/hunting-leases/clubs-seeking-members/",
       "state": "AL",
       "county": "Tuscaloosa",
@@ -1725,7 +1725,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-18. Posted 2026-09-18. Who is still looking? Basecamp has 3 opportunities spread across the state. Get them before they\u2019re gone. 98 acres in Dade County - $2979 341 acres in Henry County - $10805 275 acres in Effingham County - $8250",
+      "text": "Posted 2026-09-18. Posted 2026-09-18. Posted 2026-09-18. Who is still looking? Basecamp has 3 opportunities spread across the state. Get them before they’re gone. 98 acres in Dade County - $2979 341 acres in Henry County - $10805 275 acres in Effingham County - $8250",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -1763,7 +1763,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-02. Posted 2026-09-02. Rayonier 90 acres in midway Ga for ~$1000 Land locked.. I tried contacting who I assume were neighboring land owners and they were pretty rude, maybe someone else will have better luck Rayonier Hunting www.rayonierhunting.com",
+      "text": "Posted 2026-09-02. Posted 2026-09-02. Posted 2026-09-02. Rayonier 90 acres in midway Ga for ~$1000 Land locked.. I tried contacting who I assume were neighboring land owners and they were pretty rude, maybe someone else will have better luck Rayonier Hunting www.rayonierhunting.com",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -1788,7 +1788,7 @@
       "id": "basecamp:12263",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 330 ac (Base Camp #12263)",
+      "title": "Lawrence County, TN – 330 ac (Base Camp #12263)",
       "url": "https://www.basecampleasing.com/12263/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -1796,7 +1796,7 @@
       "total": 2200,
       "members": 6,
       "perPerson": 366.67,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1812,8 +1812,8 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+29 \u2264 $2500/person",
-          "\u221230 guided / outfitter hunt, not a lease"
+          "+29 ≤ $2500/person",
+          "−30 guided / outfitter hunt, not a lease"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1830,7 +1830,7 @@
       "id": "basecamp:12272",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 331 ac (Base Camp #12272)",
+      "title": "Lawrence County, TN – 331 ac (Base Camp #12272)",
       "url": "https://www.basecampleasing.com/12272/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -1838,7 +1838,7 @@
       "total": 2000,
       "members": 6,
       "perPerson": 333.33,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1854,8 +1854,8 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+29 \u2264 $2500/person",
-          "\u221230 guided / outfitter hunt, not a lease"
+          "+29 ≤ $2500/person",
+          "−30 guided / outfitter hunt, not a lease"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1872,7 +1872,7 @@
       "id": "westervelt:club-SHELBY, AL-Calera Sportsman",
       "source": "westervelt",
       "kind": "club",
-      "title": "Calera Sportsman seeking members \u2013 SHELBY, AL",
+      "title": "Calera Sportsman seeking members – SHELBY, AL",
       "url": "https://westerveltwildlife.com/hunting-leases/clubs-seeking-members/",
       "state": "AL",
       "county": "Shelby",
@@ -1896,7 +1896,7 @@
         ],
         "reasons": [
           "+10 AL (primary)",
-          "\u221215 mentions only a past season"
+          "−15 mentions only a past season"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1913,7 +1913,7 @@
       "id": "basecamp:12271",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 133 ac (Base Camp #12271)",
+      "title": "Lawrence County, TN – 133 ac (Base Camp #12271)",
       "url": "https://www.basecampleasing.com/12271/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -1921,7 +1921,7 @@
       "total": 1300,
       "members": 4,
       "perPerson": 325,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1937,9 +1937,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+29 \u2264 $2500/person",
-          "\u22126 crowded: 33 ac/member",
-          "\u221230 guided / outfitter hunt, not a lease"
+          "+29 ≤ $2500/person",
+          "−6 crowded: 33 ac/member",
+          "−30 guided / outfitter hunt, not a lease"
         ],
         "dogOnly": false,
         "expired": false,
@@ -1956,7 +1956,7 @@
       "id": "basecamp:12320",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 49 ac (Base Camp #12320)",
+      "title": "Lawrence County, TN – 49 ac (Base Camp #12320)",
       "url": "https://www.basecampleasing.com/12320/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -1964,7 +1964,7 @@
       "total": 800,
       "members": 2,
       "perPerson": 400,
-      "priceBasis": "total\u00f7members",
+      "priceBasis": "total÷members",
       "term": null,
       "priceNote": null,
       "tract": false,
@@ -1980,9 +1980,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "+28 \u2264 $2500/person",
-          "\u22126 crowded: 25 ac/member",
-          "\u221230 guided / outfitter hunt, not a lease"
+          "+28 ≤ $2500/person",
+          "−6 crowded: 25 ac/member",
+          "−30 guided / outfitter hunt, not a lease"
         ],
         "dogOnly": false,
         "expired": false,
@@ -2012,7 +2012,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-07. Posted 2026-09-07. Retired military looking for hunting club in talbotton or harris county ga",
+      "text": "Posted 2026-09-07. Posted 2026-09-07. Posted 2026-09-07. Retired military looking for hunting club in talbotton or harris county ga",
       "score": {
         "score": 30,
         "perPersonEffective": null,
@@ -2021,7 +2021,7 @@
         "tags": [],
         "reasons": [
           "+10 GA (primary)",
-          "\u221230 hunter looking for a club (not an offer)"
+          "−30 hunter looking for a club (not an offer)"
         ],
         "dogOnly": false,
         "expired": false,
@@ -2038,7 +2038,7 @@
       "id": "basecamp:8693",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Abbeville County, SC \u2013 191 ac (Base Camp #8693)",
+      "title": "Abbeville County, SC – 191 ac (Base Camp #8693)",
       "url": "https://www.basecampleasing.com/8693/Abbeville-County-South%20Carolina-Hunting-Lease.html",
       "state": "SC",
       "county": "Abbeville",
@@ -2064,11 +2064,11 @@
         ],
         "reasons": [
           "+10 SC (primary)",
-          "\u22126 crowded: 32 ac/member",
+          "−6 crowded: 32 ac/member",
           "+6 bow",
           "+6 hardwoods",
           "+6 creek bottom",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2085,7 +2085,7 @@
       "id": "westervelt:club-TUSCALOOSA, AL-Bear Creek Hunting Club",
       "source": "westervelt",
       "kind": "club",
-      "title": "Bear Creek Hunting Club seeking members \u2013 TUSCALOOSA, AL",
+      "title": "Bear Creek Hunting Club seeking members – TUSCALOOSA, AL",
       "url": "https://westerveltwildlife.com/hunting-leases/clubs-seeking-members/",
       "state": "AL",
       "county": "Tuscaloosa",
@@ -2111,10 +2111,10 @@
         ],
         "reasons": [
           "+10 AL (primary)",
-          "\u221240 over $3000/person",
+          "−40 over $3000/person",
           "+8 243 ac/member",
           "+6 hardwoods",
-          "\u221215 mentions only a past season"
+          "−15 mentions only a past season"
         ],
         "dogOnly": false,
         "expired": false,
@@ -2131,7 +2131,7 @@
       "id": "basecamp:11516",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Perry County, AL \u2013 156 ac (Base Camp #11516)",
+      "title": "Perry County, AL – 156 ac (Base Camp #11516)",
       "url": "https://www.basecampleasing.com/11516/Perry-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Perry",
@@ -2156,7 +2156,7 @@
         "reasons": [
           "+10 AL (primary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2173,7 +2173,7 @@
       "id": "basecamp:13327",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Bulloch County, GA \u2013 207 ac (Base Camp #13327)",
+      "title": "Bulloch County, GA – 207 ac (Base Camp #13327)",
       "url": "https://www.basecampleasing.com/13327/Bulloch-County-Georgia-Hunting-Lease.html",
       "state": "GA",
       "county": "Bulloch",
@@ -2186,7 +2186,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 13327 Bulloch County, GA Hunting Lease LEASED BULLOCH COUNTY, GA 207 ACRES MAX HUNTERS: 5 This hunting lease is leased and not available. 207 Acres in Bullock County Georgia, working farm. This tract sets up well to funnel deer between the fields or hunters can get in the woods, oaks and pines. If you like open areas and wood edges this is the place. If you prefer to get in among them to rifle or bow hunt it has this as well.\u00ef\u00bf\u00bd 100 acres of cotton, multiple trails coming into the fiel... VIEW LEASE",
+      "text": "Property #: 13327 Bulloch County, GA Hunting Lease LEASED BULLOCH COUNTY, GA 207 ACRES MAX HUNTERS: 5 This hunting lease is leased and not available. 207 Acres in Bullock County Georgia, working farm. This tract sets up well to funnel deer between the fields or hunters can get in the woods, oaks and pines. If you like open areas and wood edges this is the place. If you prefer to get in among them to rifle or bow hunt it has this as well.ï¿½ 100 acres of cotton, multiple trails coming into the fiel... VIEW LEASE",
       "score": {
         "score": 16,
         "perPersonEffective": null,
@@ -2198,7 +2198,7 @@
         "reasons": [
           "+10 GA (primary)",
           "+6 bow",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2215,7 +2215,7 @@
       "id": "basecamp:13213",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Tattnall County, GA \u2013 175 ac (Base Camp #13213)",
+      "title": "Tattnall County, GA – 175 ac (Base Camp #13213)",
       "url": "https://www.basecampleasing.com/13213/Tattnall-County-Georgia-Hunting-Lease.html",
       "state": "GA",
       "county": "Tattnall",
@@ -2240,7 +2240,7 @@
         "reasons": [
           "+10 GA (primary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2257,7 +2257,7 @@
       "id": "basecamp:13171",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lamar County, AL \u2013 324 ac (Base Camp #13171)",
+      "title": "Lamar County, AL – 324 ac (Base Camp #13171)",
       "url": "https://www.basecampleasing.com/13171/Lamar-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lamar",
@@ -2282,7 +2282,7 @@
         "reasons": [
           "+10 AL (primary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2299,7 +2299,7 @@
       "id": "basecamp:13109",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wilcox County, AL \u2013 440 ac (Base Camp #13109)",
+      "title": "Wilcox County, AL – 440 ac (Base Camp #13109)",
       "url": "https://www.basecampleasing.com/13109/Wilcox-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Wilcox",
@@ -2321,7 +2321,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2338,7 +2338,7 @@
       "id": "basecamp:12485",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lamar County, AL \u2013 136 ac (Base Camp #12485)",
+      "title": "Lamar County, AL – 136 ac (Base Camp #12485)",
       "url": "https://www.basecampleasing.com/12485/Lamar-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lamar",
@@ -2362,9 +2362,9 @@
         ],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 34 ac/member",
+          "−6 crowded: 34 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2381,7 +2381,7 @@
       "id": "basecamp:12452",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lamar County, AL \u2013 145 ac (Base Camp #12452)",
+      "title": "Lamar County, AL – 145 ac (Base Camp #12452)",
       "url": "https://www.basecampleasing.com/12452/Lamar-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lamar",
@@ -2405,9 +2405,9 @@
         ],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 36 ac/member",
+          "−6 crowded: 36 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2424,7 +2424,7 @@
       "id": "basecamp:11815",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Clay County, AL \u2013 86 ac (Base Camp #11815)",
+      "title": "Clay County, AL – 86 ac (Base Camp #11815)",
       "url": "https://www.basecampleasing.com/11815/Clay-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Clay",
@@ -2448,9 +2448,9 @@
         ],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 14 ac/member",
+          "−6 crowded: 14 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2467,7 +2467,7 @@
       "id": "basecamp:11896",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Sumter County, AL \u2013 59 ac (Base Camp #11896)",
+      "title": "Sumter County, AL – 59 ac (Base Camp #11896)",
       "url": "https://www.basecampleasing.com/11896/Sumter-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Sumter",
@@ -2491,9 +2491,9 @@
         ],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 30 ac/member",
+          "−6 crowded: 30 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2510,7 +2510,7 @@
       "id": "basecamp:10934",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lamar County, AL \u2013 253 ac (Base Camp #10934)",
+      "title": "Lamar County, AL – 253 ac (Base Camp #10934)",
       "url": "https://www.basecampleasing.com/10934/Lamar-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lamar",
@@ -2532,7 +2532,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2549,7 +2549,7 @@
       "id": "basecamp:10765",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Bullock County, AL \u2013 382 ac (Base Camp #10765)",
+      "title": "Bullock County, AL – 382 ac (Base Camp #10765)",
       "url": "https://www.basecampleasing.com/10765/Bullock-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Bullock",
@@ -2571,7 +2571,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2588,7 +2588,7 @@
       "id": "basecamp:10190",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lauderdale County, AL \u2013 245 ac (Base Camp #10190)",
+      "title": "Lauderdale County, AL – 245 ac (Base Camp #10190)",
       "url": "https://www.basecampleasing.com/10190/Lauderdale-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lauderdale",
@@ -2610,7 +2610,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2627,7 +2627,7 @@
       "id": "basecamp:9893",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lauderdale County, AL \u2013 435 ac (Base Camp #9893)",
+      "title": "Lauderdale County, AL – 435 ac (Base Camp #9893)",
       "url": "https://www.basecampleasing.com/9893/Lauderdale-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lauderdale",
@@ -2649,7 +2649,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2666,7 +2666,7 @@
       "id": "basecamp:8874",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Burke County, GA \u2013 68 ac (Base Camp #8874)",
+      "title": "Burke County, GA – 68 ac (Base Camp #8874)",
       "url": "https://www.basecampleasing.com/8874/Burke-County-Georgia-Hunting-Lease.html",
       "state": "GA",
       "county": "Burke",
@@ -2690,9 +2690,9 @@
         ],
         "reasons": [
           "+10 GA (primary)",
-          "\u22126 crowded: 17 ac/member",
+          "−6 crowded: 17 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2709,7 +2709,7 @@
       "id": "basecamp:8672",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Hancock County, GA \u2013 50 ac (Base Camp #8672)",
+      "title": "Hancock County, GA – 50 ac (Base Camp #8672)",
       "url": "https://www.basecampleasing.com/8672/Hancock-County-Georgia-Hunting-Lease.html",
       "state": "GA",
       "county": "Hancock",
@@ -2733,9 +2733,9 @@
         ],
         "reasons": [
           "+10 GA (primary)",
-          "\u22126 crowded: 17 ac/member",
+          "−6 crowded: 17 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2752,7 +2752,7 @@
       "id": "basecamp:13328",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Bulloch County, GA \u2013 234 ac (Base Camp #13328)",
+      "title": "Bulloch County, GA – 234 ac (Base Camp #13328)",
       "url": "https://www.basecampleasing.com/13328/Bulloch-County-Georgia-Hunting-Lease.html",
       "state": "GA",
       "county": "Bulloch",
@@ -2774,7 +2774,7 @@
         "tags": [],
         "reasons": [
           "+10 GA (primary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2791,7 +2791,7 @@
       "id": "basecamp:13259",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Edgefield County, SC \u2013 185 ac (Base Camp #13259)",
+      "title": "Edgefield County, SC – 185 ac (Base Camp #13259)",
       "url": "https://www.basecampleasing.com/13259/Edgefield-County-South%20Carolina-Hunting-Lease.html",
       "state": "SC",
       "county": "Edgefield",
@@ -2815,9 +2815,9 @@
         ],
         "reasons": [
           "+10 SC (primary)",
-          "\u22126 crowded: 37 ac/member",
+          "−6 crowded: 37 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2834,7 +2834,7 @@
       "id": "basecamp:13172",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Fayette County, AL \u2013 220 ac (Base Camp #13172)",
+      "title": "Fayette County, AL – 220 ac (Base Camp #13172)",
       "url": "https://www.basecampleasing.com/13172/Fayette-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Fayette",
@@ -2856,7 +2856,7 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2873,7 +2873,7 @@
       "id": "basecamp:13170",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lamar County, AL \u2013 100 ac (Base Camp #13170)",
+      "title": "Lamar County, AL – 100 ac (Base Camp #13170)",
       "url": "https://www.basecampleasing.com/13170/Lamar-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lamar",
@@ -2897,9 +2897,9 @@
         ],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 25 ac/member",
+          "−6 crowded: 25 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2916,7 +2916,7 @@
       "id": "basecamp:12921",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 300 ac (Base Camp #12921)",
+      "title": "Wayne County, TN – 300 ac (Base Camp #12921)",
       "url": "https://www.basecampleasing.com/12921/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -2941,7 +2941,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -2958,7 +2958,7 @@
       "id": "basecamp:12774",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Maury County, TN \u2013 240 ac (Base Camp #12774)",
+      "title": "Maury County, TN – 240 ac (Base Camp #12774)",
       "url": "https://www.basecampleasing.com/12774/Maury-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Maury",
@@ -2983,7 +2983,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3000,7 +3000,7 @@
       "id": "basecamp:12123",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Decatur County, TN \u2013 365 ac (Base Camp #12123)",
+      "title": "Decatur County, TN – 365 ac (Base Camp #12123)",
       "url": "https://www.basecampleasing.com/12123/Decatur-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Decatur",
@@ -3025,7 +3025,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3042,7 +3042,7 @@
       "id": "basecamp:9926",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 500 ac (Base Camp #9926)",
+      "title": "Wayne County, TN – 500 ac (Base Camp #9926)",
       "url": "https://www.basecampleasing.com/9926/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -3067,7 +3067,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3084,7 +3084,7 @@
       "id": "basecamp:6812",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 1211 ac (Base Camp #6812)",
+      "title": "Wayne County, TN – 1211 ac (Base Camp #6812)",
       "url": "https://www.basecampleasing.com/6812/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -3109,7 +3109,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3126,7 +3126,7 @@
       "id": "basecamp:5085",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Hickman County, TN \u2013 260 ac (Base Camp #5085)",
+      "title": "Hickman County, TN – 260 ac (Base Camp #5085)",
       "url": "https://www.basecampleasing.com/5085/Hickman-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Hickman",
@@ -3151,7 +3151,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3168,7 +3168,7 @@
       "id": "basecamp:13435",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Hickman County, TN \u2013 750 ac (Base Camp #13435)",
+      "title": "Hickman County, TN – 750 ac (Base Camp #13435)",
       "url": "https://www.basecampleasing.com/13435/Hickman-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Hickman",
@@ -3193,7 +3193,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3210,7 +3210,7 @@
       "id": "basecamp:13308",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Jackson County, TN \u2013 478 ac (Base Camp #13308)",
+      "title": "Jackson County, TN – 478 ac (Base Camp #13308)",
       "url": "https://www.basecampleasing.com/13308/Jackson-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Jackson",
@@ -3235,7 +3235,7 @@
         "reasons": [
           "+0 TN (secondary)",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3252,7 +3252,7 @@
       "id": "basecamp:13431",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Crenshaw County, AL \u2013 135 ac (Base Camp #13431)",
+      "title": "Crenshaw County, AL – 135 ac (Base Camp #13431)",
       "url": "https://www.basecampleasing.com/13431/Crenshaw-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Crenshaw",
@@ -3274,8 +3274,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 34 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 34 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3292,7 +3292,7 @@
       "id": "basecamp:12487",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Marion County, AL \u2013 158 ac (Base Camp #12487)",
+      "title": "Marion County, AL – 158 ac (Base Camp #12487)",
       "url": "https://www.basecampleasing.com/12487/Marion-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Marion",
@@ -3314,8 +3314,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 40 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 40 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3332,7 +3332,7 @@
       "id": "basecamp:12416",
       "source": "basecamp",
       "kind": "lease",
-      "title": "De Kalb County, AL \u2013 250 ac (Base Camp #12416)",
+      "title": "De Kalb County, AL – 250 ac (Base Camp #12416)",
       "url": "https://www.basecampleasing.com/12416/De%20Kalb-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "De Kalb",
@@ -3354,8 +3354,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 31 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 31 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3372,7 +3372,7 @@
       "id": "basecamp:12253",
       "source": "basecamp",
       "kind": "lease",
-      "title": "De Kalb County, AL \u2013 120 ac (Base Camp #12253)",
+      "title": "De Kalb County, AL – 120 ac (Base Camp #12253)",
       "url": "https://www.basecampleasing.com/12253/De%20Kalb-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "De Kalb",
@@ -3394,8 +3394,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 24 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 24 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3412,7 +3412,7 @@
       "id": "basecamp:11894",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Sumter County, AL \u2013 87 ac (Base Camp #11894)",
+      "title": "Sumter County, AL – 87 ac (Base Camp #11894)",
       "url": "https://www.basecampleasing.com/11894/Sumter-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Sumter",
@@ -3434,8 +3434,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 29 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 29 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3452,7 +3452,7 @@
       "id": "basecamp:11814",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Clay County, AL \u2013 107 ac (Base Camp #11814)",
+      "title": "Clay County, AL – 107 ac (Base Camp #11814)",
       "url": "https://www.basecampleasing.com/11814/Clay-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Clay",
@@ -3474,8 +3474,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 36 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 36 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3492,7 +3492,7 @@
       "id": "basecamp:11669",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Covington County, AL \u2013 69 ac (Base Camp #11669)",
+      "title": "Covington County, AL – 69 ac (Base Camp #11669)",
       "url": "https://www.basecampleasing.com/11669/Covington-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Covington",
@@ -3514,8 +3514,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 23 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 23 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3532,7 +3532,7 @@
       "id": "basecamp:11610",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Coffee County, AL \u2013 71 ac (Base Camp #11610)",
+      "title": "Coffee County, AL – 71 ac (Base Camp #11610)",
       "url": "https://www.basecampleasing.com/11610/Coffee-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Coffee",
@@ -3554,8 +3554,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 24 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 24 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3572,7 +3572,7 @@
       "id": "basecamp:10452",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lauderdale County, AL \u2013 56 ac (Base Camp #10452)",
+      "title": "Lauderdale County, AL – 56 ac (Base Camp #10452)",
       "url": "https://www.basecampleasing.com/10452/Lauderdale-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lauderdale",
@@ -3594,8 +3594,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 28 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 28 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3612,7 +3612,7 @@
       "id": "basecamp:10276",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Randolph County, AL \u2013 28 ac (Base Camp #10276)",
+      "title": "Randolph County, AL – 28 ac (Base Camp #10276)",
       "url": "https://www.basecampleasing.com/10276/Randolph-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Randolph",
@@ -3634,8 +3634,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 14 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 14 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3652,7 +3652,7 @@
       "id": "basecamp:10191",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lauderdale County, AL \u2013 112 ac (Base Camp #10191)",
+      "title": "Lauderdale County, AL – 112 ac (Base Camp #10191)",
       "url": "https://www.basecampleasing.com/10191/Lauderdale-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Lauderdale",
@@ -3674,8 +3674,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 37 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 37 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3692,7 +3692,7 @@
       "id": "basecamp:9868",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wilcox County, AL \u2013 85 ac (Base Camp #9868)",
+      "title": "Wilcox County, AL – 85 ac (Base Camp #9868)",
       "url": "https://www.basecampleasing.com/9868/Wilcox-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Wilcox",
@@ -3714,8 +3714,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 21 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 21 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3732,7 +3732,7 @@
       "id": "basecamp:13459",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Macon County, AL \u2013 118 ac (Base Camp #13459)",
+      "title": "Macon County, AL – 118 ac (Base Camp #13459)",
       "url": "https://www.basecampleasing.com/13459/Macon-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Macon",
@@ -3745,7 +3745,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 13459 Macon County, AL Hunting Lease LEASED MACON COUNTY, AL 118 ACRES MAX HUNTERS: 4 This hunting lease is leased and not available. If you're looking for a place to experience everything Alabama hunting has to offer, this 118-\u00ef\u00bf\u00bd acre hunting property in Macon County deserves your attention! Offering a great opportunity to secure your own private hunting grounds, this property provides the acreage and setting to build a hunting experience you'll look forward to year after year.... VIEW LEASE",
+      "text": "Property #: 13459 Macon County, AL Hunting Lease LEASED MACON COUNTY, AL 118 ACRES MAX HUNTERS: 4 This hunting lease is leased and not available. If you're looking for a place to experience everything Alabama hunting has to offer, this 118-ï¿½ acre hunting property in Macon County deserves your attention! Offering a great opportunity to secure your own private hunting grounds, this property provides the acreage and setting to build a hunting experience you'll look forward to year after year.... VIEW LEASE",
       "score": {
         "score": 4,
         "perPersonEffective": null,
@@ -3754,8 +3754,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 30 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 30 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3772,7 +3772,7 @@
       "id": "basecamp:13441",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Fairfield County, SC \u2013 172 ac (Base Camp #13441)",
+      "title": "Fairfield County, SC – 172 ac (Base Camp #13441)",
       "url": "https://www.basecampleasing.com/13441/Fairfield-County-South%20Carolina-Hunting-Lease.html",
       "state": "SC",
       "county": "Fairfield",
@@ -3794,8 +3794,8 @@
         "tags": [],
         "reasons": [
           "+10 SC (primary)",
-          "\u22126 crowded: 34 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 34 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3812,7 +3812,7 @@
       "id": "basecamp:13412",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Cherokee County, AL \u2013 31 ac (Base Camp #13412)",
+      "title": "Cherokee County, AL – 31 ac (Base Camp #13412)",
       "url": "https://www.basecampleasing.com/13412/Cherokee-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Cherokee",
@@ -3834,8 +3834,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 16 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 16 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3852,7 +3852,7 @@
       "id": "basecamp:13411",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Cherokee County, AL \u2013 96 ac (Base Camp #13411)",
+      "title": "Cherokee County, AL – 96 ac (Base Camp #13411)",
       "url": "https://www.basecampleasing.com/13411/Cherokee-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Cherokee",
@@ -3874,8 +3874,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 32 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 32 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3892,7 +3892,7 @@
       "id": "basecamp:13268",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Covington County, AL \u2013 21 ac (Base Camp #13268)",
+      "title": "Covington County, AL – 21 ac (Base Camp #13268)",
       "url": "https://www.basecampleasing.com/13268/Covington-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Covington",
@@ -3914,8 +3914,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 11 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 11 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3932,7 +3932,7 @@
       "id": "basecamp:13269",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Marion County, AL \u2013 100 ac (Base Camp #13269)",
+      "title": "Marion County, AL – 100 ac (Base Camp #13269)",
       "url": "https://www.basecampleasing.com/13269/Marion-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Marion",
@@ -3954,8 +3954,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 33 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 33 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -3972,7 +3972,7 @@
       "id": "basecamp:13173",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Fayette County, AL \u2013 101 ac (Base Camp #13173)",
+      "title": "Fayette County, AL – 101 ac (Base Camp #13173)",
       "url": "https://www.basecampleasing.com/13173/Fayette-County-Alabama-Hunting-Lease.html",
       "state": "AL",
       "county": "Fayette",
@@ -3994,8 +3994,8 @@
         "tags": [],
         "reasons": [
           "+10 AL (primary)",
-          "\u22126 crowded: 17 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 17 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4012,7 +4012,7 @@
       "id": "basecamp:13282",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Franklin County, TN \u2013 210 ac (Base Camp #13282)",
+      "title": "Franklin County, TN – 210 ac (Base Camp #13282)",
       "url": "https://www.basecampleasing.com/13282/Franklin-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Franklin",
@@ -4034,7 +4034,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4051,7 +4051,7 @@
       "id": "basecamp:13220",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Franklin County, TN \u2013 338 ac (Base Camp #13220)",
+      "title": "Franklin County, TN – 338 ac (Base Camp #13220)",
       "url": "https://www.basecampleasing.com/13220/Franklin-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Franklin",
@@ -4075,9 +4075,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 38 ac/member",
+          "−6 crowded: 38 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4094,7 +4094,7 @@
       "id": "basecamp:13153",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Clay County, TN \u2013 123 ac (Base Camp #13153)",
+      "title": "Clay County, TN – 123 ac (Base Camp #13153)",
       "url": "https://www.basecampleasing.com/13153/Clay-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Clay",
@@ -4116,8 +4116,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 31 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 31 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4134,7 +4134,7 @@
       "id": "basecamp:13012",
       "source": "basecamp",
       "kind": "lease",
-      "title": "McMinn County, TN \u2013 180 ac (Base Camp #13012)",
+      "title": "McMinn County, TN – 180 ac (Base Camp #13012)",
       "url": "https://www.basecampleasing.com/13012/McMinn-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "McMinn",
@@ -4156,8 +4156,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 36 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 36 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4174,7 +4174,7 @@
       "id": "basecamp:12831",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Davidson County, TN \u2013 122 ac (Base Camp #12831)",
+      "title": "Davidson County, TN – 122 ac (Base Camp #12831)",
       "url": "https://www.basecampleasing.com/12831/Davidson-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Davidson",
@@ -4198,9 +4198,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 31 ac/member",
+          "−6 crowded: 31 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4217,7 +4217,7 @@
       "id": "basecamp:12775",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 229 ac (Base Camp #12775)",
+      "title": "Wayne County, TN – 229 ac (Base Camp #12775)",
       "url": "https://www.basecampleasing.com/12775/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -4239,7 +4239,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4256,7 +4256,7 @@
       "id": "basecamp:12665",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Greene County, TN \u2013 60 ac (Base Camp #12665)",
+      "title": "Greene County, TN – 60 ac (Base Camp #12665)",
       "url": "https://www.basecampleasing.com/12665/Greene-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Greene",
@@ -4278,8 +4278,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 30 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 30 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4296,7 +4296,7 @@
       "id": "basecamp:12273",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 151 ac (Base Camp #12273)",
+      "title": "Lawrence County, TN – 151 ac (Base Camp #12273)",
       "url": "https://www.basecampleasing.com/12273/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -4320,9 +4320,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 38 ac/member",
-          "\u221230 guided / outfitter hunt, not a lease",
-          "\u221250 expired / leased"
+          "−6 crowded: 38 ac/member",
+          "−30 guided / outfitter hunt, not a lease",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4339,7 +4339,7 @@
       "id": "basecamp:11499",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Montgomery County, TN \u2013 154 ac (Base Camp #11499)",
+      "title": "Montgomery County, TN – 154 ac (Base Camp #11499)",
       "url": "https://www.basecampleasing.com/11499/Montgomery-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Montgomery",
@@ -4361,8 +4361,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 39 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 39 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4379,7 +4379,7 @@
       "id": "basecamp:11330",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 448 ac (Base Camp #11330)",
+      "title": "Wayne County, TN – 448 ac (Base Camp #11330)",
       "url": "https://www.basecampleasing.com/11330/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -4401,7 +4401,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4418,7 +4418,7 @@
       "id": "basecamp:11097",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 60 ac (Base Camp #11097)",
+      "title": "Lawrence County, TN – 60 ac (Base Camp #11097)",
       "url": "https://www.basecampleasing.com/11097/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -4440,8 +4440,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 20 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 20 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4458,7 +4458,7 @@
       "id": "basecamp:11113",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Hickman County, TN \u2013 311 ac (Base Camp #11113)",
+      "title": "Hickman County, TN – 311 ac (Base Camp #11113)",
       "url": "https://www.basecampleasing.com/11113/Hickman-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Hickman",
@@ -4480,7 +4480,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4497,7 +4497,7 @@
       "id": "basecamp:10852",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Roane County, TN \u2013 32 ac (Base Camp #10852)",
+      "title": "Roane County, TN – 32 ac (Base Camp #10852)",
       "url": "https://www.basecampleasing.com/10852/Roane-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Roane",
@@ -4521,9 +4521,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 11 ac/member",
+          "−6 crowded: 11 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4540,7 +4540,7 @@
       "id": "basecamp:10739",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Benton County, TN \u2013 184 ac (Base Camp #10739)",
+      "title": "Benton County, TN – 184 ac (Base Camp #10739)",
       "url": "https://www.basecampleasing.com/10739/Benton-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Benton",
@@ -4562,7 +4562,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4579,7 +4579,7 @@
       "id": "basecamp:10201",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Robertson County, TN \u2013 139 ac (Base Camp #10201)",
+      "title": "Robertson County, TN – 139 ac (Base Camp #10201)",
       "url": "https://www.basecampleasing.com/10201/Robertson-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Robertson",
@@ -4601,7 +4601,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4618,7 +4618,7 @@
       "id": "basecamp:9937",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 136 ac (Base Camp #9937)",
+      "title": "Wayne County, TN – 136 ac (Base Camp #9937)",
       "url": "https://www.basecampleasing.com/9937/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -4642,9 +4642,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 27 ac/member",
+          "−6 crowded: 27 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4661,7 +4661,7 @@
       "id": "basecamp:9932",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 192 ac (Base Camp #9932)",
+      "title": "Wayne County, TN – 192 ac (Base Camp #9932)",
       "url": "https://www.basecampleasing.com/9932/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -4683,7 +4683,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4700,7 +4700,7 @@
       "id": "basecamp:9921",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 70 ac (Base Camp #9921)",
+      "title": "Wayne County, TN – 70 ac (Base Camp #9921)",
       "url": "https://www.basecampleasing.com/9921/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -4722,8 +4722,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 23 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 23 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4740,7 +4740,7 @@
       "id": "basecamp:9918",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Wayne County, TN \u2013 90 ac (Base Camp #9918)",
+      "title": "Wayne County, TN – 90 ac (Base Camp #9918)",
       "url": "https://www.basecampleasing.com/9918/Wayne-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Wayne",
@@ -4762,8 +4762,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 23 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 23 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4780,7 +4780,7 @@
       "id": "basecamp:9904",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Lawrence County, TN \u2013 153 ac (Base Camp #9904)",
+      "title": "Lawrence County, TN – 153 ac (Base Camp #9904)",
       "url": "https://www.basecampleasing.com/9904/Lawrence-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Lawrence",
@@ -4804,9 +4804,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 38 ac/member",
+          "−6 crowded: 38 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4823,7 +4823,7 @@
       "id": "basecamp:8660",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Montgomery County, TN \u2013 75 ac (Base Camp #8660)",
+      "title": "Montgomery County, TN – 75 ac (Base Camp #8660)",
       "url": "https://www.basecampleasing.com/8660/Montgomery-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Montgomery",
@@ -4836,7 +4836,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 8660 Montgomery County, TN Hunting Lease LEASED MONTGOMERY COUNTY, TN 75 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. Here you go trophy deer hunters how about one near Ft. Campbell KY? Here is a sweet 75-ac lease in Montgomery County Tennessee for Deer and Turkey and I did bump deer during the inspection of the property. If you weren\u00ef\u00bf\u00bdt already aware, this is a go-to county for monster whitetail bucks in Tennessee. The lease sits a mere 1 mile from Ft. Campbell an... VIEW LEASE",
+      "text": "Property #: 8660 Montgomery County, TN Hunting Lease LEASED MONTGOMERY COUNTY, TN 75 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. Here you go trophy deer hunters how about one near Ft. Campbell KY? Here is a sweet 75-ac lease in Montgomery County Tennessee for Deer and Turkey and I did bump deer during the inspection of the property. If you werenï¿½t already aware, this is a go-to county for monster whitetail bucks in Tennessee. The lease sits a mere 1 mile from Ft. Campbell an... VIEW LEASE",
       "score": {
         "score": 0,
         "perPersonEffective": null,
@@ -4845,8 +4845,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 25 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 25 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4863,7 +4863,7 @@
       "id": "basecamp:8653",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Montgomery County, TN \u2013 131 ac (Base Camp #8653)",
+      "title": "Montgomery County, TN – 131 ac (Base Camp #8653)",
       "url": "https://www.basecampleasing.com/8653/Montgomery-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Montgomery",
@@ -4876,7 +4876,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 8653 Montgomery County, TN Hunting Lease LEASED MONTGOMERY COUNTY, TN 131 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. Here you go trophy deer hunters. How about 131-ac in Montgomery County Tennessee for Deer and Turkey? If you weren\u00ef\u00bf\u00bdt already aware, this is a go-to Tennessee County for monster whitetail bucks. The lease sits a mere 1 mile from Ft. Campbell and large mature bucks have been seen on this farm. It lays like a dream and boasts both woods and crops. Wha... VIEW LEASE",
+      "text": "Property #: 8653 Montgomery County, TN Hunting Lease LEASED MONTGOMERY COUNTY, TN 131 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. Here you go trophy deer hunters. How about 131-ac in Montgomery County Tennessee for Deer and Turkey? If you werenï¿½t already aware, this is a go-to Tennessee County for monster whitetail bucks. The lease sits a mere 1 mile from Ft. Campbell and large mature bucks have been seen on this farm. It lays like a dream and boasts both woods and crops. Wha... VIEW LEASE",
       "score": {
         "score": 0,
         "perPersonEffective": null,
@@ -4885,7 +4885,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4902,7 +4902,7 @@
       "id": "basecamp:8545",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Cannon County, TN \u2013 49 ac (Base Camp #8545)",
+      "title": "Cannon County, TN – 49 ac (Base Camp #8545)",
       "url": "https://www.basecampleasing.com/8545/Cannon-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Cannon",
@@ -4915,7 +4915,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 8545 Cannon County, TN Hunting Lease LEASED CANNON COUNTY, TN 49 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. We are happy to offer you this sweet 49-ac Cannon County Tennessee Deer and Turkey Hunting Lease. Talk about a bonus as the neighbor appears to be row cropping to your advantage. Now, there was a timber harvest in recent past so it\u00ef\u00bf\u00bds thick where it needs to be. Yet it still offers countless stand locations across the near one-mile length of roads f... VIEW LEASE",
+      "text": "Property #: 8545 Cannon County, TN Hunting Lease LEASED CANNON COUNTY, TN 49 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. We are happy to offer you this sweet 49-ac Cannon County Tennessee Deer and Turkey Hunting Lease. Talk about a bonus as the neighbor appears to be row cropping to your advantage. Now, there was a timber harvest in recent past so itï¿½s thick where it needs to be. Yet it still offers countless stand locations across the near one-mile length of roads f... VIEW LEASE",
       "score": {
         "score": 0,
         "perPersonEffective": null,
@@ -4924,8 +4924,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 16 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 16 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4942,7 +4942,7 @@
       "id": "basecamp:8479",
       "source": "basecamp",
       "kind": "lease",
-      "title": "De Kalb County, TN \u2013 278 ac (Base Camp #8479)",
+      "title": "De Kalb County, TN – 278 ac (Base Camp #8479)",
       "url": "https://www.basecampleasing.com/8479/De%20Kalb-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "De Kalb",
@@ -4964,7 +4964,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -4981,7 +4981,7 @@
       "id": "basecamp:7432",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Sumner County, TN \u2013 256 ac (Base Camp #7432)",
+      "title": "Sumner County, TN – 256 ac (Base Camp #7432)",
       "url": "https://www.basecampleasing.com/7432/Sumner-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Sumner",
@@ -5003,7 +5003,7 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5020,7 +5020,7 @@
       "id": "basecamp:6677",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Montgomery County, TN \u2013 121 ac (Base Camp #6677)",
+      "title": "Montgomery County, TN – 121 ac (Base Camp #6677)",
       "url": "https://www.basecampleasing.com/6677/Montgomery-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Montgomery",
@@ -5033,7 +5033,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 6677 Montgomery County, TN Hunting Lease LEASED MONTGOMERY COUNTY, TN 121 ACRES MAX HUNTERS: 4 This hunting lease is leased and not available. If you\u00ef\u00bf\u00bdre looking for a Tennessee Big Buck Hunting lease, this is for you. I saw six deer on inspection, and 3 of those were bucks. One was 20\u00ef\u00bf\u00bd wide and sporting at least 8 points with plenty of growing time left in the season. This outstanding and diverse Montgomery County, Tennessee Hunting Lease comprises extensive hardwoods with select cut sect... VIEW LEASE",
+      "text": "Property #: 6677 Montgomery County, TN Hunting Lease LEASED MONTGOMERY COUNTY, TN 121 ACRES MAX HUNTERS: 4 This hunting lease is leased and not available. If youï¿½re looking for a Tennessee Big Buck Hunting lease, this is for you. I saw six deer on inspection, and 3 of those were bucks. One was 20ï¿½ wide and sporting at least 8 points with plenty of growing time left in the season. This outstanding and diverse Montgomery County, Tennessee Hunting Lease comprises extensive hardwoods with select cut sect... VIEW LEASE",
       "score": {
         "score": 0,
         "perPersonEffective": null,
@@ -5044,9 +5044,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 30 ac/member",
+          "−6 crowded: 30 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5063,7 +5063,7 @@
       "id": "basecamp:6615",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Montgomery County, TN \u2013 48 ac (Base Camp #6615)",
+      "title": "Montgomery County, TN – 48 ac (Base Camp #6615)",
       "url": "https://www.basecampleasing.com/6615/Montgomery-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Montgomery",
@@ -5087,9 +5087,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 24 ac/member",
+          "−6 crowded: 24 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5106,7 +5106,7 @@
       "id": "basecamp:6605",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Dickson County, TN \u2013 88 ac (Base Camp #6605)",
+      "title": "Dickson County, TN – 88 ac (Base Camp #6605)",
       "url": "https://www.basecampleasing.com/6605/Dickson-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Dickson",
@@ -5119,7 +5119,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 6605 Dickson County, TN Hunting Lease LEASED DICKSON COUNTY, TN 88 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. Here\u00ef\u00bf\u00bds the real deal! A perfect middle Tennessee Deer and Turkey Hunting Lease. I know the adjoining property personally and can tell you there have been some extremely good bucks taken and seen in this area. This hardwood tree farm is managed and owned by a forester who goes the extra mile to keep plenty of mature oaks, as well as persimmons, and ... VIEW LEASE",
+      "text": "Property #: 6605 Dickson County, TN Hunting Lease LEASED DICKSON COUNTY, TN 88 ACRES MAX HUNTERS: 3 This hunting lease is leased and not available. Hereï¿½s the real deal! A perfect middle Tennessee Deer and Turkey Hunting Lease. I know the adjoining property personally and can tell you there have been some extremely good bucks taken and seen in this area. This hardwood tree farm is managed and owned by a forester who goes the extra mile to keep plenty of mature oaks, as well as persimmons, and ... VIEW LEASE",
       "score": {
         "score": 0,
         "perPersonEffective": null,
@@ -5130,9 +5130,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 29 ac/member",
+          "−6 crowded: 29 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5149,7 +5149,7 @@
       "id": "basecamp:6077",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Decatur County, TN \u2013 266 ac (Base Camp #6077)",
+      "title": "Decatur County, TN – 266 ac (Base Camp #6077)",
       "url": "https://www.basecampleasing.com/6077/Decatur-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Decatur",
@@ -5171,8 +5171,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 33 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 33 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5189,7 +5189,7 @@
       "id": "basecamp:6080",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Decatur County, TN \u2013 203 ac (Base Camp #6080)",
+      "title": "Decatur County, TN – 203 ac (Base Camp #6080)",
       "url": "https://www.basecampleasing.com/6080/Decatur-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Decatur",
@@ -5202,7 +5202,7 @@
       "priceNote": null,
       "tract": false,
       "status": "leased",
-      "text": "Property #: 6080 Decatur County, TN Hunting Lease LEASED DECATUR COUNTY, TN 203 ACRES MAX HUNTERS: 8 This hunting lease is leased and not available. The number of rubs I found on this Tennessee Hunting Lease was phenomenal. Several signposts\u00ef\u00bf\u00bd rubs were noted on inspection. This property offers pines planted in 2002, mature hardwoods, and thickets throughout, which told me immediately that this is where they stay. Beds in one thicket showed regular use, near where I picked up a shed dropped this... VIEW LEASE",
+      "text": "Property #: 6080 Decatur County, TN Hunting Lease LEASED DECATUR COUNTY, TN 203 ACRES MAX HUNTERS: 8 This hunting lease is leased and not available. The number of rubs I found on this Tennessee Hunting Lease was phenomenal. Several signpostsï¿½ rubs were noted on inspection. This property offers pines planted in 2002, mature hardwoods, and thickets throughout, which told me immediately that this is where they stay. Beds in one thicket showed regular use, near where I picked up a shed dropped this... VIEW LEASE",
       "score": {
         "score": 0,
         "perPersonEffective": null,
@@ -5213,9 +5213,9 @@
         ],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 25 ac/member",
+          "−6 crowded: 25 ac/member",
           "+6 hardwoods",
-          "\u221250 expired / leased"
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5232,7 +5232,7 @@
       "id": "basecamp:13219",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Jackson County, TN \u2013 133 ac (Base Camp #13219)",
+      "title": "Jackson County, TN – 133 ac (Base Camp #13219)",
       "url": "https://www.basecampleasing.com/13219/Jackson-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Jackson",
@@ -5254,8 +5254,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 22 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 22 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5272,7 +5272,7 @@
       "id": "basecamp:13149",
       "source": "basecamp",
       "kind": "lease",
-      "title": "Overton County, TN \u2013 63 ac (Base Camp #13149)",
+      "title": "Overton County, TN – 63 ac (Base Camp #13149)",
       "url": "https://www.basecampleasing.com/13149/Overton-County-Tennessee-Hunting-Lease.html",
       "state": "TN",
       "county": "Overton",
@@ -5294,8 +5294,8 @@
         "tags": [],
         "reasons": [
           "+0 TN (secondary)",
-          "\u22126 crowded: 32 ac/member",
-          "\u221250 expired / leased"
+          "−6 crowded: 32 ac/member",
+          "−50 expired / leased"
         ],
         "dogOnly": false,
         "expired": true,
@@ -5306,7 +5306,8 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-20T16:12:46.892Z"
     }
   ]
 }
