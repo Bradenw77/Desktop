@@ -1,0 +1,2390 @@
+{
+ "generated": "2026-12-20T22:40:14.023Z",
+ "range": [
+  20,
+  100
+ ],
+ "sources": [
+  {
+   "name": "Mossy Oak Properties",
+   "ok": true,
+   "count": 63
+  },
+  {
+   "name": "UC Hunting Properties",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "Whitetail Properties",
+   "ok": true,
+   "count": 15
+  }
+ ],
+ "listings": [
+  {
+   "id": "mossyoak:120987",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/20-acres-kershaw-sc-kershaw-south-carolina/120987/",
+   "title": "20 acres Kershaw SC",
+   "acres": 20,
+   "price": 120000,
+   "county": "Kershaw",
+   "state": "SC",
+   "lat": 34.537587,
+   "lon": -80.52547,
+   "status": "for sale",
+   "photo": null,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6000,
+   "town": {
+    "name": "Abney Crossroads",
+    "mi": 2
+   },
+   "cover": {
+    "developed": 34,
+    "barren": 1,
+    "hardwoods": 7,
+    "pines": 25,
+    "shrub/cutover": 5,
+    "grass": 2,
+    "pasture/hay": 25
+   },
+   "woods": 37
+  },
+  {
+   "id": "mossyoak:112726",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/20-85-acres-of-farm-land-for-sale-in-horry-county-sc-horry-south-carolina/112726/",
+   "title": "20.85 acres of Farm Land For Sale in Horry County, SC!",
+   "acres": 20.85,
+   "price": 299999,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 34.105354,
+   "lon": -79.044415,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4229/gallery-file/2f92cd772a878df863b89e238aee139a/1a334c710a9e4dfe.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 14388,
+   "town": {
+    "name": "Finklea",
+    "mi": 3
+   },
+   "cover": {
+    "pines": 1,
+    "crops": 74,
+    "wooded swamp": 25
+   },
+   "woods": 26
+  },
+  {
+   "id": "mossyoak:89508",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/4bd-2-5ba-home-on-22-acres-1115-john-short-rd-fort-mill-sc-lancaster-south-carolina/89508/",
+   "title": "4BD/2.5BA Home on 22+/- Acres: 1115 John Short Rd Fort Mill, SC",
+   "acres": 22,
+   "price": 1235000,
+   "county": "Lancaster",
+   "state": "SC",
+   "lat": 34.945696,
+   "lon": -80.798619,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/2551/gallery-file/J55fFJ2AMw3m4dmI3bDEH9BQYdqofD2SLLQpn0TQ/WVNnY1uEVafKxmnq.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 56136,
+   "town": {
+    "name": "Van Wyck",
+    "mi": 6
+   },
+   "cover": {
+    "developed": 1,
+    "hardwoods": 66,
+    "pines": 5,
+    "mixed woods": 13,
+    "pasture/hay": 14
+   },
+   "woods": 84
+  },
+  {
+   "id": "mossyoak:121790",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/22-ac-land-for-sale-in-dodge-county-ga-dodge-georgia/121790/",
+   "title": "22+/- Ac Land for Sale in Dodge County, GA",
+   "acres": 22,
+   "price": 159500,
+   "county": "Dodge",
+   "state": "GA",
+   "lat": 32.187431,
+   "lon": -83.240464,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/827/gallery-file/1bb4637e55727a43c022ef58657ed69b/4f76c47fa52189a3.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7250,
+   "town": {
+    "name": "Eastman",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 31,
+    "pines": 20,
+    "shrub/cutover": 36,
+    "pasture/hay": 7,
+    "crops": 2,
+    "wooded swamp": 4
+   },
+   "woods": 60
+  },
+  {
+   "id": "mossyoak:120475",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/22-77-acres-for-sale-in-camdencounty-camden-georgia/120475/",
+   "title": "22.77 Acres For Sale In CamdenCounty",
+   "acres": 22.77,
+   "price": 120000,
+   "county": "Camden",
+   "state": "GA",
+   "lat": 31.061891,
+   "lon": -81.875932,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/836/gallery-file/b9b7d1040a9beb23d6e090b1283c72bc/83528792d801f6e7.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5270,
+   "town": {
+    "name": "Hickox",
+    "mi": 9
+   },
+   "cover": {
+    "developed": 27,
+    "pines": 43,
+    "grass": 6,
+    "wooded swamp": 24,
+    "marsh": 1
+   },
+   "woods": 67
+  },
+  {
+   "id": "mossyoak:18054",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/marsh-front-land-for-sale-in-camden-county-ga-camden-georgia/18054/",
+   "title": "Marsh Front Land for Sale in Camden County, GA",
+   "acres": 23,
+   "price": 150900,
+   "county": "Camden",
+   "state": "GA",
+   "lat": 31.0287,
+   "lon": -81.5409,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/649/gallery-file/37a749d808e46495a8da1e5352d03cae/60a56485dce7e.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6561,
+   "town": {
+    "name": "Jekyll Island",
+    "mi": 8
+   },
+   "cover": {
+    "developed": 12,
+    "pines": 34,
+    "wooded swamp": 10,
+    "marsh": 44
+   },
+   "woods": 44
+  },
+  {
+   "id": "whitetail:119865",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/south-carolina/cherokee/established-cattle-farm-with-brick-ranch-home-on-bowens-river",
+   "title": null,
+   "acres": 23,
+   "price": 699900,
+   "county": "Cherokee",
+   "state": "SC",
+   "zip": "29702",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/9/119865-established-cattle-farm-with-brick-ranch-home-on-bowens-river.jpg",
+   "lat": 35.16145,
+   "lon": -81.57715,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 30430,
+   "town": {
+    "name": "Blacksburg",
+    "mi": 4
+   },
+   "cover": {
+    "hardwoods": 11,
+    "mixed woods": 1,
+    "pasture/hay": 88
+   },
+   "woods": 12
+  },
+  {
+   "id": "mossyoak:112456",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/23-04-ac-land-for-sale-telfair-county-telfair-georgia/112456/",
+   "title": "23.04 AC LAND FOR SALE TELFAIR COUNTY",
+   "acres": 23.04,
+   "price": 149900,
+   "county": "Telfair",
+   "state": "GA",
+   "lat": 31.852125,
+   "lon": -82.823628,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3604/gallery-file/dY3lRRENkTMKULbKw73a3yNTdOjQaHZVG95JJ756/03e763f07dade200.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6506,
+   "town": {
+    "name": "Jacksonville",
+    "mi": 9
+   },
+   "cover": {
+    "developed": 13,
+    "pines": 61,
+    "shrub/cutover": 2,
+    "grass": 10,
+    "wooded swamp": 14,
+    "marsh": 1
+   },
+   "woods": 77
+  },
+  {
+   "id": "mossyoak:119016",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/old-21-24-70-acres-fairfield-south-carolina/119016/",
+   "title": "Old 21 (24.70 Acres)",
+   "acres": 24.7,
+   "price": 308750,
+   "county": "Fairfield",
+   "state": "SC",
+   "lat": 34.358393,
+   "lon": -80.903737,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5861/gallery-file/c38399695b7789855c11fd9499f3e038/19d89c7106c076d2.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 12500,
+   "town": {
+    "name": "Ridgeway",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 1,
+    "hardwoods": 17,
+    "pines": 28,
+    "mixed woods": 21,
+    "shrub/cutover": 1,
+    "pasture/hay": 32
+   },
+   "woods": 67
+  },
+  {
+   "id": "mossyoak:114118",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/2552-trail-ridge-rd-folkston-ga-31537-charlton-georgia/114118/",
+   "title": "2552 TRAIL RIDGE RD, FOLKSTON, GA 31537",
+   "acres": 25.03,
+   "price": 435000,
+   "county": "Charlton",
+   "state": "GA",
+   "lat": 30.909833,
+   "lon": -82.103624,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3604/gallery-file/a8b04bd7936853746c88756856a2524d/821585642cf2bdde.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 17379,
+   "town": {
+    "name": "Homeland",
+    "mi": 6
+   },
+   "cover": {
+    "developed": 17,
+    "pines": 55,
+    "shrub/cutover": 4,
+    "grass": 2,
+    "pasture/hay": 1,
+    "wooded swamp": 22
+   },
+   "woods": 81
+  },
+  {
+   "id": "mossyoak:114041",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/25-10-ac-land-for-sale-in-camden-county-ga-camden-georgia/114041/",
+   "title": "25.10 +/- Ac Land for Sale in Camden County, GA",
+   "acres": 25.1,
+   "price": 175000,
+   "county": "Camden",
+   "state": "GA",
+   "lat": 30.987852,
+   "lon": -81.801919,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3604/gallery-file/c9f75c38e93b9988df760a39de7d7832/6b05f0468efd9233.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6972,
+   "town": {
+    "name": "Woodbine",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 13,
+    "pines": 1,
+    "shrub/cutover": 40,
+    "grass": 33,
+    "wooded swamp": 12,
+    "marsh": 1
+   },
+   "woods": 53
+  },
+  {
+   "id": "mossyoak:114201",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/25-10-ac-land-for-sale-in-camden-county-ga-camden-georgia/114201/",
+   "title": "25.10 +/- Ac Land for Sale in Camden County, GA",
+   "acres": 25.1,
+   "price": 170000,
+   "county": "Camden",
+   "state": "GA",
+   "lat": 30.990386,
+   "lon": -81.800992,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3604/gallery-file/55a69fdfc583bd6922093ad028e0ba1e/35041d54b853df3b.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6773,
+   "town": {
+    "name": "Woodbine",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 4,
+    "shrub/cutover": 38,
+    "grass": 54,
+    "wooded swamp": 4,
+    "marsh": 1
+   },
+   "woods": 42
+  },
+  {
+   "id": "mossyoak:95879",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/25-58-acres-in-southwest-pierce-county-pierce-georgia/95879/",
+   "title": "25.58 Acres in Southwest Pierce County",
+   "acres": 25.58,
+   "price": 191850,
+   "county": "Pierce",
+   "state": "GA",
+   "lat": 31.23784,
+   "lon": -82.240684,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/1835/gallery-file/Eg8Dsb4KvZ8uc0nHsZ9RRGMItYYNNBszI4A3xibK/K9blMpdSHBs9MdCA.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7500,
+   "town": {
+    "name": "Blackshear",
+    "mi": 4
+   },
+   "cover": {
+    "pines": 74,
+    "crops": 20,
+    "wooded swamp": 6
+   },
+   "woods": 80
+  },
+  {
+   "id": "mossyoak:94738",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/26-11ac-151-cobb-rd-blacksburg-sc-cherokee-co-cherokee-south-carolina/94738/",
+   "title": "+/- 26.11ac - 151 Cobb Rd Blacksburg SC - Cherokee Co",
+   "acres": 26,
+   "price": 399000,
+   "county": "Cherokee",
+   "state": "SC",
+   "lat": 35.055521,
+   "lon": -81.531317,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/2551/gallery-file/LIqJhIc1KweRcApqXdVPpFmNGYdwMfpNHe2Y2uga/FKR2YYSxWNdH2RUC.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 15346,
+   "town": {
+    "name": "Cherokee Falls",
+    "mi": 1
+   },
+   "cover": {
+    "water": 11,
+    "barren": 21,
+    "hardwoods": 26,
+    "pines": 3,
+    "mixed woods": 18,
+    "grass": 1,
+    "pasture/hay": 13,
+    "wooded swamp": 7
+   },
+   "woods": 54
+  },
+  {
+   "id": "mossyoak:79707",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/ridgeview-east-chester-south-carolina/79707/",
+   "title": "Ridgeview East",
+   "acres": 27,
+   "price": 356728,
+   "county": "Chester",
+   "state": "SC",
+   "lat": 34.696161,
+   "lon": -81.283464,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3192/gallery-file/N7TeB1qsqBoISBcBZBerUhKrHwh9D62bvS4xaqen/c1hLSPk388ryD7cu.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 13212,
+   "town": {
+    "name": "Gayle Mill",
+    "mi": 3
+   },
+   "cover": {
+    "hardwoods": 11,
+    "pines": 21,
+    "mixed woods": 2,
+    "shrub/cutover": 55,
+    "wooded swamp": 12
+   },
+   "woods": 101
+  },
+  {
+   "id": "mossyoak:125599",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/28-ac-loper-road-tract-camden-county-ga-camden-georgia/125599/",
+   "title": "28+/- Ac Loper Road Tract Camden County, GA",
+   "acres": 28,
+   "price": 165500,
+   "county": "Camden",
+   "state": "GA",
+   "lat": 31.066108,
+   "lon": -81.647999,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/827/gallery-file/5985badb-eb09-4582-a946-e4be30a2f91c/70a657e99acf4921.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5911,
+   "town": {
+    "name": "Waverly",
+    "mi": 6
+   },
+   "cover": {
+    "pines": 22,
+    "shrub/cutover": 3,
+    "wooded swamp": 74
+   },
+   "woods": 99
+  },
+  {
+   "id": "whitetail:120202",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/south-carolina/marion/the-hot-spot-287-acres-designed-for-trophy-deer-and-turkey-hunting",
+   "title": null,
+   "acres": 28.7,
+   "price": 179000,
+   "county": "Marion",
+   "state": "SC",
+   "zip": "29574",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/2/0/120202-the-hot-spot-287-acres-designed-for-trophy-deer-and-turkey-hunting.jpg",
+   "lat": 34.24665,
+   "lon": -79.32255,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6237,
+   "town": {
+    "name": "Zion",
+    "mi": 1
+   },
+   "cover": {
+    "wooded swamp": 53,
+    "marsh": 47
+   },
+   "woods": 53
+  },
+  {
+   "id": "whitetail:119589",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/south-carolina/florence/the-property-hunt-club-four-mini-cabins-outhouse-cabin-covered-carport-and-enclosed-storage",
+   "title": null,
+   "acres": 30,
+   "price": 269000,
+   "county": "Florence",
+   "state": "SC",
+   "zip": "29591",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/9/119589-the-property-hunt-club-four-mini-cabins-outhouse-cabin-covered-carport-and-enclosed-storage.jpg",
+   "lat": 33.94365,
+   "lon": -79.87625,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 8967,
+   "town": {
+    "name": "Olanta",
+    "mi": 3
+   },
+   "cover": {
+    "pines": 84,
+    "shrub/cutover": 2,
+    "crops": 10,
+    "wooded swamp": 4
+   },
+   "woods": 90
+  },
+  {
+   "id": "whitetail:118482",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/lamar/lamar-co-20ish-cook",
+   "title": null,
+   "acres": 30.02,
+   "price": 345000,
+   "county": "Lamar",
+   "state": "GA",
+   "zip": "30204",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/8/118482-lamar-co-20ish-cook.jpg",
+   "lat": 32.9974,
+   "lon": -84.1956,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 11492,
+   "town": {
+    "name": "The Rock",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 1,
+    "hardwoods": 39,
+    "pines": 9,
+    "mixed woods": 2,
+    "shrub/cutover": 46,
+    "pasture/hay": 4
+   },
+   "woods": 96
+  },
+  {
+   "id": "mossyoak:56470",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/33-59-ac-commercial-multi-family-site-for-sale-in-camden-county-ga-camden-georgia/56470/",
+   "title": "33.59 Ac Commercial / Multi-family Site for Sale in Camden County, GA",
+   "acres": 33.59,
+   "price": 1500000,
+   "county": "Camden",
+   "state": "GA",
+   "lat": 30.773448,
+   "lon": -81.589348,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/827/gallery-file/cyOUPWrGp4E5ngzU7zT5DOpiQoxWE7tLOICYv0lx/8tErlWFXtFRTWKFq.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 44656,
+   "town": {
+    "name": "St. Marys",
+    "mi": 1
+   },
+   "cover": {
+    "developed": 21,
+    "pines": 34,
+    "wooded swamp": 45
+   },
+   "woods": 79
+  },
+  {
+   "id": "whitetail:120272",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/toombs/3475-acres-toombs-county",
+   "title": null,
+   "acres": 34.75,
+   "price": 525000,
+   "county": "Toombs",
+   "state": "GA",
+   "zip": "30436",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/2/0/120272-3475-acres-toombs-county.jpg",
+   "lat": 32.0624,
+   "lon": -82.214,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 15108,
+   "town": {
+    "name": "Reidsville",
+    "mi": 5
+   },
+   "cover": {
+    "water": 3,
+    "developed": 12,
+    "pines": 21,
+    "mixed woods": 1,
+    "shrub/cutover": 2,
+    "crops": 47,
+    "wooded swamp": 12,
+    "marsh": 1
+   },
+   "woods": 36
+  },
+  {
+   "id": "mossyoak:125065",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/neely-wingard-lexington-south-carolina/125065/",
+   "title": "Neely Wingard",
+   "acres": 34.84,
+   "price": 2010803,
+   "county": "Lexington",
+   "state": "SC",
+   "lat": 33.869063,
+   "lon": -81.384003,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5861/gallery-file/ad0d6701-d8d0-4d97-8e9e-d0c551b1db56/f77a8148b4c60684.png",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 57715,
+   "town": {
+    "name": "Gilbert",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 14,
+    "pines": 61,
+    "grass": 2,
+    "pasture/hay": 1,
+    "crops": 23
+   },
+   "woods": 61
+  },
+  {
+   "id": "mossyoak:110168",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/35-ac-land-for-sale-chaney-road-tract-9-camden-county-ga-camden-georgia/110168/",
+   "title": "35 +/- Ac Land for Sale Chaney Road Tract 9 - Camden County, GA",
+   "acres": 35,
+   "price": 276500,
+   "county": "Camden",
+   "state": "GA",
+   "lat": 31.006386,
+   "lon": -81.745,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/827/gallery-file/WCLfAtiROH5p3pFvw7uzln3rH1KKBwMp9NkrlAuV/4e55fdf41f50533c.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7900,
+   "town": {
+    "name": "Woodbine",
+    "mi": 4
+   },
+   "cover": {
+    "pines": 60,
+    "shrub/cutover": 19,
+    "wooded swamp": 22
+   },
+   "woods": 101
+  },
+  {
+   "id": "whitetail:120106",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/south-carolina/lexington/pond-property-with-gated-access-and-road-frontage-in-lexington-county-sc",
+   "title": null,
+   "acres": 35.27,
+   "price": 899000,
+   "county": "Lexington",
+   "state": "SC",
+   "zip": "29073",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/2/0/120106-pond-property-with-gated-access-and-road-frontage-in-lexington-county-sc.jpg",
+   "lat": 33.958929,
+   "lon": -81.192407,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 25489,
+   "town": {
+    "name": "Oak Grove",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 84,
+    "pines": 9,
+    "mixed woods": 1,
+    "grass": 1,
+    "wooded swamp": 6
+   },
+   "woods": 16
+  },
+  {
+   "id": "mossyoak:123105",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/5976-peterson-road-development-tract-lowndes-georgia/123105/",
+   "title": "5976 Peterson Road Development Tract",
+   "acres": 35.28,
+   "price": 479000,
+   "county": "Lowndes",
+   "state": "GA",
+   "lat": 30.662124,
+   "lon": -83.203759,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/1777/gallery-file/7190029eda2a3d18512102ef979fcae7/26f41c290eff7870.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 13577,
+   "town": {
+    "name": "Lake Park",
+    "mi": 2
+   },
+   "cover": {
+    "developed": 87,
+    "crops": 8,
+    "wooded swamp": 4,
+    "marsh": 1
+   },
+   "woods": 4
+  },
+  {
+   "id": "mossyoak:112852",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/35-65-acres-of-farm-land-for-sale-in-horry-county-sc-horry-south-carolina/112852/",
+   "title": "35.65 acres of Farm Land For Sale in Horry County, SC!",
+   "acres": 35.65,
+   "price": 525000,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 34.207721,
+   "lon": -79.109856,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4229/gallery-file/383a2af0e42e007f1feb203941debaab/f863cc3f6691c120.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 14727,
+   "town": {
+    "name": "Nichols",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 3,
+    "pines": 21,
+    "shrub/cutover": 8,
+    "wooded swamp": 69
+   },
+   "woods": 98
+  },
+  {
+   "id": "mossyoak:110506",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/3bd-3ba-cabin-on-35-acres-4859-camp-creek-road-lancaster-sc-lancaster-co-lancaster-south-carolina/110506/",
+   "title": "3BD/3BA Cabin on 35+/- Acres - 4859 Camp Creek Road Lancaster SC - Lancaster Co",
+   "acres": 35.77,
+   "price": 1295000,
+   "county": "Lancaster",
+   "state": "SC",
+   "lat": 34.799284,
+   "lon": -80.638983,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/2551/gallery-file/9c6b683f17b891cf40cb2195db0cc4d2/bf27c83eef5dd56b.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 36204,
+   "town": {
+    "name": "Unity",
+    "mi": 3
+   },
+   "cover": {
+    "water": 1,
+    "developed": 1,
+    "barren": 1,
+    "hardwoods": 35,
+    "pines": 1,
+    "mixed woods": 4,
+    "shrub/cutover": 8,
+    "grass": 7,
+    "pasture/hay": 41,
+    "crops": 2
+   },
+   "woods": 48
+  },
+  {
+   "id": "mossyoak:120111",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/cane-creek-farm-spartanburg-south-carolina/120111/",
+   "title": "Cane Creek Farm",
+   "acres": 35.79,
+   "price": 499000,
+   "county": "Spartanburg",
+   "state": "SC",
+   "lat": 34.76848,
+   "lon": -81.898777,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5765/gallery-file/ee6f05997f5d4d763bf777bc03d0884c/8f248cdd2a936651.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 13942,
+   "town": {
+    "name": "Glenn Springs",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 13,
+    "hardwoods": 43,
+    "pines": 25,
+    "mixed woods": 18,
+    "pasture/hay": 2
+   },
+   "woods": 86
+  },
+  {
+   "id": "mossyoak:125655",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/chesnee-homestead-estate-cherokee-south-carolina/125655/",
+   "title": "Chesnee Homestead Estate",
+   "acres": 36.59,
+   "price": 399000,
+   "county": "Cherokee",
+   "state": "SC",
+   "lat": 35.14645,
+   "lon": -81.812857,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5764/gallery-file/640bc2660555f95f9de4cabfdb51dc9c/3b19692112cc0678.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 10905,
+   "town": {
+    "name": "Chesnee",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 6,
+    "hardwoods": 34,
+    "pines": 21,
+    "mixed woods": 3,
+    "shrub/cutover": 1,
+    "pasture/hay": 35
+   },
+   "woods": 59
+  },
+  {
+   "id": "mossyoak:26127",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/ag-land-rd-frontage-macon-georgia/26127/",
+   "title": "Ag land & Rd frontage",
+   "acres": 38,
+   "price": 176700,
+   "county": "Macon",
+   "state": "GA",
+   "lat": 32.387259,
+   "lon": -84.09551,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/948/gallery-file/kN5tGtLuyeSqvfUwljhdTi1TBiXSJBrKEJqQesDQ/64c25d61a1572.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4650,
+   "town": {
+    "name": "Ideal",
+    "mi": 6
+   },
+   "cover": {
+    "developed": 11,
+    "crops": 89
+   },
+   "woods": 0
+  },
+  {
+   "id": "mossyoak:106387",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/hannah-pond-compound-darlington-south-carolina/106387/",
+   "title": "Hannah Pond Compound",
+   "acres": 38.72,
+   "price": 849000,
+   "county": "Darlington",
+   "state": "SC",
+   "lat": 34.398398,
+   "lon": -80.213192,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4574/gallery-file/16bd673549360fb61bbd0191cedd27c3/1d5a9bfcc9a0efee.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 21927,
+   "town": {
+    "name": "Pine Ridge",
+    "mi": 3
+   },
+   "cover": {
+    "water": 7,
+    "hardwoods": 3,
+    "pines": 37,
+    "mixed woods": 7,
+    "shrub/cutover": 6,
+    "grass": 23,
+    "pasture/hay": 1,
+    "crops": 5,
+    "wooded swamp": 9,
+    "marsh": 1
+   },
+   "woods": 62
+  },
+  {
+   "id": "mossyoak:122766",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/blackwater-land-group-block-d-1-dillon-south-carolina/122766/",
+   "title": "\\ Blackwater Land Group Block D-1",
+   "acres": 39.5,
+   "price": 197000,
+   "county": "Dillon",
+   "state": "SC",
+   "lat": 34.524653,
+   "lon": -79.408301,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5027/gallery-file/5b425236c65ff4956ed466a4160072ad/c38accb690dc875f.png",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4987,
+   "town": {
+    "name": "Little Rock",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 1,
+    "hardwoods": 3,
+    "pines": 61,
+    "shrub/cutover": 3,
+    "grass": 4,
+    "crops": 10,
+    "wooded swamp": 18
+   },
+   "woods": 85
+  },
+  {
+   "id": "whitetail:117016",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/talbot/talbot-co-ga-3961-real-land",
+   "title": null,
+   "acres": 39.61,
+   "price": 199900,
+   "county": "Talbot",
+   "state": "GA",
+   "zip": "31827",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/7/117016-talbot-co-ga-3961-real-land.jpg",
+   "lat": 32.6927,
+   "lon": -84.5202,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5047,
+   "town": {
+    "name": "Talbotton",
+    "mi": 2
+   },
+   "cover": {
+    "water": 1,
+    "barren": 1,
+    "hardwoods": 9,
+    "pines": 72,
+    "mixed woods": 12,
+    "grass": 3,
+    "pasture/hay": 2
+   },
+   "woods": 93
+  },
+  {
+   "id": "mossyoak:121696",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/40-04-acres-in-brooks-county-ga-brooks-georgia/121696/",
+   "title": "40.04 Acres in Brooks County GA",
+   "acres": 40.04,
+   "price": 350000,
+   "county": "Brooks",
+   "state": "GA",
+   "lat": 30.647529,
+   "lon": -83.516115,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5410/gallery-file/aaf221fa5a513fa3b4666b17f8012130/6d86762a31578cc3.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 8741,
+   "town": {
+    "name": "Quitman",
+    "mi": 10
+   },
+   "cover": {
+    "developed": 13,
+    "pines": 41,
+    "shrub/cutover": 6,
+    "wooded swamp": 40
+   },
+   "woods": 87
+  },
+  {
+   "id": "whitetail:120247",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/stewart/40477-acres-in-stewart-county-georgia-for-sale",
+   "title": null,
+   "acres": 40.477,
+   "price": 199900,
+   "county": "Stewart",
+   "state": "GA",
+   "zip": "31815",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/2/0/120247-40477-acres-in-stewart-county-georgia-for-sale.jpg",
+   "lat": 32.0318,
+   "lon": -84.80935,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4939,
+   "town": {
+    "name": "Lumpkin",
+    "mi": 1
+   },
+   "cover": {
+    "developed": 14,
+    "pines": 54,
+    "mixed woods": 5,
+    "grass": 3,
+    "pasture/hay": 1,
+    "wooded swamp": 22
+   },
+   "woods": 81
+  },
+  {
+   "id": "whitetail:120416",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/south-carolina/marlboro/23434-acres-in-marlboro-county-with-us-38-frontage-5-miles-from-i-95-1",
+   "title": null,
+   "acres": 40.5,
+   "price": 189000,
+   "county": "Marlboro",
+   "state": "SC",
+   "zip": "29516",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/2/0/120416-23434-acres-in-marlboro-county-with-us-38-frontage-5-miles-from-i-95-1.jpg",
+   "lat": 34.39965,
+   "lon": -79.61425,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4667,
+   "town": {
+    "name": "Blenheim",
+    "mi": 8
+   },
+   "cover": {
+    "pines": 36,
+    "shrub/cutover": 2,
+    "wooded swamp": 62,
+    "marsh": 1
+   },
+   "woods": 100
+  },
+  {
+   "id": "mossyoak:105403",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/kings-creek-tract-3-york-south-carolina/105403/",
+   "title": "Kings Creek Tract 3",
+   "acres": 41.6,
+   "price": 352496,
+   "county": "York",
+   "state": "SC",
+   "lat": 35.045274,
+   "lon": -81.460989,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3185/gallery-file/60cdf4023b9d17026384c1e8448ed310/d73faf03573287b4.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 8473,
+   "town": {
+    "name": "Smyrna",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 2,
+    "hardwoods": 26,
+    "pines": 16,
+    "mixed woods": 9,
+    "shrub/cutover": 45,
+    "grass": 1
+   },
+   "woods": 96
+  },
+  {
+   "id": "mossyoak:117801",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/greenwood-multi-use-site-greenwood-south-carolina/117801/",
+   "title": "Greenwood Multi-Use Site",
+   "acres": 41.96,
+   "price": 274900,
+   "county": "Greenwood",
+   "state": "SC",
+   "lat": 34.19103,
+   "lon": -82.14052,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5763/gallery-file/5632be89532307bd6bc45fac2f7e7109/86c45b6cdf5bc68a.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6551,
+   "town": {
+    "name": "Greenwood",
+    "mi": 1
+   },
+   "cover": {
+    "developed": 28,
+    "hardwoods": 4,
+    "pines": 26,
+    "mixed woods": 26,
+    "shrub/cutover": 16
+   },
+   "woods": 72
+  },
+  {
+   "id": "mossyoak:100673",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/42ac-128-hughey-lake-rd-blacksburg-sc-cherokee-co-cherokee-south-carolina/100673/",
+   "title": "+/- 42ac - 128 Hughey Lake Rd Blacksburg SC - Cherokee Co",
+   "acres": 42,
+   "price": 879000,
+   "county": "Cherokee",
+   "state": "SC",
+   "lat": 35.1074,
+   "lon": -81.548322,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/2551/gallery-file/680c9230ddb8402aefd4288a27e6512d/d3cf37214da75151.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 20929,
+   "town": {
+    "name": "Blacksburg",
+    "mi": 2
+   },
+   "cover": {
+    "water": 8,
+    "developed": 5,
+    "barren": 1,
+    "hardwoods": 45,
+    "pines": 15,
+    "mixed woods": 17,
+    "shrub/cutover": 1,
+    "grass": 4,
+    "pasture/hay": 4
+   },
+   "woods": 78
+  },
+  {
+   "id": "mossyoak:121020",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/the-longleaf-42-marion-georgia/121020/",
+   "title": "The Longleaf 42",
+   "acres": 42,
+   "price": 165900,
+   "county": "Marion",
+   "state": "GA",
+   "lat": 32.445569,
+   "lon": -84.426413,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/948/gallery-file/8bf5f04a3d758f6eb014ac759e960f2c/f4fecb9d988d1561.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 3950,
+   "town": {
+    "name": "Tazewell",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 16,
+    "hardwoods": 7,
+    "pines": 19,
+    "shrub/cutover": 6,
+    "grass": 53
+   },
+   "woods": 32
+  },
+  {
+   "id": "mossyoak:119328",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/44-56-acres-with-creek-pond-cabin-near-pelham-mitchell-georgia/119328/",
+   "title": "44.56 Acres with Creek, Pond & Cabin Near Pelham",
+   "acres": 44.56,
+   "price": 395000,
+   "county": "Mitchell",
+   "state": "GA",
+   "lat": 31.079313,
+   "lon": -84.191624,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/1777/gallery-file/3edc1b6f3fc8ba16d5c972963011a1ae/b0666a8bf903cf3c.png",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 8864,
+   "town": {
+    "name": "Pelham",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 25,
+    "pines": 9,
+    "crops": 25,
+    "wooded swamp": 41
+   },
+   "woods": 50
+  },
+  {
+   "id": "mossyoak:114402",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/45-5-acres-of-farm-land-for-sale-in-horry-county-sc-horry-south-carolina/114402/",
+   "title": "45.5 acres of Farm Land For Sale in Horry County, SC!",
+   "acres": 45.5,
+   "price": 699999,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 34.104304,
+   "lon": -79.084112,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4229/gallery-file/670931418655e888dd8b366fdf4dfc59/20b71e4fd5001dea.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 15385,
+   "town": {
+    "name": "Ketchuptown",
+    "mi": 4
+   },
+   "cover": {
+    "crops": 92,
+    "wooded swamp": 5,
+    "marsh": 3
+   },
+   "woods": 5
+  },
+  {
+   "id": "mossyoak:125561",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/47-40-acres-near-waycross-ga-hunting-timber-potential-homesite-ware-georgia/125561/",
+   "title": "47.40 Acres Near Waycross, GA | Hunting, Timber & Potential Homesite.",
+   "acres": 47.4,
+   "price": 199000,
+   "county": "Ware",
+   "state": "GA",
+   "lat": 31.199279,
+   "lon": -82.435444,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/1835/gallery-file/35dd4213-4d05-4e85-9ac5-588368a77fa4/4b7b57f90a2d00ce.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4198,
+   "town": {
+    "name": "Waresboro",
+    "mi": 4
+   },
+   "cover": {
+    "pines": 51,
+    "shrub/cutover": 5,
+    "grass": 42,
+    "wooded swamp": 1
+   },
+   "woods": 57
+  },
+  {
+   "id": "mossyoak:89166",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/tattnall-co-longleaf-retreat-tattnall-georgia/89166/",
+   "title": "Tattnall Co Longleaf retreat",
+   "acres": 50,
+   "price": 479000,
+   "county": "Tattnall",
+   "state": "GA",
+   "lat": 32.11037,
+   "lon": -82.119027,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/832/gallery-file/hITPeUN6Ik3j1EzT6pzdKcoUlZwObJJIE1DjDEqk/KijtmIAVAakqN1i4.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 9580,
+   "town": {
+    "name": "Reidsville",
+    "mi": 2
+   },
+   "cover": {
+    "developed": 9,
+    "pines": 34,
+    "shrub/cutover": 3,
+    "grass": 3,
+    "wooded swamp": 52
+   },
+   "woods": 89
+  },
+  {
+   "id": "whitetail:112608",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/floyd/beautiful-home-with-a-shop-pastures-and-timber-on-silver-creek",
+   "title": null,
+   "acres": 50.63,
+   "price": 844999,
+   "county": "Floyd",
+   "state": "GA",
+   "zip": "30173",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/2/112608-beautiful-home-with-a-shop-pastures-and-timber-on-silver-creek.jpg",
+   "lat": 34.1239,
+   "lon": -85.1588,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 16690,
+   "town": {
+    "name": "Lindale",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 20,
+    "hardwoods": 39,
+    "pines": 10,
+    "mixed woods": 6,
+    "shrub/cutover": 13,
+    "grass": 11,
+    "pasture/hay": 2
+   },
+   "woods": 68
+  },
+  {
+   "id": "uchunt:52-8%c2%b1-acres-recreational-timberland-opportunity-allendale-county-sc",
+   "source": "UC Hunting Properties",
+   "url": "https://www.uchuntingproperties.com/properties/south-carolina/allendale/52-8%c2%b1-acres-recreational-timberland-opportunity-allendale-county-sc/",
+   "title": "52.8± Acres | Recreational & Timberland Opportunity…",
+   "acres": 52.8,
+   "price": 244842,
+   "county": "Allendale",
+   "state": "SC",
+   "city": "Allendale",
+   "status": "pending",
+   "photo": "https://www.uchuntingproperties.com/wp-content/uploads/2026/11/Outline-325x235-c-default.png",
+   "lat": 32.955486,
+   "lon": -81.4162888,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4637,
+   "town": {
+    "name": "Allendale",
+    "mi": 7
+   },
+   "cover": {
+    "developed": 21,
+    "pines": 52,
+    "shrub/cutover": 11,
+    "grass": 6,
+    "crops": 6,
+    "wooded swamp": 3
+   },
+   "woods": 66
+  },
+  {
+   "id": "mossyoak:115752",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/watkins-pond-road-tract-2-burke-georgia/115752/",
+   "title": "Watkins Pond Road Tract 2",
+   "acres": 58,
+   "price": 365000,
+   "county": "Burke",
+   "state": "GA",
+   "lat": 33.199219,
+   "lon": -81.971154,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4574/gallery-file/2a889178eb3b552746f4d20c84c9e53c/6da32ea5bb84690e.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6293,
+   "town": {
+    "name": "Waynesboro",
+    "mi": 8
+   },
+   "cover": {
+    "developed": 5,
+    "hardwoods": 2,
+    "pines": 78,
+    "shrub/cutover": 4,
+    "grass": 2,
+    "pasture/hay": 1,
+    "crops": 2,
+    "wooded swamp": 7
+   },
+   "woods": 91
+  },
+  {
+   "id": "mossyoak:105121",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/kings-creek-tract-6-cherokee-south-carolina/105121/",
+   "title": "Kings Creek Tract 6",
+   "acres": 59,
+   "price": 423926,
+   "county": "Cherokee",
+   "state": "SC",
+   "lat": 35.04725,
+   "lon": -81.465907,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3185/gallery-file/808f23ffab68d08f3df983e083ff9338/bc04906a002f9cb5.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7185,
+   "town": {
+    "name": "Smyrna",
+    "mi": 3
+   },
+   "cover": {
+    "hardwoods": 9,
+    "pines": 88,
+    "mixed woods": 3
+   },
+   "woods": 100
+  },
+  {
+   "id": "mossyoak:102412",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/twin-creeks-bottomland-retreat-upson-georgia/102412/",
+   "title": "Twin Creeks Bottomland Retreat",
+   "acres": 59,
+   "price": 295000,
+   "county": "Upson",
+   "state": "GA",
+   "lat": 32.983375,
+   "lon": -84.28262,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/948/gallery-file/7a9eb77b1d902d0b32ef88122806373c/811394bc77b58fce.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5000,
+   "town": {
+    "name": "The Rock",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 0,
+    "hardwoods": 4,
+    "pines": 3,
+    "mixed woods": 0,
+    "wooded swamp": 92
+   },
+   "woods": 99
+  },
+  {
+   "id": "mossyoak:124453",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/59-91ac-3015-haire-town-rd-wallace-sc-marlboro-co-marlboro-south-carolina/124453/",
+   "title": "+/- 59.91ac - 3015 Haire Town Rd Wallace SC - Marlboro Co",
+   "acres": 59.91,
+   "price": 249900,
+   "county": "Marlboro",
+   "state": "SC",
+   "lat": 34.786725,
+   "lon": -79.834306,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/2551/gallery-file/74cf0c95-8f28-43f5-9002-85a25fd73d80/51c0f1776fcf2098.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4171,
+   "town": {
+    "name": "Wallace",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 10,
+    "pines": 33,
+    "mixed woods": 0,
+    "shrub/cutover": 26,
+    "grass": 1,
+    "wooded swamp": 29
+   },
+   "woods": 88
+  },
+  {
+   "id": "mossyoak:121705",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/persimmon-creek-farm-saluda-south-carolina/121705/",
+   "title": "Persimmon Creek Farm",
+   "acres": 61,
+   "price": 475000,
+   "county": "Saluda",
+   "state": "SC",
+   "lat": 34.098459,
+   "lon": -81.779175,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5764/gallery-file/0c89f07dc5619fdbe1030063a9047265/e9dd18297a2e83bc.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7787,
+   "town": {
+    "name": "Saluda",
+    "mi": 7
+   },
+   "cover": {
+    "developed": 16,
+    "hardwoods": 6,
+    "pines": 10,
+    "mixed woods": 13,
+    "shrub/cutover": 0,
+    "pasture/hay": 55
+   },
+   "woods": 29
+  },
+  {
+   "id": "mossyoak:121709",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/persimmon-creek-farm-tract-d-saluda-south-carolina/121709/",
+   "title": "Persimmon Creek Farm Tract D",
+   "acres": 61,
+   "price": 145000,
+   "county": "Saluda",
+   "state": "SC",
+   "lat": 34.0993,
+   "lon": -81.775278,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5764/gallery-file/e2f3483359d8cef0c840ed80dad659fe/3ca9bfebe2041ee9.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 2377,
+   "town": {
+    "name": "Saluda",
+    "mi": 7
+   },
+   "cover": {
+    "hardwoods": 14,
+    "pines": 1,
+    "mixed woods": 9,
+    "pasture/hay": 76
+   },
+   "woods": 24
+  },
+  {
+   "id": "mossyoak:121707",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/persimmon-creek-farm-tract-b-saluda-south-carolina/121707/",
+   "title": "Persimmon Creek Farm Tract B",
+   "acres": 61,
+   "price": 105000,
+   "county": "Saluda",
+   "state": "SC",
+   "lat": 34.098316,
+   "lon": -81.777303,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5764/gallery-file/dd292ac0a993f174bee967e16e594199/c4b5f790d37076d8.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 1721,
+   "town": {
+    "name": "Saluda",
+    "mi": 7
+   },
+   "cover": {
+    "developed": 1,
+    "hardwoods": 12,
+    "pines": 17,
+    "mixed woods": 9,
+    "pasture/hay": 61
+   },
+   "woods": 38
+  },
+  {
+   "id": "mossyoak:121708",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/persimmon-creek-farm-tract-c-saluda-south-carolina/121708/",
+   "title": "Persimmon Creek Farm Tract C",
+   "acres": 61,
+   "price": 69000,
+   "county": "Saluda",
+   "state": "SC",
+   "lat": 34.099972,
+   "lon": -81.778194,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5764/gallery-file/5e3ec7a7ac83f901f55d183bd1f1182e/7b0bc6329b74f1dc.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 1131,
+   "town": {
+    "name": "Saluda",
+    "mi": 7
+   },
+   "cover": {
+    "developed": 16,
+    "hardwoods": 3,
+    "pines": 1,
+    "mixed woods": 13,
+    "pasture/hay": 67,
+    "wooded swamp": 0
+   },
+   "woods": 17
+  },
+  {
+   "id": "whitetail:119382",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/montgomery/62-acres-montgomery-county",
+   "title": null,
+   "acres": 62,
+   "price": 319000,
+   "county": "Montgomery",
+   "state": "GA",
+   "zip": "30412",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/9/119382-62-acres-montgomery-county.jpg",
+   "lat": 32.0687,
+   "lon": -82.4905,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5145,
+   "town": {
+    "name": "Alston",
+    "mi": 1
+   },
+   "cover": {
+    "water": 0,
+    "developed": 0,
+    "pines": 79,
+    "grass": 4,
+    "crops": 2,
+    "wooded swamp": 14
+   },
+   "woods": 93
+  },
+  {
+   "id": "mossyoak:112564",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/65-21-acres-of-undeveloped-land-for-sale-in-horry-county-sc-horry-south-carolina/112564/",
+   "title": "65.21 acres of Undeveloped Land For Sale in Horry County, SC!",
+   "acres": 65.21,
+   "price": 1750000,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 34.134019,
+   "lon": -78.995294,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4229/gallery-file/38e200a987479ddb4830b44939db16bd/354dc5f4b3ef4c7b.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 26836,
+   "town": {
+    "name": "Green Sea",
+    "mi": 1
+   },
+   "cover": {
+    "developed": 13,
+    "pines": 1,
+    "shrub/cutover": 1,
+    "crops": 71,
+    "wooded swamp": 15
+   },
+   "woods": 17
+  },
+  {
+   "id": "mossyoak:105391",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/kings-creek-tract-5-york-south-carolina/105391/",
+   "title": "Kings Creek Tract 5",
+   "acres": 65.5,
+   "price": 483790,
+   "county": "York",
+   "state": "SC",
+   "lat": 35.041082,
+   "lon": -81.47196,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3185/gallery-file/c43b520d07b8f6fcb4ad733c4db5ff78/9b28daabd527515a.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7386,
+   "town": {
+    "name": "Smyrna",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 15,
+    "hardwoods": 7,
+    "pines": 60,
+    "mixed woods": 11,
+    "shrub/cutover": 2,
+    "pasture/hay": 4
+   },
+   "woods": 80
+  },
+  {
+   "id": "mossyoak:99566",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/wild-turkey-farm-horry-south-carolina/99566/",
+   "title": "Wild Turkey Farm",
+   "acres": 66,
+   "price": 295000,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 34.238313,
+   "lon": -79.108937,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5027/gallery-file/5702ffe18f7f26173b149fb93124f653/7ac154f98903b8e2.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4470,
+   "town": {
+    "name": "Nichols",
+    "mi": 2
+   },
+   "cover": {
+    "developed": 12,
+    "pines": 16,
+    "crops": 33,
+    "wooded swamp": 39
+   },
+   "woods": 55
+  },
+  {
+   "id": "mossyoak:121948",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/welch-road-tract-clarendon-south-carolina/121948/",
+   "title": "Welch Road Tract",
+   "acres": 68.33,
+   "price": 349000,
+   "county": "Clarendon",
+   "state": "SC",
+   "lat": 33.882553,
+   "lon": -79.982005,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5026/gallery-file/a71a0d71-032c-414b-aeba-acc62e8cab7c/e9661d3b9e0531f6.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5108,
+   "town": {
+    "name": "Turbeville",
+    "mi": 2
+   },
+   "cover": {
+    "pines": 60,
+    "crops": 26,
+    "wooded swamp": 14
+   },
+   "woods": 74
+  },
+  {
+   "id": "mossyoak:124221",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/four-corners-lexington-south-carolina/124221/",
+   "title": "Four Corners",
+   "acres": 68.58,
+   "price": 3500000,
+   "county": "Lexington",
+   "state": "SC",
+   "lat": 33.869121,
+   "lon": -81.384318,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5861/gallery-file/df14fef9b9ba8b71a3dc80e50576a617/35c1d54044be9238.png",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 51035,
+   "town": {
+    "name": "Gilbert",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 33,
+    "pines": 41,
+    "mixed woods": 1,
+    "grass": 2,
+    "pasture/hay": 3,
+    "crops": 19,
+    "wooded swamp": 0
+   },
+   "woods": 42
+  },
+  {
+   "id": "mossyoak:111524",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/68-98-acres-of-residential-and-recreational-land-for-sale-in-horry-county-sc-horry-south-carolina/111524/",
+   "title": "68.98 acres of Residential and Recreational Land For Sale in Horry County SC!",
+   "acres": 68.98,
+   "price": 624900,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 34.1481,
+   "lon": -78.9702,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4229/gallery-file/7380b82dce34103e7def571a38aadd40/8e70de2c6a90a1f3.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 9059,
+   "town": {
+    "name": "Green Sea",
+    "mi": 1
+   },
+   "cover": {
+    "developed": 7,
+    "pines": 0,
+    "crops": 83,
+    "wooded swamp": 9
+   },
+   "woods": 9
+  },
+  {
+   "id": "mossyoak:114516",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/young-circle-farm-lancaster-south-carolina/114516/",
+   "title": "Young Circle Farm",
+   "acres": 70,
+   "price": 490000,
+   "county": "Lancaster",
+   "state": "SC",
+   "lat": 34.598048,
+   "lon": -80.504352,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5027/gallery-file/a301e312f8357e4ceb1a7485d54f2aea/2f8bb1067db32790.png",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7000,
+   "town": {
+    "name": "Kershaw",
+    "mi": 6
+   },
+   "cover": {
+    "developed": 4,
+    "hardwoods": 38,
+    "pines": 31,
+    "mixed woods": 17,
+    "grass": 2,
+    "pasture/hay": 5,
+    "crops": 2
+   },
+   "woods": 86
+  },
+  {
+   "id": "mossyoak:112623",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/72-48-acres-of-farm-land-for-sale-in-horry-county-sc-horry-south-carolina/112623/",
+   "title": "72.48 acres of Farm Land For Sale in Horry County, SC!",
+   "acres": 72.48,
+   "price": 1099000,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 34.112591,
+   "lon": -79.089229,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4229/gallery-file/eb67c4a602df5d3419274648ee7d944b/05c7eaf0a6326456.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 15163,
+   "town": {
+    "name": "Ketchuptown",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 13,
+    "pines": 2,
+    "shrub/cutover": 0,
+    "crops": 64,
+    "wooded swamp": 20
+   },
+   "woods": 22
+  },
+  {
+   "id": "whitetail:118186",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/south-carolina/darlington/beautiful-pasture-with-mature-mixed-timber-plus-i-20-us-401-fronatge",
+   "title": null,
+   "acres": 73.58,
+   "price": 439000,
+   "county": "Darlington",
+   "state": "SC",
+   "zip": "29161",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/8/118186-beautiful-pasture-with-mature-mixed-timber-plus-i-20-us-401-fronatge.jpg",
+   "lat": 34.20975,
+   "lon": -80.0155,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5966,
+   "town": {
+    "name": "Lamar",
+    "mi": 4
+   },
+   "cover": {
+    "developed": 0,
+    "pines": 4,
+    "shrub/cutover": 2,
+    "crops": 27,
+    "wooded swamp": 66
+   },
+   "woods": 72
+  },
+  {
+   "id": "whitetail:119604",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/wilkes/hutton-creek-tract",
+   "title": null,
+   "acres": 74.04,
+   "price": 288756,
+   "county": "Wilkes",
+   "state": "GA",
+   "zip": "30660",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/9/119604-hutton-creek-tract.jpg",
+   "lat": 33.864,
+   "lon": -82.8954,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 3900,
+   "town": {
+    "name": "Rayle",
+    "mi": 5
+   },
+   "cover": {
+    "hardwoods": 18,
+    "pines": 58,
+    "mixed woods": 4,
+    "shrub/cutover": 6,
+    "grass": 10,
+    "wooded swamp": 4
+   },
+   "woods": 90
+  },
+  {
+   "id": "whitetail:115325",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/chattooga/homesites-with-mountain-views-hunting-and-timber-near-summerville",
+   "title": null,
+   "acres": 74.16,
+   "price": 379000,
+   "county": "Chattooga",
+   "state": "GA",
+   "zip": "30747",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/1/5/115325-homesites-with-mountain-views-hunting-and-timber-near-summerville.jpg",
+   "lat": 34.4781,
+   "lon": -85.3776,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5111,
+   "town": {
+    "name": "Summerville",
+    "mi": 2
+   },
+   "cover": {
+    "developed": 18,
+    "hardwoods": 38,
+    "pines": 11,
+    "mixed woods": 19,
+    "shrub/cutover": 0,
+    "pasture/hay": 13
+   },
+   "woods": 68
+  },
+  {
+   "id": "mossyoak:105384",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/kings-creek-tract-4-york-south-carolina/105384/",
+   "title": "Kings Creek Tract 4",
+   "acres": 75.2,
+   "price": 458817,
+   "county": "York",
+   "state": "SC",
+   "lat": 35.045577,
+   "lon": -81.467197,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3185/gallery-file/c6c50f674e5494f896dfaccabc15a79d/c1115830c0f4cf34.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6101,
+   "town": {
+    "name": "Smyrna",
+    "mi": 3
+   },
+   "cover": {
+    "hardwoods": 7,
+    "pines": 91,
+    "mixed woods": 1,
+    "shrub/cutover": 1
+   },
+   "woods": 100
+  },
+  {
+   "id": "uchunt:the-sand-bar-77-77-acres-montezuma-ga",
+   "source": "UC Hunting Properties",
+   "url": "https://www.uchuntingproperties.com/properties/georgia/macon/the-sand-bar-77-77-acres-montezuma-ga/",
+   "title": "The Sand Bar 77 | 77 Acres…",
+   "acres": 77,
+   "price": 424991,
+   "county": "Macon",
+   "state": "GA",
+   "city": "Montezuma",
+   "status": "for sale",
+   "photo": "https://www.uchuntingproperties.com/wp-content/uploads/2026/08/DJI_20260811114146_0115_D-scaled-325x235-c-default.jpg",
+   "lat": 32.3046991,
+   "lon": -84.0385747,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5519,
+   "town": {
+    "name": "Montezuma",
+    "mi": 1
+   },
+   "cover": {
+    "water": 8,
+    "mixed woods": 4,
+    "wooded swamp": 87,
+    "marsh": 1
+   },
+   "woods": 91
+  },
+  {
+   "id": "mossyoak:105397",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/kings-creek-tract-2-york-south-carolina/105397/",
+   "title": "Kings Creek Tract 2",
+   "acres": 79.7,
+   "price": 471427,
+   "county": "York",
+   "state": "SC",
+   "lat": 35.042005,
+   "lon": -81.460725,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3185/gallery-file/c2c0520b6251270555bcc2030e6a4c06/b12812b184b72cc4.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5915,
+   "town": {
+    "name": "Smyrna",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 11,
+    "hardwoods": 13,
+    "pines": 10,
+    "mixed woods": 6,
+    "shrub/cutover": 54,
+    "grass": 0,
+    "pasture/hay": 5
+   },
+   "woods": 83
+  },
+  {
+   "id": "mossyoak:115715",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/blackwater-land-group-block-c-2-dillon-south-carolina/115715/",
+   "title": "Blackwater Land Group Block C - 2",
+   "acres": 82,
+   "price": 352000,
+   "county": "Dillon",
+   "state": "SC",
+   "lat": 34.536516,
+   "lon": -79.405972,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/5027/gallery-file/afc5d6fd1e2927e17b358a9c7932d623/83e10b192de364cd.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 4293,
+   "town": {
+    "name": "Little Rock",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 7,
+    "pines": 10,
+    "shrub/cutover": 52,
+    "grass": 29,
+    "wooded swamp": 2,
+    "marsh": 1
+   },
+   "woods": 64
+  },
+  {
+   "id": "mossyoak:125165",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/84ac-1975-bowlin-lane-york-sc-york-co-york-south-carolina/125165/",
+   "title": "+/-84ac - 1975 Bowlin Lane York, SC - York Co",
+   "acres": 84,
+   "price": 925000,
+   "county": "York",
+   "state": "SC",
+   "lat": 34.918168,
+   "lon": -81.222058,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/2551/gallery-file/6d8fd617dbf3e2c1e12be59585cdb1f9/b07a32e15d9f9bca.png",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 11012,
+   "town": {
+    "name": "McConnells",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 1,
+    "hardwoods": 29,
+    "pines": 31,
+    "mixed woods": 33,
+    "pasture/hay": 7
+   },
+   "woods": 93
+  },
+  {
+   "id": "mossyoak:90130",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/longleaf-farm-investment-hunting-marion-georgia/90130/",
+   "title": "Longleaf Farm Investment & Hunting",
+   "acres": 84.08,
+   "price": 332500,
+   "county": "Marion",
+   "state": "GA",
+   "lat": 32.446043,
+   "lon": -84.426528,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/948/gallery-file/A3qFbS35kR5wvxX0FXPpMfgzD5btmzsMASmKl9jK/WZCGkOY2CfyKdNsf.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 3955,
+   "town": {
+    "name": "Tazewell",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 12,
+    "hardwoods": 6,
+    "pines": 23,
+    "shrub/cutover": 7,
+    "grass": 51,
+    "pasture/hay": 1,
+    "crops": 0
+   },
+   "woods": 36
+  },
+  {
+   "id": "mossyoak:106768",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/bucks-17-1-horry-south-carolina/106768/",
+   "title": "Bucks 17-1",
+   "acres": 84.65,
+   "price": 507904,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 33.87365,
+   "lon": -79.162725,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4574/gallery-file/7138c1609925d8d983c203e43ae320a8/38cc34b7b446367d.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 6000,
+   "town": {
+    "name": "Homewood",
+    "mi": 7
+   },
+   "cover": {
+    "developed": 2,
+    "pines": 15,
+    "shrub/cutover": 2,
+    "grass": 0,
+    "crops": 51,
+    "wooded swamp": 30
+   },
+   "woods": 47
+  },
+  {
+   "id": "mossyoak:119723",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/the-fire-tower-pine-plantation-pond-and-preserve-dodge-georgia/119723/",
+   "title": "The Fire Tower Pine Plantation, Pond, and Preserve",
+   "acres": 86,
+   "price": 995000,
+   "county": "Dodge",
+   "state": "GA",
+   "lat": 32.20499,
+   "lon": -83.21039,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3332/gallery-file/ad539ad730faa3ecb315e0ebc9a97dbc/1f58f12489cb317f.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 11570,
+   "town": {
+    "name": "Eastman",
+    "mi": 2
+   },
+   "cover": {
+    "water": 3,
+    "developed": 14,
+    "pines": 9,
+    "mixed woods": 2,
+    "shrub/cutover": 11,
+    "grass": 28,
+    "pasture/hay": 11,
+    "crops": 10,
+    "wooded swamp": 10,
+    "marsh": 3
+   },
+   "woods": 32
+  },
+  {
+   "id": "mossyoak:62094",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/bucks-18-tract-horry-south-carolina/62094/",
+   "title": "Bucks 18 Tract",
+   "acres": 88.6,
+   "price": 261398,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 33.878948,
+   "lon": -79.181584,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3192/gallery-file/iJgAuVgnalmfjy9UKEAQWTCmqTvqjyKDVbFmgoMM/w8ot6ycowy0QtkfK.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 2950,
+   "town": {
+    "name": "Homewood",
+    "mi": 8
+   },
+   "cover": {
+    "developed": 7,
+    "pines": 2,
+    "shrub/cutover": 1,
+    "crops": 1,
+    "wooded swamp": 89
+   },
+   "woods": 92
+  },
+  {
+   "id": "mossyoak:48969",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/bucks-6-7-tract-1-horry-south-carolina/48969/",
+   "title": "Bucks 6/7 Tract 1",
+   "acres": 93.05,
+   "price": 511874,
+   "county": "Horry",
+   "state": "SC",
+   "lat": 33.795869,
+   "lon": -79.199558,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/3191/gallery-file/gC82n0UaQxEVx5HtU7FFQWyHsAJgJgPJ3YIscj3p/ChDw50PmC1vxk0eh.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5501,
+   "town": {
+    "name": "Conway",
+    "mi": 9
+   },
+   "cover": {
+    "water": 0,
+    "pines": 8,
+    "shrub/cutover": 3,
+    "grass": 0,
+    "crops": 11,
+    "wooded swamp": 77,
+    "marsh": 0
+   },
+   "woods": 88
+  },
+  {
+   "id": "mossyoak:34180",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/nicholls-property-coffee-georgia/34180/",
+   "title": "Nicholls Property",
+   "acres": 98.6,
+   "price": 215000,
+   "county": "Coffee",
+   "state": "GA",
+   "lat": 31.518702,
+   "lon": -82.646102,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/1836/gallery-file/UcXliLo14r1FAmTIclvJVIOB3jyrCDkiYQ2uNszo/63601c8295054.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 2181,
+   "town": {
+    "name": "Nicholls",
+    "mi": 0
+   },
+   "cover": {
+    "developed": 18,
+    "pines": 7,
+    "wooded swamp": 75
+   },
+   "woods": 82
+  },
+  {
+   "id": "mossyoak:79708",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/ridgeview-west-tract-chester-south-carolina/79708/",
+   "title": "Ridgeview West Tract",
+   "acres": 100,
+   "price": 702648,
+   "county": "Chester",
+   "state": "SC",
+   "lat": 34.699095,
+   "lon": -81.295581,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/4574/gallery-file/afe6780c768d815498337a2de1c249b9/a94ec000fcd06e0f.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 7026,
+   "town": {
+    "name": "Gayle Mill",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 0,
+    "hardwoods": 13,
+    "pines": 62,
+    "mixed woods": 9,
+    "shrub/cutover": 15
+   },
+   "woods": 99
+  },
+  {
+   "id": "mossyoak:121089",
+   "source": "Mossy Oak Properties",
+   "url": "https://www.mossyoakproperties.com/property/100-ac-recreational-tract-in-clinch-county-clinch-georgia/121089/",
+   "title": "100+/- Ac Recreational Tract in Clinch County",
+   "acres": 100,
+   "price": 300000,
+   "county": "Clinch",
+   "state": "GA",
+   "lat": 31.011231,
+   "lon": -82.831683,
+   "status": "for sale",
+   "photo": "https://images.realstack.com/w440xh330xcrop/uploads/user/827/gallery-file/d120ba06-64a2-42ed-8f6d-db1a7b2b7b13/914f0ecaee762775.jpg",
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 3000,
+   "town": {
+    "name": "Du Pont",
+    "mi": 3
+   },
+   "cover": {
+    "developed": 5,
+    "pines": 31,
+    "shrub/cutover": 1,
+    "wooded swamp": 62,
+    "marsh": 0
+   },
+   "woods": 94
+  },
+  {
+   "id": "whitetail:120129",
+   "source": "Whitetail Properties",
+   "url": "https://www.whitetailproperties.com/hunting-land/georgia/hancock/little-island-creek-tract",
+   "title": null,
+   "acres": 100,
+   "price": 499999,
+   "county": "Hancock",
+   "state": "GA",
+   "zip": "31087",
+   "status": "for sale",
+   "photo": "https://wpsite-stage.s3.us-east-2.amazonaws.com/listings/thumbs/1/2/0/120129-little-island-creek-tract.jpg",
+   "lat": 33.2294,
+   "lon": -83.1375,
+   "firstSeen": "2026-12-20",
+   "lastSeen": "2026-12-20",
+   "perAcre": 5000,
+   "town": {
+    "name": "Crooked Creek",
+    "mi": 8
+   },
+   "cover": {
+    "developed": 9,
+    "hardwoods": 9,
+    "pines": 48,
+    "mixed woods": 21,
+    "grass": 10,
+    "pasture/hay": 4
+   },
+   "woods": 78
+  }
+ ]
+}

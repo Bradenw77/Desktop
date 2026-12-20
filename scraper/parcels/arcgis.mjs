@@ -8,15 +8,13 @@ export async function getJSON(url, body, { tries = 4, timeout = 60000 } = {}) {
   for (let i = 0; i < tries; i++) {
     try {
       const ctl = new AbortController();
-      const t = setTimeout(() => ctl.abort(), timeout);
-      const res = await fetch(url, {
+      const t = setTimeout(() => ctl.abort(), timeout); // covers the whole response, body included
+      const j = await fetch(url, {
         method: body ? 'POST' : 'GET',
         headers: { 'User-Agent': UA, ...(body ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) },
         body: body ? new URLSearchParams(body).toString() : undefined,
         signal: ctl.signal,
-      }).finally(() => clearTimeout(t));
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const j = await res.json();
+      }).then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); }).finally(() => clearTimeout(t));
       if (j.error) throw new Error(`ArcGIS ${j.error.code}: ${j.error.message} ${(j.error.details || []).join(' ')}`);
       return j;
     } catch (e) {

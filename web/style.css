@@ -198,3 +198,9 @@ dialog menu { flex-wrap: wrap; } dialog menu button { flex: 1 1 auto; }
 .map-msg { margin: 0; padding: 8px 10px; padding-bottom: max(8px, env(safe-area-inset-bottom)); font-size: 13px; background: #1b1f1b; }
 .map-msg .yl { color: #ffeb3b; }
 .leaflet-container img.leaflet-tile { mix-blend-mode: normal; width: 256.5px !important; height: 256.5px !important; }
+
+/* For sale */
+.card.sale { overflow: hidden; }
+.sale-photo { float: right; width: 108px; height: 81px; object-fit: cover; border-radius: 8px; margin: 0 0 6px 10px; background: #ddd; }
+.card.sale .btns { clear: both; align-items: center; }
+.card.sale .btns a.primary { background: var(--green-2, #4c7a34); color: #fff; border-color: transparent; }

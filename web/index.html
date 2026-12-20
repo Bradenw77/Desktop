@@ -78,6 +78,48 @@
     </section>
 
     <!-- Landowners (private land, encrypted) -->
+    <!-- Land for sale (public broker listings, checked daily) -->
+    <section id="tab-sale" class="tab" data-tab="sale" hidden>
+      <div class="filters">
+        <div class="row wrap">
+          <select id="saleAcres" aria-label="Acres" style="flex:1">
+            <option value="30-60">30–60 acres</option>
+            <option value="20-40">20–40 acres</option>
+            <option value="40-80">40–80 acres</option>
+            <option value="20-100">20–100 acres</option>
+          </select>
+          <select id="saleSort" aria-label="Sort" style="flex:1">
+            <option value="near">Nearest first</option>
+            <option value="newest">Newest first</option>
+            <option value="ppa">Lowest $/acre</option>
+            <option value="acres">Most acres</option>
+          </select>
+        </div>
+        <div class="row wrap">
+          <input id="saleNear" list="salePlaceList" type="search" placeholder="Near a town (e.g. Olar, SC)" autocomplete="off" style="flex:2;min-width:160px;margin:0">
+          <datalist id="salePlaceList"></datalist>
+          <select id="saleRadius" aria-label="Distance" style="flex:1">
+            <option value="25">within 25 mi</option>
+            <option value="50">within 50 mi</option>
+            <option value="75">within 75 mi</option>
+            <option value="100">within 100 mi</option>
+            <option value="0">any distance</option>
+          </select>
+        </div>
+        <div class="row wrap">
+          <select id="salePines" aria-label="Pines" style="flex:1">
+            <option value="100">Any amount of pine</option>
+            <option value="50">Pines 50% or less</option>
+            <option value="25">Pines 25% or less</option>
+          </select>
+        </div>
+        <p id="saleNearMsg" class="small muted" hidden></p>
+      </div>
+      <p id="saleCount" class="small muted"></p>
+      <div id="saleList" class="list"></div>
+      <details class="more" open><summary>More places to look near Olar &amp; Denmark</summary><div id="saleLook"></div></details>
+    </section>
+
     <section id="tab-land" class="tab" data-tab="land" hidden>
       <div id="landLocked" class="filters">
         <h2 style="margin-top:4px">Private landowners</h2>
@@ -180,6 +222,10 @@
       <svg viewBox="0 0 24 24"><path d="M3 20h18L14 7l-3 5-2-3z"/></svg>
       <span>Landowners</span><i id="badgeLand"></i>
     </button>
+    <button role="tab" data-go="sale" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3z"/></svg>
+      <span>For sale</span>
+    </button>
     <button role="tab" data-go="sources" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z"/></svg>
       <span>Sources</span>
@@ -264,5 +310,6 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="app.js" type="module"></script>
   <script src="landowners.js" type="module"></script>
+  <script src="forsale.js" type="module"></script>
 </body>
 </html>
