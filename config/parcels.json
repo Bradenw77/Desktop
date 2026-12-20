@@ -549,6 +549,67 @@
         ]
       },
       "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EmanuelCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "sc-bamberg",
+      "name": "Bamberg",
+      "state": "SC",
+      "region": "SC Lowcountry / Midlands",
+      "url": "https://services.arcgis.com/FlyfoAnv0bvzWQFS/arcgis/rest/services/Bamberg_County/FeatureServer/0",
+      "where": "1=1",
+      "fields": {
+        "id": [
+          "taxMapNumb",
+          "PIN"
+        ],
+        "acres": [
+          "taxTotAcre",
+          "ACRES"
+        ],
+        "owner": [
+          "taxName"
+        ],
+        "landClass": [
+          "CLU"
+        ]
+      },
+      "noMail": true,
+      "note": "Bamberg owner names are from a 2020 copy of the county map (Lower Savannah Council of Governments) with no mailing addresses: confirm the current owner and address on the county site before writing.",
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652"
+    },
+    {
+      "id": "sc-barnwell",
+      "name": "Barnwell",
+      "state": "SC",
+      "region": "SC Lowcountry / Midlands",
+      "url": "https://services8.arcgis.com/qqnlHdXochyJPfSY/arcgis/rest/services/Parcel_Data_Cama/FeatureServer/0",
+      "where": "1=1",
+      "fields": {
+        "id": [
+          "TaxPIN",
+          "Map_Number"
+        ],
+        "acres": [
+          "Tot_Number_Acres",
+          "DeedAc"
+        ],
+        "owner": [
+          "Name"
+        ],
+        "careOf": [
+          "Name_2"
+        ],
+        "mailStreet": [
+          "Address_1"
+        ],
+        "mailCityStateZip": [
+          "Address_2"
+        ],
+        "mailZip": [
+          "Zip_Code"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643"
     }
   ],
   "manualCounties": [
@@ -556,17 +617,6 @@
       "name": "Calhoun",
       "state": "SC",
       "url": "https://gis.aecomonline.net/Calhounparcel/"
-    },
-    {
-      "name": "Bamberg",
-      "state": "SC",
-      "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652",
-      "note": "free login"
-    },
-    {
-      "name": "Barnwell",
-      "state": "SC",
-      "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643"
     },
     {
       "name": "Allendale",

@@ -147,6 +147,41 @@ async function whitetailDetail(l) {
   if (!l.price) l.price = num(html.match(/"price":\s*(\d+)/)?.[1]);
 }
 
+
+// ---------- LandHub: general land marketplace (owners, agents, auctions). County pages carry all
+// listings as JSON; robots.txt allows these pages (only ?page= and search URLs are disallowed). ----------
+const CFG = JSON.parse(await readFile(path.join(ROOT, 'config/parcels.json'), 'utf8'));
+const EXTRA = [['Aiken', 'SC'], ['Calhoun', 'SC'], ['Clarendon', 'SC'], ['Allendale', 'SC']];
+const LH_COUNTIES = [...new Map([...CFG.counties.map((c) => [c.name, c.state]), ...CFG.manualCounties.map((c) => [c.name, c.state]), ...EXTRA]
+  .map(([n, st]) => [`${n.replace(/^Macon-/, '')}|${st}`, [n.replace(/^Macon-/, ''), st]])).values()];
+const STATE_SLUG = { SC: 'south-carolina', GA: 'georgia' };
+async function landHub() {
+  const out = [], seen = new Set();
+  for (const [county, st] of LH_COUNTIES) {
+    const html = await get(`https://www.landhub.com/property-for-sale/${STATE_SLUG[st]}-land-for-sale/${county.toLowerCase().replace(/\s+/g, '-')}`);
+    const m = html?.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    if (!m) continue;
+    let rows = [];
+    try { rows = JSON.parse(m[1]).props.pageProps.dataFromServer || []; } catch {}
+    const hrefs = [...html.matchAll(/href="(\/property\/[^"]+-(\d+))"/g)];
+    for (const p of rows) {
+      if (p.deleted || !/sale|auction/i.test(p.listing_type || '') || seen.has(p.id)) continue;
+      seen.add(p.id); // a county page with few listings is padded with nearby ones: keep each once
+      const href = hrefs.find((h) => h[2] === String(p.id))?.[1] || `/property/${p.id}`;
+      let img = null;
+      try { img = JSON.parse(p.image || '[]')[0]; } catch {}
+      out.push({
+        id: `landhub:${p.id}`, source: 'LandHub', url: `https://www.landhub.com${href}`, title: ent(p.title || ''),
+        acres: num(p.acres), price: num(p.price) || null, county: p.county || county, state: /georgia/i.test(p.state) ? 'GA' : /south carolina/i.test(p.state) ? 'SC' : st, city: p.city || null, zip: p.zipcode || null,
+        lat: num(p.latitude), lon: num(p.longitude) ? -Math.abs(num(p.longitude)) : null,
+        status: /auction/i.test(p.listing_type) ? 'auction' : 'for sale', listed: (p.created_at || '').slice(0, 10) || null,
+        photo: img ? (/^https?:/.test(img) ? img : `https://img.landhub.com/property/${p.id}/${img}`) : null,
+      });
+    }
+  }
+  return out;
+}
+
 // Circle of the listing's area around its map point: a stand-in for the boundary when reading land cover.
 function circle(lat, lon, acres) {
   const r = Math.sqrt((acres * 4046.86) / Math.PI);
@@ -157,11 +192,14 @@ function circle(lat, lon, acres) {
 }
 
 const prev = await readFile(OUT, 'utf8').then(JSON.parse).catch(() => ({ listings: [] }));
-const old = new Map(prev.listings.map((l) => [l.id, l]));
+const prevKept = prev.listings.filter((l) => !/^(mossyoak|whitetail):/.test(l.id));
+const old = new Map(prevKept.map((l) => [l.id, l]));
 const today = new Date().toISOString().slice(0, 10);
 const sources = [];
 let all = [];
-for (const [name, fn, detail] of [['Mossy Oak Properties', mossyOak], ['UC Hunting Properties', ucHunting, ucDetail], ['Whitetail Properties', whitetail, whitetailDetail]]) {
+// Mossy Oak Properties and Whitetail Properties are left out by request: their listings run expensive.
+// The parsers stay below in case they're wanted again.
+for (const [name, fn, detail] of [['LandHub', landHub], ['UC Hunting Properties', ucHunting, ucDetail]]) {
   const t0 = Date.now();
   try {
     let ls = (await fn()).filter((l) => l.acres >= MIN_AC && l.acres <= MAX_AC && l.status !== 'sold');

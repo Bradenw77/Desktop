@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T17:35:46.714Z",
+ "generated": "2026-12-20T22:56:20.400Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -20,7 +20,7 @@
    "region": "SC Lowcountry / Midlands",
    "parcels": 6110,
    "owners": 3838,
-   "leads": 2053,
+   "leads": 2023,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1046&LayerID=23500&PageTypeID=1&PageID=9797",
    "note": null,
    "dataDate": "2026-11-23"
@@ -55,8 +55,8 @@
    "state": "GA",
    "region": "Middle Georgia",
    "parcels": 1567,
-   "owners": 791,
-   "leads": 310,
+   "owners": 780,
+   "leads": 303,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-08-19"
@@ -68,7 +68,7 @@
    "region": "Middle Georgia",
    "parcels": 1512,
    "owners": 863,
-   "leads": 406,
+   "leads": 398,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=HoustonCountyGA&Layer=Parcels&PageType=Search",
    "note": "This layer has the owner's name but not their mailing address: look it up on the county's qPublic page.",
    "dataDate": "2025-03-20"
@@ -92,7 +92,7 @@
    "region": "Middle Georgia",
    "parcels": 1684,
    "owners": 1193,
-   "leads": 761,
+   "leads": 762,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WilkinsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-10-05"
@@ -116,7 +116,7 @@
    "region": "Middle Georgia",
    "parcels": 1555,
    "owners": 1213,
-   "leads": 566,
+   "leads": 565,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-12-18"
@@ -152,7 +152,7 @@
    "region": "SC Lowcountry / Midlands",
    "parcels": 3721,
    "owners": 1917,
-   "leads": 919,
+   "leads": 883,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1154&LayerID=30904&PageTypeID=2&PageID=12532",
    "note": null,
    "dataDate": null
@@ -180,36 +180,49 @@
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EmanuelCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2025-09-16"
+  },
+  {
+   "id": "sc-bamberg",
+   "name": "Bamberg",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 11740,
+   "owners": 1393,
+   "leads": 834,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652",
+   "note": "Bamberg owner names are from a 2020 copy of the county map (Lower Savannah Council of Governments) with no mailing addresses: confirm the current owner and address on the county site before writing.",
+   "dataDate": "2020-07-10"
+  },
+  {
+   "id": "sc-barnwell",
+   "name": "Barnwell",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 16761,
+   "owners": 1492,
+   "leads": 780,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643",
+   "note": null,
+   "dataDate": "2026-12-02"
   }
  ],
  "excluded": {
-  "no owner on record": 10,
-  "over 800 acres": 447,
-  "under 50 acres": 12235,
-  "timber company": 68,
-  "hunting club": 20,
-  "utility": 89,
-  "government": 388,
-  "conservation": 40,
-  "large holder (1,500+ acres)": 378,
-  "church/nonprofit": 150
+  "no owner on record": 11,
+  "over 800 acres": 444,
+  "under 50 acres": 13536,
+  "timber company": 75,
+  "hunting club": 23,
+  "utility": 91,
+  "government": 422,
+  "conservation": 41,
+  "large holder (1,500+ acres)": 364,
+  "church/nonprofit": 159
  },
  "manualCounties": [
   {
    "name": "Calhoun",
    "state": "SC",
    "url": "https://gis.aecomonline.net/Calhounparcel/"
-  },
-  {
-   "name": "Bamberg",
-   "state": "SC",
-   "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652",
-   "note": "free login"
-  },
-  {
-   "name": "Barnwell",
-   "state": "SC",
-   "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643"
   },
   {
    "name": "Allendale",
@@ -308,12 +321,12 @@
    "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WheelerCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
- "total": 13936,
+ "total": 15469,
  "byType": {
-  "business": 2821,
-  "trust": 941,
-  "individual": 9058,
-  "estate": 1116
+  "business": 3088,
+  "trust": 1047,
+  "individual": 10037,
+  "estate": 1297
  },
- "strong": 1343
+ "strong": 1459
 }

@@ -71,10 +71,14 @@ for (const county of counties) {
   const lastEdit = res.info.editingInfo?.dataLastEditDate;
   // Parcels >= parcelMinAcres, grouped by owner.
   const owners = new Map();
+  const seen = new Set(); // some county layers list a parcel twice (current and next tax year)
   for (const { oid, a, c: c0 } of res.rows) {
     const c = c0 || (F.lat && num(a[F.lat[0]]) ? { y: num(a[F.lat[0]]), x: -Math.abs(num(a[F.lon[0]])) } : null);
     const acres = acresOf(a, F.acres);
     if (acres < cfg.parcelMinAcres) continue;
+    const pid = pick(a, F.id).replace(/[.\s]+$/, '');
+    if (pid && seen.has(pid)) continue;
+    seen.add(pid);
     const owner = joinF(a, F.owner);
     let mail = null;
     if (!county.noMail) {

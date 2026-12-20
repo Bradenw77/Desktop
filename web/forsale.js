@@ -91,10 +91,11 @@ function render() {
 
 function renderLook(lo, hi) {
   const rows = LOOK.map(([c, st]) => `<li><b>${esc(c)}</b>:
+    <a href="https://www.zillow.com/${slug(c)}-county-${st.toLowerCase()}/land/" target="_blank" rel="noopener">Zillow</a> ·
+    <a href="https://www.realtor.com/realestateandhomes-search/${c.replace(/\s+/g, '-')}-County_${st}/type-land" target="_blank" rel="noopener">Realtor.com</a> ·
     <a href="https://www.landwatch.com/${STATE_NAME[st]}-land-for-sale/${slug(c)}-county" target="_blank" rel="noopener">LandWatch</a> ·
-    <a href="https://www.land.com/${c.replace(/\s+/g, '-')}-County-${st}/hunting-land" target="_blank" rel="noopener">Land.com</a> ·
     <a href="https://www.landsearch.com/properties/${slug(c)}-county-${st.toLowerCase()}" target="_blank" rel="noopener">LandSearch</a></li>`).join('');
-  $('#saleLook').innerHTML = `<p class="small">Most listings near Olar and Denmark are on these big sites, which don't allow automated checking. Open a county, set acres to ${lo}–${hi}, and tap <b>Save search</b>: they'll email you new listings.</p><ul class="about-list">${rows}</ul>
+  $('#saleLook').innerHTML = `<p class="small">These big sites don't allow automated checking, so they aren't in the list above. Open a county, set acres to ${lo}–${hi}, and save the search: they'll email you new listings.</p><ul class="about-list">${rows}</ul>
     <p class="small muted">Checked daily here: ${(data.sources || []).map((s) => `${esc(s.name)} ${s.ok ? `(${s.count})` : '(failed today)'}`).join(' · ')}.</p>`;
 }
 

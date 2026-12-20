@@ -22,6 +22,7 @@ const COVER_LABEL = { pines: 'planted pine', grass: 'grass/clear-cut', 'shrub/cu
 const TYPES = [['all', 'All owners'], ['business', 'Business/LLC'], ['trust', 'Trust'], ['individual', 'Individual'], ['estate', 'Estate/heirs']];
 
 let leads = null;
+let noMailCounties = new Set();
 let places = [];
 let nearPt = null; // [lat, lon, name] of the town typed in 'Near a town'
 let meta = null;
@@ -57,6 +58,8 @@ async function unlock(pass, remember) {
     let payload;
     try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
     leads = payload.leads; meta = m;
+    // Counties whose public data has no mailing addresses at all (e.g. Bamberg): don't hide them for it.
+    noMailCounties = new Set([...new Set(leads.map((l) => l.countyId))].filter((c) => !leads.some((l) => l.countyId === c && l.mail)));
     places = await fetch('data/places.json').then((r) => (r.ok ? r.json() : { places: [] })).then((j) => j.places).catch(() => []);
     $('#placeList').innerHTML = places.map(([n, st]) => `<option value="${esc(n)}, ${st}">`).join('');
     resolveNear();
@@ -114,7 +117,7 @@ function filtered() {
     if (ui.absentee && !(l.absentee === 'far' || l.absentee === 'out of state')) return false;
     if (ui.woods && !((l.woods ?? 0) >= 50)) return false;
     if (ui.creek && !l.streams) return false;
-    if (ui.mail && !l.mail) return false;
+    if (ui.mail && !l.mail && !noMailCounties.has(l.countyId)) return false;
     if (ui.road && l.access?.type !== 'road') return false;
     const m = mix(l.cover);
     if (ui.pines < 100 && (!m || m.pines > ui.pines)) return false;

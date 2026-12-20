@@ -43,5 +43,11 @@
  },
  "ga-emanuel": {
   "url": "https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Emanuel_CountyWide_GeoData_View/FeatureServer/20"
+ },
+ "sc-bamberg": {
+  "url": "https://services.arcgis.com/FlyfoAnv0bvzWQFS/arcgis/rest/services/Bamberg_County/FeatureServer/0"
+ },
+ "sc-barnwell": {
+  "url": "https://services8.arcgis.com/qqnlHdXochyJPfSY/arcgis/rest/services/Parcel_Data_Cama/FeatureServer/0"
  }
 }
