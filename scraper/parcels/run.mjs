@@ -17,6 +17,7 @@ import { queryAll, geometries, ringCentroid } from './arcgis.mjs';
 import { classifyOwner, parseCityStateZip, zip5, titleCase, ownerKey, STATE_ABBR } from './owners.mjs';
 import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
 import { habitatFor, combineCover, woodsPct } from './habitat.mjs';
+import { buildingsOn, sumBuildings } from './buildings.mjs';
 import { roadAccess } from './access.mjs';
 import { scoreLead, absenteeBand } from './score.mjs';
 import { encryptJSON, decryptJSON } from './crypto.mjs';
@@ -133,7 +134,7 @@ for (const county of counties) {
   for (const { g } of cand) for (const p of g.parcels) {
     used.add(p.key);
     const e = cache[p.key];
-    if (p.acres >= cfg.habitatMinParcelAcres && (!fresh(e) || !e.road) && !flag('--no-habitat')) need.push(p);
+    if (p.acres >= cfg.habitatMinParcelAcres && (!fresh(e) || !e.road || !e.bld) && !flag('--no-habitat')) need.push(p);
   }
   if (need.length) {
     const geo = await geometries(county.url, res.oidField, need.map((p) => p.oid));
@@ -146,7 +147,8 @@ for (const county of counties) {
         const old = cache[p.key];
         const hab = fresh(old) ? { cover: old.cover, water: old.water, at: old.at } : await habitatFor(gm);
         const road = old?.road || (await roadAccess(gm).catch(() => null));
-        cache[p.key] = { ...hab, road, lat: p.lat ?? old?.lat, lon: p.lon ?? old?.lon };
+        const bld = old?.bld || (await buildingsOn(gm).catch(() => null));
+        cache[p.key] = { ...hab, road, bld, lat: p.lat ?? old?.lat, lon: p.lon ?? old?.lon };
       } catch {}
       if (++done % 200 === 0) {
         console.log(`  ${county.name}: habitat ${done}/${need.length}`);
@@ -188,6 +190,7 @@ for (const county of counties) {
       center: center && { lat: +center[0].toFixed(5), lon: +center[1].toFixed(5) },
       cover, woods: woodsPct(cover), streams: count || names.size ? { count, names: [...names].slice(0, 4) } : null,
       access: access ? { type: access, roads: [...roadNames].slice(0, 3) } : null,
+      buildings: sumBuildings(g.parcels.map((p) => cache[p.key]?.bld)),
       town: town && { name: town.name, mi: Math.round(town.mi) },
       landClass: [...g.landClass].slice(0, 3), viewer: county.viewer, note: county.note || null,
     };

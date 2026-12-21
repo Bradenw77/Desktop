@@ -31,7 +31,7 @@ let places = [];
 let nearPt = null; // [lat, lon, name] of the town typed in 'Near a town'
 let meta = null;
 let shown = PAGE;
-const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '100-400', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+const ui = Object.assign({ bldg: 'any', state: 'ALL', county: 'ALL', size: '100-400', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
 // Leads are 100-400 acre pieces now; older saved size choices outside that reset to it.
 if (!['100-400', '200-400', '100-200'].includes(ui.size)) ui.size = '100-400';
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {}, me: {} }; } catch { return { items: {}, me: {} }; } })();
@@ -128,6 +128,22 @@ const habitatFit = (l) => {
 
 // A farmer: "Farm(s)/Ranch/Dairy" in the owner name, or a tract that is at least 30% crop or pasture fields.
 const isFarm = (l) => (l.tags || []).includes('farm') || (l.cover ? (l.cover.crops || 0) + (l.cover['pasture/hay'] || 0) >= 30 : false);
+// Buildings on the land (FEMA USA Structures footprints, over 450 sq ft each).
+// "Looks unused": no house and under 3,000 sq ft of buildings in all (a shed or small barn is fine).
+function bldgOk(l) {
+  const b = l.buildings;
+  if (!b) return false; // not checked yet
+  if (ui.bldg === 'unused') return b.homes === 0 && b.sqft < 3000;
+  if (ui.bldg === 'nohouse') return b.homes === 0;
+  if (ui.bldg === 'farmhouse') return b.homes >= 1 && isFarm(l);
+  return true;
+}
+function bldgTag(b) {
+  if (!b) return '';
+  if (!b.n) return '<span class="tag good">no buildings</span>';
+  const parts = [b.homes ? `${b.homes} house${b.homes > 1 ? 's' : ''}` : '', b.farm ? `${b.farm} farm bldg${b.farm > 1 ? 's' : ''}` : '', b.other ? `${b.other} other bldg${b.other > 1 ? 's' : ''}` : ''].filter(Boolean);
+  return `<span class="tag${b.homes ? ' warn' : ''}" title="${b.sqft.toLocaleString('en-US')} sq ft of buildings">🏠 ${parts.join(', ')}</span>`;
+}
 function filtered() {
   const [lo, hi] = ui.size.split('-').map(Number);
   // Saved places come off the list; they live on the Saved tab (and under the ♥ Saved chip).
@@ -142,6 +158,7 @@ function filtered() {
     if (ui.creek && !l.streams) return false;
     if (ui.mail && !l.mail && !noMailCounties.has(l.countyId)) return false;
     if (ui.road && l.access?.type !== 'road') return false;
+    if (ui.bldg !== 'any' && !bldgOk(l)) return false;
     const m = mix(l.cover);
     if (ui.pines < 100 && (!m || m.pines > ui.pines)) return false;
     if (ui.ag < 100 && (!m || m.fields > ui.ag)) return false;
@@ -194,6 +211,7 @@ function card(l) {
     ...(l.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`),
     l.absentee === 'out of state' ? `<span class="tag good">out of state (${esc(l.mail?.state)})</span>` : l.absentee === 'far' ? `<span class="tag good">lives ${l.distanceMi} mi away</span>` : l.absentee === 'local' ? '<span class="tag">lives nearby</span>' : '',
     l.access?.type === 'road' ? `<span class="tag good">road${l.access.roads[0] ? `: ${esc(l.access.roads[0])}` : ' frontage'}</span>` : l.access?.type === 'track' ? '<span class="tag">private road/trail only</span>' : l.access?.type === 'none' ? '<span class="tag warn">no road: may be landlocked</span>' : '',
+    bldgTag(l.buildings),
     l.streams?.names?.length ? `<span class="tag good">${esc(l.streams.names.slice(0, 2).join(', '))}</span>` : l.streams ? '<span class="tag good">stream</span>' : '',
   ].join('');
   const near = l._d != null ? ` · ${Math.round(l._d)} mi from ${esc(nearPt[2].split(',')[0])}` : l.town ? ` · near ${esc(l.town.name)}${l.town.mi >= 2 ? ` (${l.town.mi} mi)` : ''}` : '';
@@ -240,7 +258,7 @@ function render() {
   $('#landSize').value = ui.size; $('#landSort').value = ui.sort;
   $('#landAbsentee').checked = ui.absentee; $('#landWoods').checked = ui.woods; $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail; $('#landRoad').checked = ui.road;
   $('#landPines').value = String(ui.pines);
-  $('#landAg').value = String(ui.ag);
+  $('#landAg').value = String(ui.ag); $('#landBldg').value = ui.bldg;
   chips($('#landWantChips'), [['any', 'Any cover'], ...WANTS.map(([k, n]) => [k, n])], ui.want.length ? null : 'any', (v) => {
     ui.want = v === 'any' ? [] : ui.want.includes(v) ? ui.want.filter((x) => x !== v) : [...ui.want, v];
     shown = PAGE; saveUi(); render();
@@ -513,6 +531,7 @@ $('#landNear').oninput = (e) => { clearTimeout(nearT); nearT = setTimeout(() => 
 $('#landRadius').onchange = (e) => { ui.radius = +e.target.value; shown = PAGE; saveUi(); resolveNear(); render(); };
 $('#landPines').onchange = (e) => { ui.pines = +e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landAg').onchange = (e) => { ui.ag = +e.target.value; shown = PAGE; saveUi(); render(); };
+$('#landBldg').onchange = (e) => { ui.bldg = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landSize').onchange = (e) => { ui.size = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
 for (const [id, k] of [['#landAbsentee', 'absentee'], ['#landWoods', 'woods'], ['#landCreek', 'creek'], ['#landMail', 'mail'], ['#landRoad', 'road']]) {
