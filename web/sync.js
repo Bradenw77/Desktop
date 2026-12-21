@@ -10,6 +10,7 @@ const STORES = { likes: 'leaseScout.likes.v1', leases: 'leaseScout.v1', land: 'l
 const TOKEN_KEY = 'leaseScout.ghToken';
 const META_KEY = 'leaseScout.sync.v1';
 const PASS_KEY = 'leaseScout.landPass';
+const OFF_KEY = 'leaseScout.backupOff';
 
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -76,6 +77,8 @@ export async function pull() {
   if (!pass()) return false;
   const { data } = await fetchRemote();
   if (!data) return false;
+  // The token rides inside the encrypted backup, so any browser that unlocks with the passphrase turns backup on by itself.
+  if (data.auth && !token() && !localStorage.getItem(OFF_KEY)) localStorage.setItem(TOKEN_KEY, data.auth);
   const cur = localAll();
   const merged = mergeAll(cur, data);
   let changed = false;
@@ -93,8 +96,8 @@ export async function push() {
       const { sha, data } = await fetchRemote();
       const merged = mergeAll(localAll(), data);
       for (const [k, store] of Object.entries(STORES)) localStorage.setItem(store, JSON.stringify(merged[k]));
-      if (data && same(merged, mergeAll(data, {}))) { setMeta({ syncedAt: new Date().toISOString(), error: '' }); return true; }
-      const content = b64(new TextEncoder().encode(JSON.stringify(await encrypt({ ...merged, savedAt: new Date().toISOString() }, pass()))));
+      if (data && data.auth === token() && same(merged, mergeAll(data, {}))) { setMeta({ syncedAt: new Date().toISOString(), error: '' }); return true; }
+      const content = b64(new TextEncoder().encode(JSON.stringify(await encrypt({ ...merged, auth: token(), savedAt: new Date().toISOString() }, pass()))));
       const r = await fetch(API, {
         method: 'PUT',
         headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' },
@@ -138,7 +141,7 @@ document.getElementById('syncForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const v = document.getElementById('syncToken').value.trim();
   if (!v) return;
-  localStorage.setItem(TOKEN_KEY, v);
+  localStorage.setItem(TOKEN_KEY, v); localStorage.removeItem(OFF_KEY);
   paint();
   try { await push(); } catch { /* shown in status */ }
 });
@@ -146,7 +149,7 @@ document.getElementById('syncNow')?.addEventListener('click', async () => {
   try { const ch = await pull(); await push(); if (ch) location.reload(); } catch { /* shown in status */ }
   paint();
 });
-document.getElementById('syncForget')?.addEventListener('click', () => { localStorage.removeItem(TOKEN_KEY); setMeta({ syncedAt: '', error: '' }); paint(); });
+document.getElementById('syncForget')?.addEventListener('click', () => { localStorage.removeItem(TOKEN_KEY); localStorage.setItem(OFF_KEY, '1'); setMeta({ syncedAt: '', error: '' }); paint(); });
 paint();
 
 // On open (or once Landowners is unlocked): bring in anything saved from another phone or browser,
