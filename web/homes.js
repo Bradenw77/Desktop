@@ -1,6 +1,6 @@
 // Bow lots tab: homes on 2+ acres with woods, inside town or city limits, for asking to bowhunt.
 // Built by scraper/parcels/homes.mjs into data/homes.enc.json (same passphrase as Landowners).
-import { decrypt, normPass, salutation, personName, myStory, myWhy, myWho, photoRow } from './landowners.js';
+import { decrypt, normPass, salutation, personName, envName, myStory, myWhy, myWho, photoRow } from './landowners.js';
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
 import './sync.js';
@@ -70,7 +70,7 @@ function coverBar(c) {
   return `<div class="cover">${parts.map(([k, col, p]) => `<span title="${esc(LABEL[k] || k)} ${p}%" style="width:${p}%;background:${col}"></span>`).join('')}</div>
     <div class="cover-key">${parts.filter((p) => p[2] >= 5).map(([k, col, p]) => `<span><b style="background:${col}"></b>${esc(LABEL[k] || k)} ${p}%</span>`).join('')}</div>`;
 }
-const mailBlock = (h) => (h.mail ? [h.owner, h.careOf ? `c/o ${h.careOf}` : '', h.mail.street, [h.mail.city, h.mail.state].filter(Boolean).join(', ') + (h.mail.zip ? ` ${h.mail.zip}` : '')].filter((x) => x && x.trim()).join('\n') : '');
+const mailBlock = (h) => (h.mail ? [envName(h), h.careOf ? `c/o ${h.careOf}` : '', h.mail.street, [h.mail.city, h.mail.state].filter(Boolean).join(', ') + (h.mail.zip ? ` ${h.mail.zip}` : '')].filter((x) => x && x.trim()).join('\n') : '');
 const sat = (c) => `https://www.google.com/maps/@${c.lat},${c.lon},400m/data=!3m1!1e3`;
 const rulesUrl = (h) => `https://www.google.com/search?q=${encodeURIComponent(`${h.town} ${h.state} town ordinance discharge bow arrow hunting city limits`)}`;
 
@@ -269,7 +269,7 @@ registerMail('bow', {
   row: (h) => {
     if (!h.mail) return null;
     const text = noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'));
-    return { name: h.owner, line1: h.careOf ? `c/o ${h.careOf}` : h.mail.street, line2: h.careOf ? h.mail.street : '', city: h.mail.city, state: h.mail.state, zip: h.mail.zip, county: h.county, letter: text.slice(Math.max(0, text.indexOf(salutation(h)))) };
+    return { name: envName(h), env: mailBlock(h), line1: h.careOf ? `c/o ${h.careOf}` : h.mail.street, line2: h.careOf ? h.mail.street : '', city: h.mail.city, state: h.mail.state, zip: h.mail.zip, county: h.county, letter: text.slice(Math.max(0, text.indexOf(salutation(h)))) };
   },
   page: async (h) => `<div class="letter">${esc(noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'))).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${photoRow(me(), { town: true })}</div>`,
   markSent: (h) => setStatus(h.id, 'mailed'),

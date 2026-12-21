@@ -60,11 +60,16 @@ function download() {
 async function printPack() {
   const { out } = pick();
   if (!out.length) { toast('Nothing to print yet'); return; }
+  if (missingMe().length && !confirm(`Your info is missing ${missingMe().join(', ')}, so every letter will print with blanks like [your phone]. Print anyway?`)) return;
   toast('Getting the property maps…');
   let area = $('#printArea');
   if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   const pages = await Promise.all(out.map(({ item, p }) => p.page(item).catch(() => '')));
-  area.innerHTML = pages.join('');
+  const esc = (t) => String(t ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // Last page: the addresses to hand-write, and how to send them so they look like a letter, not junk mail.
+  const env = `<div class="letter env"><b>Envelope addresses</b> (address these by hand)\n\n${out.map(({ row }) => esc(row.env || [row.name, row.line1, row.line2, `${row.city}, ${row.state} ${row.zip}`].filter(Boolean).join('\n'))).join('\n\n')}`
+    + `\n\n<b>Before they go out</b>\n• Plain white envelopes (no windows), hand-addressed, with your name and address in the top left\n• A real first-class stamp on each\n• Sign in blue ink and add one handwritten line, like “Thank you for considering us.”\n• Fold the letter with the map and photos facing in</div>`;
+  area.innerHTML = pages.join('') + env;
   await Promise.all([...area.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((ok) => { img.onload = img.onerror = ok; setTimeout(ok, 15000); }))));
   window.print();
 }

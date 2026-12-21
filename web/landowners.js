@@ -216,10 +216,20 @@ function sorted(xs) {
 const mapsUrl = (c) => `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}&basemap=satellite`;
 const satUrl = (c) => `https://www.google.com/maps/@${c.lat},${c.lon},1200m/data=!3m1!1e3`;
 const topoUrl = (c) => `https://caltopo.com/map.html#ll=${c.lat},${c.lon}&z=15&b=t&o=r&n=0.5`;
-const mailBlock = (l) => {
+// The name to hand-write on the envelope: "Smith John W Etal" goes as "John Smith".
+export function envName(l) {
+  if (l.ownerType === 'individual') { const n = personName(l.owner); if (n) return n.text; }
+  if (l.ownerType === 'trust') {
+    const m = l.owner.match(/^(.+?)\s*-?\s*(Trustees?)(\s+For)?$/i);
+    const n = m && !/^the\b/i.test(m[1]) ? personName(m[1].replace(/\./g, '')) : null;
+    if (n) return `${n.text}, ${cap(m[2].toLowerCase())}`;
+  }
+  return bizName(l.owner).replace(/\s+(Et\s?Al|Etal|Etux)\b.*$/i, '');
+}
+export const mailBlock = (l) => {
   if (!l.mail) return '';
   const m = l.mail;
-  return [l.owner, l.careOf ? `c/o ${l.careOf}` : '', m.street, [m.city, m.state].filter(Boolean).join(', ') + (m.zip ? ` ${m.zip}` : '')].filter((x) => x && x.trim()).join('\n');
+  return [envName(l), l.careOf ? `c/o ${l.careOf}` : '', m.street, [m.city, m.state].filter(Boolean).join(', ') + (m.zip ? ` ${m.zip}` : '')].filter((x) => x && x.trim()).join('\n');
 };
 
 function coverBar(c) {
@@ -327,12 +337,13 @@ function renderAbout() {
 // don't charge), an easy no, a neighbor referral, and a reply card plus a map of their land on the back.
 const LETTERS = [['lease', 'Lease the hunting'], ['permission', 'Ask permission'], ['call', 'Phone script']];
 let letterFor = null, letterKind = 'lease';
-export const DEFAULT_WHO = 'a college student at the University of Central Florida';
-export const DEFAULT_STORY = 'When I was growing up, our neighbor hunted down in Bamberg County and would bring my dad and me along. That’s where I learned to hunt and where I got my first deer, and those trips still mean a lot to both of us. Ever since, we’ve hoped to find a place like that of our own.';
-export const DEFAULT_WHY = 'I’d much rather have knocked on your door, but with school in Orlando I can’t get up there as often as I’d like, and showing up unannounced didn’t seem right. If you’re open to it, my dad and I would gladly drive up to meet you and walk the land whenever it suits you.';
+export const DEFAULT_WHO = 'a mechanical engineering student at the University of Central Florida';
+const OLD_WHO = /^a college student at the University of Central Florida$/;
+export const DEFAULT_STORY = 'I learned to hunt down in Bamberg County, tagging along with my dad and a neighbor, and that’s where I got my first deer. Ever since, we’ve hoped to find a place like that of our own.';
+export const DEFAULT_WHY = 'I’d rather have knocked on your door, but school keeps me in Orlando.';
 // Earlier default stories, replaced by the current one if they were saved unchanged.
-const OLD_STORY = /^(When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along\. That’s where I learned to hunt, and those trips (still )?mean a lot to both of us\. Ever since, (I|we)’ve hoped|I’m a college student at the University of Central Florida, and my favorite time)/;
-const OLD_WHY = /^I know a letter from a stranger is a little unusual/;
+const OLD_STORY = /^(When I was growing up, our neighbor hunted down in Bamberg County and would bring my dad and me along\. That’s where I learned to hunt and where I got my first deer|When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along\. That’s where I learned to hunt, and those trips (still )?mean a lot to both of us\. Ever since, (I|we)’ve hoped|I’m a college student at the University of Central Florida, and my favorite time)/;
+const OLD_WHY = /^(I know a letter from a stranger is a little unusual|I’d rather have knocked on your door, but school keeps me in Orlando\. If you’re open|I’d much rather have knocked on your door, but with school in Orlando I can’t get up there as often as I’d like, and showing up unannounced didn’t seem right\.)/;
 export const myStory = (me, place) => localize((me.story && !OLD_STORY.test(me.story) ? me.story : DEFAULT_STORY).trim(), place);
 // "down in Bamberg County" reads closer to home on a letter about land in or next to Bamberg County.
 const NEXT_TO_BAMBERG = /^(Barnwell|Orangeburg|Hampton|Allendale|Colleton|Aiken)$/i;
@@ -344,7 +355,7 @@ function localize(story, place) {
   return story;
 }
 export const myWhy = (me) => (me.why != null && !OLD_WHY.test(me.why) ? me.why : DEFAULT_WHY).trim();
-export const myWho = (me) => (me.who ?? DEFAULT_WHO).trim();
+export const myWho = (me) => (me.who != null && !OLD_WHO.test(me.who.trim()) ? me.who : DEFAULT_WHO).trim();
 
 const SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
 const cap = (s) => s.replace(/\b([a-z])/g, (c) => c.toUpperCase());
@@ -357,7 +368,8 @@ export function personName(raw) {
   const last = t[0], firsts = given(t.slice(1));
   const first = firsts[0]?.length > 2 ? firsts[0] : firsts.join(' ');
   if (!first) return null;
-  const second = b?.trim().split(/\s+/) || [];
+  // The second name drops middle initials: "Wilt Andrea H & Glenn T." is Andrea and Glenn Wilt.
+  const second = (b?.trim().split(/\s+/) || []).filter((w, i) => i === 0 || (w.replace('.', '').length > 1 && !SUFFIX.test(w)));
   if (second.length === 1 && second[0].length > 1) return { last, text: `${first} and ${second[0]} ${last}` };
   if (second.length > 1) return { last, text: `${first} ${last}`, family: true };
   return { last, text: `${first} ${last}` };
@@ -377,8 +389,8 @@ export function salutation(l) {
     if (words.length === 1) return `Dear ${cap(words[0].toLowerCase())} family,`;
   }
   if (l.ownerType === 'business') {
-    if (co && /^[A-Z][a-z]+( [A-Z]\.?)? [A-Z][a-z]+$/.test(co)) return `Dear ${co.replace(/ [A-Z]\.? /, ' ')},`;
-    return `Dear owners of ${bizName(l.owner)},`;
+    if (co && /^[A-Z][a-z]+( [A-Z]\.?)? [A-Z][a-z]+$/.test(co) && !/\b(Department|Dept|Office|Tax|Accounting|Services?|Management|Company|Trust|Bank|Group|Realty|Forestry|Timber|Land)\b/i.test(co)) return `Dear ${co.replace(/ [A-Z]\.? /, ' ')},`;
+    return 'Hello,'; // "Dear owners of Smith Holdings LLC" reads like a mass mailer
   }
   if (l.ownerType === 'trust') {
     // "Moseley Peggy A Trustee", "Wilt Andrea H & Glenn T. Trustees": last-name-first, ending in Trustee(s).
@@ -387,7 +399,7 @@ export function salutation(l) {
     return n ? `Dear ${n.text},` : 'Dear Trustee,';
   }
   const n = personName(l.owner);
-  if (!n) return 'Dear Landowner,';
+  if (!n) return 'Hello,';
   if (l.ownerType === 'estate') return /estate|heirs/i.test(l.owner) && !/life est/i.test(l.owner) ? `Dear ${n.last} family,` : `Dear ${n.text} and family,`;
   return `Dear ${n.text}${n.family ? ' and family' : ''},`;
 }
@@ -428,27 +440,23 @@ function letterText(l, kind, opts = {}) {
 If they hunt it themselves → "That makes sense. Would any help be useful: hogs or coyotes, does you'd like taken, work on roads or plots?"
 If no → "I understand, thank you. Do you know any neighbors who might be open to it?" Leave your number.\n\nNotes:\n`;
   }
+  // About 230 words, so it fits one page with white space. The map sentence only goes in letters printed
+  // here, with the map on the back (opts.map === false for mail services, which print no back page).
   const ask = kind === 'permission'
     ? `Would you ever consider letting my dad and me hunt ${hook}?`
     : `Would you ever consider leasing the hunting rights on ${hook}?`;
-  const notThat = `I know you probably get a lot of mail about your land, so let me say right away what this isn’t: it’s not an offer to buy it, and it’s not from a company. It’s from me, ${who}, and my dad, ${dad}.`;
-  const fit = `Your land is about ${Math.round(l.acres)} acres${rest ? ` ${rest}` : ''} in ${l.county} County, and from what we can see it looks like the kind of place we’ve been hoping for. There’s a map of it on the back so you know exactly which land I mean.`;
+  const intro = `I’m ${name}, ${who}. My dad, ${dad}, and I hunt together. ${story}`;
+  const fit = `Your ${Math.round(l.acres)} acres${rest ? ` ${rest}` : ''} in ${l.county} County look like just that kind of place.${opts.map === false ? '' : ' The map on the back shows the land I mean.'}`;
   const extras = [
-    far ? 'Since you live a ways from the property, we’d be glad to be your eyes on it and let you know about trespassers, dumping, downed fence or storm damage.' : 'We’d also keep an eye on the place and let you know about trespassers, dumping, downed fence or storm damage.',
-    farm ? 'We’d work around your farming completely: no driving on planted fields, gates left the way we find them, and nothing that gets in the way of your crops or cattle. We’d gladly help keep the hogs down, too.' : '',
-    l.ownerType === 'estate' ? 'I know family land often carries a lot of history, and we’d treat it that way.' : '',
+    far ? 'Since you live a ways off, we’d gladly keep an eye on the place for you.' : '',
+    farm ? 'We’d stay off planted fields, leave gates the way we find them, and gladly help keep the hogs down.' : '',
   ].filter(Boolean).join(' ');
   const terms = kind === 'permission'
-    ? `It would be just the two of us, on foot and quiet. We’d sign a liability release, follow any rules you set, keep gates closed and pack out everything we bring in. ${extras} We’d gladly help with chores too, like clearing roads, hanging posted signs or fixing fence.`
-    : `It would be just the two of us: no club and no crowds. We’d pay up front each year at a fair rate for the area, sign your lease or a simple one we bring, and carry hunting-lease liability insurance that names you, so you’re not taking on any risk. Your rules go: when we come, where we drive and what we take. ${l.ownerType === 'business' ? 'A lease fits fine alongside timber or farm work, and we’d work around any cutting or management schedule you have. ' : ''}${extras}`;
-  // Many owners already lease it or hunt it themselves. Leases turn over, and an owner who hunts may still want help.
-  const already = `If it’s already leased, I completely understand. Leases do change hands, so I’d be grateful if you kept our name for when yours comes up. And if your family hunts it, we’d never want to get in the way of that, but we’d gladly help where it’s useful: hogs and coyotes, does you’d like taken, or work on roads, plots and stands.`;
-  const card = opts.card === true; // letters no longer include a reply card
-  const contact = card ? `There’s a reply card and a stamped envelope in here if that’s easiest, or you can ${reach}.` : `The easiest way to reach me is to ${reach}.`;
-  const ps = card
-    ? 'P.S. Even a “no” on the reply card helps us, and we won’t write again. And if you know a neighbor who might say yes, I’d be grateful for their name.'
-    : `P.S. Even a quick “no” by text helps us, and we won’t write again. And if you know a neighbor who might say yes, I’d be grateful for their name.`;
-  return `${date}\n\n${salutation(l)}\n\n${ask}\n\n${notThat}\n\n${story} ${fit}\n\n${terms}\n\n${why ? `${why}\n\n` : ''}${already}\n\n${contact}\n\nThank you for reading this far,\n\n\n${name} and ${dad}\n\n${ps}\n`;
+    ? `It would be just the two of us, on foot and quiet. We’d sign a liability release, follow your rules, and pack out everything we bring in.${extras ? ` ${extras}` : ''}`
+    : `It would be just the two of us: no club, no guests, and we’d never sublease. We’d pay up front each year at a fair rate, carry liability insurance that names you, and follow your rules on when we come and where we drive.${extras ? ` ${extras}` : ''}`;
+  const already = 'If it’s already leased or your family hunts it, I understand, and I’d be grateful if you kept our name for later.';
+  const contact = `${why ? `${why} ` : ''}If you’re open to it, please ${reach}, and we’ll gladly drive up to meet you and walk the land.`;
+  return `${date}\n\n${salutation(l)}\n\n${ask}\n\n${intro} ${fit}\n\n${terms}\n\n${already}\n\n${contact}\n\nThank you for considering us,\n\n\n${name} and ${dad}\n\nP.S. Even a quick “no” by text helps, and we won’t write again.\n`;
 }
 
 // Your photos on the back page, so they can see who's writing. Hunting photos stay off the in-town letters.
@@ -667,10 +675,10 @@ export function mailCsv() {
   const head = ['name', 'address_line1', 'address_line2', 'city', 'state', 'zip', 'county', 'parcel', 'acres', 'letter'];
   const rows = q.map((l) => {
     // No reply card goes in a mailed-for-you letter, so that sentence is swapped for a plain one.
-    const text = (track.items[l.id]?.letters?.lease || letterText(l, 'lease', { card: false })).replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us');
+    const text = forService(track.items[l.id]?.letters?.lease || letterText(l, 'lease', { map: false }));
     // Services print their own address block and date, so start the body at the greeting.
     const body = text.slice(Math.max(0, text.indexOf(salutation(l))));
-    return [l.owner, l.careOf ? `c/o ${l.careOf}` : l.mail.street, l.careOf ? l.mail.street : '', l.mail.city, l.mail.state, l.mail.zip, l.county, l.parcels.map((p) => p.id).join(' '), l.acres, body];
+    return [envName(l), l.careOf ? `c/o ${l.careOf}` : l.mail.street, l.careOf ? l.mail.street : '', l.mail.city, l.mail.state, l.mail.zip, l.county, l.parcels.map((p) => p.id).join(' '), l.acres, body];
   });
   return { count: q.length, skipped: Object.values(track.items).filter((i) => i.status === 'queued').length - q.length, csv: [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') };
 }
@@ -684,14 +692,16 @@ function downloadMailCsv() {
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   toast(`${count} letter${count > 1 ? 's' : ''} exported${skipped ? ` · ${skipped} skipped (no address)` : ''}`);
 }
+// Mail services print no back page, so the letter can't point to a map there.
+const forService = (t) => noCard(t).replace(/ (The map on the back shows the land I mean\.|There’s a map of it on the back so you know exactly which land I mean\.)/, '');
 function noCard(t) { return t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us'); }
 // Saved (♡) landowners for the Saved tab's "Send letters" box.
 registerMail('land', {
   find: (id) => leads?.find((l) => l.id === id),
   row: (l) => {
     if (!l.mail) return null;
-    const text = noCard(track.items[l.id]?.letters?.lease || letterText(l, 'lease', { card: false }));
-    return { name: l.owner, line1: l.careOf ? `c/o ${l.careOf}` : l.mail.street, line2: l.careOf ? l.mail.street : '', city: l.mail.city, state: l.mail.state, zip: l.mail.zip, county: l.county, letter: text.slice(Math.max(0, text.indexOf(salutation(l)))) };
+    const text = forService(track.items[l.id]?.letters?.lease || letterText(l, 'lease', { map: false }));
+    return { name: envName(l), env: mailBlock(l), line1: l.careOf ? `c/o ${l.careOf}` : l.mail.street, line2: l.careOf ? l.mail.street : '', city: l.mail.city, state: l.mail.state, zip: l.mail.zip, county: l.county, letter: text.slice(Math.max(0, text.indexOf(salutation(l)))) };
   },
   page: async (l) => `<div class="letter">${esc(noCard(track.items[l.id]?.letters?.lease || letterText(l, 'lease'))).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(l).catch(() => '')}${photoRow()}</div>`,
   markSent: (l) => setStatus(l.id, 'mailed'),
