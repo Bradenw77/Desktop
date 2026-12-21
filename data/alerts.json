@@ -1,0 +1,5 @@
+{
+  "_about": "Phone alerts through ntfy (free app for iPhone and Android, no account): install ntfy, tap +, and subscribe to this topic. Anyone who knows the topic name can read it, so alerts carry only public listing info and counts, never landowner names or addresses.",
+  "ntfyTopic": "lease-scout-474c287117ca0f71fe",
+  "ntfyServer": "https://ntfy.sh"
+}

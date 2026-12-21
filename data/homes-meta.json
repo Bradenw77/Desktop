@@ -1,0 +1,174 @@
+{
+ "generated": "2026-12-21T01:29:23.962Z",
+ "counties": [
+  {
+   "id": "sc-orangeburg",
+   "name": "Orangeburg",
+   "state": "SC",
+   "towns": 17,
+   "lots": 1013,
+   "homes": 271,
+   "viewer": "https://gis2.orangeburgcounty.org/maps/"
+  },
+  {
+   "id": "sc-colleton",
+   "name": "Colleton",
+   "state": "SC",
+   "towns": 6,
+   "lots": 644,
+   "homes": 253,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1046&LayerID=23500&PageTypeID=1&PageID=9797"
+  },
+  {
+   "id": "sc-hampton",
+   "name": "Hampton",
+   "state": "SC",
+   "towns": 9,
+   "lots": 586,
+   "homes": 291,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671"
+  },
+  {
+   "id": "sc-dorchester",
+   "name": "Dorchester",
+   "state": "SC",
+   "towns": 9,
+   "lots": 1197,
+   "homes": 162,
+   "viewer": "https://gisservices.dorchestercounty.net/imap/GISsplash.html"
+  },
+  {
+   "id": "ga-bibb",
+   "name": "Macon-Bibb",
+   "state": "GA",
+   "towns": 1,
+   "lots": 4253,
+   "homes": 1967,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-houston",
+   "name": "Houston",
+   "state": "GA",
+   "towns": 7,
+   "lots": 1703,
+   "homes": 143,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=HoustonCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-twiggs",
+   "name": "Twiggs",
+   "state": "GA",
+   "towns": 5,
+   "lots": 118,
+   "homes": 43,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TwiggsCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-wilkinson",
+   "name": "Wilkinson",
+   "state": "GA",
+   "towns": 7,
+   "lots": 488,
+   "homes": 198,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WilkinsonCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-johnson",
+   "name": "Johnson",
+   "state": "GA",
+   "towns": 3,
+   "lots": 173,
+   "homes": 61,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=JohnsonCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-upson",
+   "name": "Upson",
+   "state": "GA",
+   "towns": 2,
+   "lots": 351,
+   "homes": 122,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-dooly",
+   "name": "Dooly",
+   "state": "GA",
+   "towns": 6,
+   "lots": 366,
+   "homes": 61,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoolyCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "sc-lexington",
+   "name": "Lexington",
+   "state": "SC",
+   "towns": 16,
+   "lots": 2566,
+   "homes": 637,
+   "viewer": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc"
+  },
+  {
+   "id": "sc-sumter",
+   "name": "Sumter",
+   "state": "SC",
+   "towns": 3,
+   "lots": 815,
+   "homes": 128,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1154&LayerID=30904&PageTypeID=2&PageID=12532"
+  },
+  {
+   "id": "sc-berkeley",
+   "name": "Berkeley",
+   "state": "SC",
+   "towns": 10,
+   "lots": 2225,
+   "homes": 423,
+   "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html"
+  },
+  {
+   "id": "ga-emanuel",
+   "name": "Emanuel",
+   "state": "GA",
+   "towns": 9,
+   "lots": 802,
+   "homes": 313,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EmanuelCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "sc-bamberg",
+   "name": "Bamberg",
+   "state": "SC",
+   "towns": 5,
+   "lots": 413,
+   "homes": 120,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652"
+  },
+  {
+   "id": "sc-barnwell",
+   "name": "Barnwell",
+   "state": "SC",
+   "towns": 7,
+   "lots": 927,
+   "homes": 329,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643"
+  }
+ ],
+ "excluded": {
+  "business-owned": 5501,
+  "timber company": 11,
+  "government": 1380,
+  "church/nonprofit": 636,
+  "utility": 133,
+  "no owner on record": 131,
+  "over 99 acres": 34,
+  "no sign of a home": 835,
+  "under 1 acre of woods": 3333,
+  "no land cover reading": 10,
+  "conservation": 15,
+  "hunting club": 1
+ },
+ "total": 5522,
+ "newCount": 0
+}

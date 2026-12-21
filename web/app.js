@@ -1,4 +1,5 @@
 // Lease Scout dashboard. Static: reads data/*.json, keeps your saved/contacted list in localStorage.
+import { report, isNew as seenNew } from './seen.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => (n == null ? '—' : `$${Math.round(n).toLocaleString('en-US')}`);
@@ -42,6 +43,7 @@ async function load() {
   if (w.status === 'fulfilled') data.watch = w.value || {};
   if (st.status === 'fulfilled') data.status = st.value;
   if (c.status === 'fulfilled') data.counties = c.value.counties || {};
+  report('matches', data.listings.filter((x) => classify(x) === 'ok').map((x) => x.id));
   const ran = data.status?.runAt || data.updated;
   $('#updated').textContent = ran
     ? `Checked ${ago(ran)} · ${data.listings.filter((x) => x.active).length} active listings`
@@ -91,7 +93,7 @@ function sortList(xs) {
 function card(l, { dim = false, reason = '' } = {}) {
   const s = l.score || {};
   const pp = s.perPersonEffective;
-  const isNew = Date.now() - Date.parse(l.firstSeen) < 3 * DAY;
+  const isNew = seenNew('matches', l.id) || Date.now() - Date.parse(l.firstSeen) < 3 * DAY;
   const sv = saved.items[l.id];
   const basis = s.perPersonEstimated ? 'est. 1 member / 100 ac' : l.priceBasis === 'total÷members' ? `tract ÷ ${l.members} members` : l.priceBasis === 'club dues' ? 'club dues (as posted)' : l.priceBasis === 'stated' ? 'per person' : '';
   const apm = l.acres && l.members ? Math.round(l.acres / l.members) : null;
@@ -138,7 +140,7 @@ function renderMatches() {
   $('#hiddenList').hidden = !ui.showHidden;
   $('#hiddenList').innerHTML = ui.showHidden ? sortList(hiddenActive).map((l) => card(l, { dim: true, reason: HIDE_REASON[classify(l)] })).join('') : '';
   $('#maxOut').textContent = money(ui.max);
-  $('#badgeMatches').textContent = shown.filter((l) => Date.now() - Date.parse(l.firstSeen) < 3 * DAY).length || '';
+  $('#badgeMatches').textContent = '';
 
   const recent = Object.entries(data.watch).filter(([, w]) => w.changedAt && Date.now() - Date.parse(w.changedAt) < 14 * DAY);
   $('#watchBanner').innerHTML = recent.length ? `<div class="banner"><b>👀 Watched pages changed recently — check them:</b><ul>${recent.map(([id, w]) => {

@@ -1,0 +1,26 @@
+{
+  "_about": "Backyard bowhunting lots: homes on 2+ acres with woods, inside town or city limits (US Census TIGERweb incorporated places), in the same counties as config/parcels.json. Per county: which tax-record fields show that someone lives there. occ = owner-occupied/homestead flags; site = the lot's street address (compared with the owner's mailing address); bldg = numeric building fields (> 0 means a house); use = property-use fields. With none of these, a lot counts when the satellite land cover shows a cleared/built spot or the owner's mail goes to the same town.",
+  "minAcres": 2,
+  "maxAcres": 99,
+  "minWoodsAcres": 1,
+  "groupGapMi": 0.1,
+  "counties": {
+    "sc-orangeburg": {},
+    "sc-colleton": { "site": ["PropertyAddress"], "use": ["PropertyClass"] },
+    "sc-hampton": { "occ": ["Owner_Occupied"], "site": ["Street_Number_E911", "Street_Name_E911"] },
+    "sc-dorchester": { "site": ["PROPERTY_L"] },
+    "ga-bibb": { "occ": ["HOMEEXEMPT"], "site": ["SITEADDRESS"] },
+    "ga-houston": { "site": ["ADDRESS"] },
+    "ga-twiggs": { "site": ["ADDRESS"] },
+    "ga-wilkinson": { "occ": ["OwnerOccupied"], "site": ["PropertyAddress"] },
+    "ga-johnson": { "occ": ["owner_occupied"], "site": ["situs_address"] },
+    "ga-upson": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
+    "ga-dooly": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
+    "sc-lexington": { "occ": ["Homestead", "LR"], "site": ["PropAddr_Num", "PropAddr_Str"], "bldg": ["YearBuilt", "SqftLA"] },
+    "sc-sumter": { "site": ["parcel_address_one"], "bldg": ["assessed_value_building"] },
+    "sc-berkeley": { "site": ["GIS_Address"] },
+    "ga-emanuel": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
+    "sc-bamberg": { "bldg": ["txTtBldgsN"] },
+    "sc-barnwell": { "occ": ["Owner_Occupied"], "site": ["Street_Number_E911", "Street_Name_E911"], "bldg": ["Tot_Number_Bldgs"], "use": ["Resdntial"] }
+  }
+}

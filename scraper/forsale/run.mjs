@@ -238,3 +238,8 @@ for (const l of all) {
 all.sort((a, b) => (b.firstSeen || '').localeCompare(a.firstSeen || '') || a.acres - b.acres);
 await writeFile(OUT, JSON.stringify({ generated: new Date().toISOString(), range: [MIN_AC, MAX_AC], sources, listings: all }, null, 1) + '\n');
 console.log(`For sale: ${all.length} listings (${all.filter((l) => l.firstSeen === today).length} new today).`);
+if (prev.listings.length) {
+  const { notifyList } = await import('../lib/alert.mjs');
+  const money = (n) => (n ? `$${Math.round(n).toLocaleString('en-US')}` : 'price n/a');
+  await notifyList('land for sale', all.filter((l) => !old.has(l.id)), 'sale', (l) => `${l.acres} ac, ${money(l.price)}${l.county ? `, ${l.county} Co. ${l.state}` : ''}: ${l.title}`);
+}

@@ -1,5 +1,6 @@
 // For sale tab: small tracts (about 20-100 acres) listed by land brokerages, checked daily by
 // scraper/forsale/run.mjs into data/forsale.json. Public listing info only; nothing here is private.
+import { report } from './seen.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const UI_KEY = 'leaseScout.saleUi.v1';
@@ -106,6 +107,7 @@ async function load() {
   ]);
   if (!d) { $('#saleList').innerHTML = '<div class="empty">No for-sale data yet.</div>'; return; }
   data = d; places = p.places || [];
+  report('sale', (d.listings || []).map((l) => l.id));
   $('#salePlaceList').innerHTML = places.map(([n, st]) => `<option value="${esc(n)}, ${st}">`).join('');
   resolveNear();
   render();

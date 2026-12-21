@@ -94,6 +94,12 @@ async function main() {
   const ads = [...byKey.values()].filter((a) => a.lastIssue >= cutoff).sort((a, b) => b.lastIssue.localeCompare(a.lastIssue) || a.kind.localeCompare(b.kind));
   await writeFile(OUT, JSON.stringify({ generated: now, source: PAGE, issues, ads }, null, 1) + '\n');
   console.log(`wrote ${ads.length} ads`);
+  // Phone alert: heading and county only (no names or numbers from the ads).
+  const fresh = ads.filter((a) => a.firstSeen === now && (prev.ads || []).length);
+  if (fresh.length) {
+    const { notifyList } = await import('../lib/alert.mjs');
+    await notifyList('Market Bulletin ads', fresh, 'network', (a) => `${a.kind === 'wanted' ? 'Wanted: ' : ''}${a.heading}${a.acres ? `, ${a.acres} ac` : ''}`);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });

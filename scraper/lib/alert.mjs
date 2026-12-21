@@ -1,4 +1,36 @@
-// Discord webhook and/or Resend email. Both are optional; each needs its own GitHub Actions secret.
+// Phone alerts through ntfy (topic in data/alerts.json, no secret needed), plus optional Discord webhook
+// and Resend email (each needs its own GitHub Actions secret).
+import { readFileSync } from 'node:fs';
+
+const ALERTS = (() => { try { return JSON.parse(readFileSync(new URL('../../data/alerts.json', import.meta.url), 'utf8')); } catch { return {}; } })();
+const DASH = 'https://bradenw77.github.io/Desktop/';
+
+// One push to the phone. Only public listing info or counts go here: the topic is readable by anyone who knows it.
+export async function sendNtfy({ title, message, click, tags = [], priority = 3 }, env = process.env) {
+  const topic = env.NTFY_TOPIC || ALERTS.ntfyTopic;
+  if (!topic || env.NTFY_OFF === '1') return false;
+  const r = await fetch(ALERTS.ntfyServer || 'https://ntfy.sh', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ topic, title: title.slice(0, 200), message: message.slice(0, 3800), click: click || DASH, tags, priority }),
+  });
+  if (!r.ok) throw new Error(`ntfy HTTP ${r.status}`);
+  return true;
+}
+
+// "12 new landowners" style alert for a tab, with a link that opens that tab.
+export async function notifyCounts(label, n, tab, env = process.env, log = console.log) {
+  if (!n) return;
+  try { await sendNtfy({ title: `Lease Scout: ${n} new ${label.toLowerCase()}`, message: `Open the ${label} tab to see them.`, click: `${DASH}#tab=${tab}`, tags: ['deer'] }, env); log('Phone alert sent'); }
+  catch (e) { log(`Phone alert failed: ${e.message}`); }
+}
+
+// New items from a public list (leases, land for sale, bulletin ads): titles and links only.
+export async function notifyList(label, items, tab, line = (x) => x.title, env = process.env, log = console.log) {
+  if (!items.length) return;
+  const body = items.slice(0, 8).map((x) => `• ${line(x)}`).join('\n') + (items.length > 8 ? `\n…and ${items.length - 8} more` : '');
+  try { await sendNtfy({ title: `Lease Scout: ${items.length} new ${label.toLowerCase()}`, message: body, click: items.length === 1 && items[0].url ? items[0].url : `${DASH}#tab=${tab}`, tags: ['deer'] }, env); log('Phone alert sent'); }
+  catch (e) { log(`Phone alert failed: ${e.message}`); }
+}
 
 const money = (n) => (n == null ? '?' : `$${Math.round(n).toLocaleString('en-US')}`);
 
@@ -66,6 +98,8 @@ export async function sendResend({ apiKey, to, from }, matches, changes, dashboa
 export async function notify(matches, changes, env = process.env, log = console.log) {
   if (!matches.length && !changes.length) return;
   const dash = env.DASHBOARD_URL || '';
+  if (matches.length) await notifyList('lease matches', matches, 'matches', (l) => { const d = describe(l); return `${d.strong ? '⭐ ' : ''}${d.title} (${d.line})`; }, env, log);
+  if (changes.length) await notifyList('watched page changes', changes.map((c) => ({ title: c.name, url: c.url })), 'sources', (c) => c.title, env, log);
   if (env.DISCORD_WEBHOOK_URL) {
     try { await sendDiscord(env.DISCORD_WEBHOOK_URL, matches, changes, dash); log('Discord alert sent'); }
     catch (e) { log(`Discord alert failed: ${e.message}`); }
@@ -76,5 +110,4 @@ export async function notify(matches, changes, env = process.env, log = console.
       log('Resend email sent');
     } catch (e) { log(`Resend email failed: ${e.message}`); }
   }
-  if (!env.DISCORD_WEBHOOK_URL && !(env.RESEND_API_KEY && env.ALERT_EMAIL_TO)) log('No alert channel configured (set DISCORD_WEBHOOK_URL or RESEND_API_KEY + ALERT_EMAIL_TO).');
 }

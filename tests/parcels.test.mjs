@@ -132,3 +132,29 @@ test('two tracts 1.5 miles apart are leased together', async () => {
   const b = { acres: 50, lat: 33.2217, lon: -81.2000 }; // about 1.5 miles north
   assert.equal(clusterParcels([a, b]).length, 1);
 });
+
+import { streetParts, sameAddress, homeEvidence, scoreHome } from '../scraper/parcels/homeScore.mjs';
+
+test('bow lots: same address ignores road words and case', () => {
+  assert.deepEqual(streetParts('1082 Peach Festival Road'), { no: '1082', name: 'PEACH FESTIVAL' });
+  assert.equal(sameAddress('948 WINDY', '948 Windy Rd'), true);
+  assert.equal(sameAddress('10780 HWY 112', '10780 GA HWY 112'), true);
+  assert.equal(sameAddress('0 GA HWY 15 SOUTH', '0 GA HWY 15 S'), false); // no house number
+  assert.equal(sameAddress('317 EAST MAIN STREET', '566 UTOY CIRCLE SW'), false);
+});
+
+test('bow lots: home evidence from flags, addresses and buildings', () => {
+  assert.equal(homeEvidence({ homeexempt: 'S1' }, { occ: ['homeexempt'] }).lives, true);
+  assert.equal(homeEvidence({ homeexempt: 'S0' }, { occ: ['homeexempt'] }), null);
+  assert.equal(homeEvidence({ LR: 'LR YES' }, { occ: ['LR'] }).lives, true);
+  assert.equal(homeEvidence({ house_no: 536, street_nam: 'POPLAR' }, { site: ['house_no', 'street_nam'] }, '536 S Poplar St').lives, true);
+  assert.equal(homeEvidence({ txTtBldgsN: 2 }, { bldg: ['txTtBldgsN'] }).how, 'house on the tax record');
+  assert.equal(homeEvidence({ PropertyClass: 'SINGLE FAMILY DWELLING' }, { use: ['PropertyClass'] }).how, 'residential lot');
+});
+
+test('bow lots: score favors woods, then size, then owner on site', () => {
+  const a = scoreHome({ acres: 12, woodsAc: 8, cover: { hardwoods: 40 }, home: { lives: true } });
+  const b = scoreHome({ acres: 3, woodsAc: 1.2, cover: { pines: 40 }, home: { lives: false, how: 'cleared or built spot on the lot (satellite)' } });
+  assert.ok(a.score > b.score);
+  assert.ok(a.score <= 100);
+});

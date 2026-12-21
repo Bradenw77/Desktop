@@ -229,3 +229,11 @@ dialog menu { flex-wrap: wrap; } dialog menu button { flex: 1 1 auto; }
 @media print { #printArea > .letter { page-break-after: auto; break-after: auto; } #printArea > .letter + .letter { break-before: page; page-break-before: always; } }
 @media print { #printArea .letter.back { padding-top: .4in; padding-bottom: 0; } #printArea .pmap { margin-bottom: .2in; } #printArea .reply-card { break-inside: avoid; } }
 @media print { #printArea .letter:not(.back):not(.env) { font-size: 11.5pt; line-height: 1.42; padding: .5in .75in; } }
+
+/* Phone alerts bell + "new since you last looked" counts on tabs */
+.brand > div { flex: 1; }
+.bell { background: none; border: 0; padding: 6px; color: #cfe7c9; cursor: pointer; }
+.bell svg { width: 24px; height: 24px; fill: currentColor; }
+.tabs b.nw { position: absolute; top: 6px; right: 50%; margin-right: 10px; font-size: .62rem; font-weight: 700; background: #2e7d32; color: #fff; border-radius: 999px; padding: 0 5px; min-width: 16px; line-height: 16px; }
+.tabs b.nw:empty { display: none; }
+#alertTopic { font-size: .95rem; padding: 2px 6px; background: rgba(127,127,127,.15); border-radius: 4px; user-select: all; }

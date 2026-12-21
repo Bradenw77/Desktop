@@ -30,7 +30,7 @@ export async function layerInfo(url) {
 }
 
 // All rows matching `where`, attributes plus a WGS84 centroid.
-export async function queryAll(url, { where = '1=1', outFields = '*', pageSize } = {}) {
+export async function queryAll(url, { where = '1=1', outFields = '*', pageSize, extra = {} } = {}) {
   const info = await layerInfo(url);
   const oid = info.objectIdField || (info.fields || []).find((f) => f.type === 'esriFieldTypeOID')?.name || 'OBJECTID';
   const size = Math.min(pageSize || info.maxRecordCount || 1000, 2000);
@@ -38,7 +38,7 @@ export async function queryAll(url, { where = '1=1', outFields = '*', pageSize }
   for (let offset = 0; ; offset += size) {
     const j = await getJSON(`${url}/query`, {
       where, outFields, returnGeometry: 'false', ...(/\/MapServer\//.test(url) ? {} : { returnCentroid: 'true' }), outSR: '4326',
-      orderByFields: oid, resultOffset: String(offset), resultRecordCount: String(size), f: 'json',
+      orderByFields: oid, resultOffset: String(offset), resultRecordCount: String(size), f: 'json', ...extra,
     });
     for (const f of j.features || []) out.push({ oid: f.attributes[oid], a: f.attributes, c: f.centroid || null });
     if (!(j.features || []).length || !(j.exceededTransferLimit || (j.features || []).length === size)) break;

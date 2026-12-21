@@ -1,6 +1,7 @@
 // Landowners tab: decrypts data/leads.enc.json in the browser, ranks private landowners,
 // drafts letters and tracks outreach. Everything you enter stays in this phone's localStorage.
 import { openBoundary, parcelMapHtml } from './boundary.js';
+import { report, isNew } from './seen.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -43,7 +44,7 @@ const fmtDay = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-US', { month
 
 // ---------- decrypt ----------
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-async function decrypt(box, pass) {
+export async function decrypt(box, pass) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(box.salt), iterations: box.iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.data));
@@ -52,7 +53,7 @@ async function decrypt(box, pass) {
 }
 
 // Phones auto-capitalize, add spaces or turn "-" into a dash; passphrases are lowercase words joined by "-".
-const normPass = (p) => String(p || '').trim().toLowerCase().replace(/[\s\u2010-\u2015_]+/g, '-');
+export const normPass = (p) => String(p || '').trim().toLowerCase().replace(/[\s\u2010-\u2015_]+/g, '-');
 
 async function unlock(pass, remember) {
   pass = normPass(pass);
@@ -65,6 +66,7 @@ async function unlock(pass, remember) {
     let payload;
     try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
     leads = payload.leads; meta = m;
+    report('land', leads.map((l) => l.id));
     // Counties whose public data has no mailing addresses at all (e.g. Bamberg): don't hide them for it.
     noMailCounties = new Set([...new Set(leads.map((l) => l.countyId))].filter((c) => !leads.some((l) => l.countyId === c && l.mail)));
     places = await fetch('data/places.json').then((r) => (r.ok ? r.json() : { places: [] })).then((j) => j.places).catch(() => []);
@@ -174,6 +176,7 @@ function card(l) {
   const s = st(l.id);
   const t = track.items[l.id];
   const tags = [
+    isNew('land', l.id) ? '<span class="tag new">NEW</span>' : '',
     `<span class="tag owner-type">${esc(l.ownerType)}</span>`,
     ...(l.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`),
     l.absentee === 'out of state' ? `<span class="tag good">out of state (${esc(l.mail?.state)})</span>` : l.absentee === 'far' ? `<span class="tag good">lives ${l.distanceMi} mi away</span>` : l.absentee === 'local' ? '<span class="tag">lives nearby</span>' : '',
@@ -269,9 +272,9 @@ export const DEFAULT_WHY = 'I’d much rather have knocked on your door, but wit
 // Earlier default stories, replaced by the current one if they were saved unchanged.
 const OLD_STORY = /^(When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along\. That’s where I learned to hunt, and those trips (still )?mean a lot to both of us\. Ever since, I’ve hoped|I’m a college student at the University of Central Florida, and my favorite time)/;
 const OLD_WHY = /^I know a letter from a stranger is a little unusual/;
-const myStory = (me) => (me.story && !OLD_STORY.test(me.story) ? me.story : DEFAULT_STORY).trim();
-const myWhy = (me) => (me.why != null && !OLD_WHY.test(me.why) ? me.why : DEFAULT_WHY).trim();
-const myWho = (me) => (me.who ?? DEFAULT_WHO).trim();
+export const myStory = (me) => (me.story && !OLD_STORY.test(me.story) ? me.story : DEFAULT_STORY).trim();
+export const myWhy = (me) => (me.why != null && !OLD_WHY.test(me.why) ? me.why : DEFAULT_WHY).trim();
+export const myWho = (me) => (me.who ?? DEFAULT_WHO).trim();
 
 const SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
 const cap = (s) => s.replace(/\b([a-z])/g, (c) => c.toUpperCase());
@@ -291,7 +294,7 @@ export function personName(raw) {
 }
 
 const bizName = (o) => o.replace(/\s+(Et\s?Al|Etal)\b.*$/i, '').replace(/\bINC\b/, 'Inc').replace(/\bSc\b/, 'SC');
-function salutation(l) {
+export function salutation(l) {
   const co = l.careOf?.replace(/^c\/o\s+/i, '').trim();
   // Family partnerships and family trusts: "Ginn Edward R. III Fam Part LP", "Jones Family Living Trust".
   const fam = l.owner.match(/^(?:The\s+)?(.+?)\s+Fam(?:ily)?\b/i);

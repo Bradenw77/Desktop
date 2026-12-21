@@ -1,6 +1,7 @@
 // Network tab: ways to hear about land and leases around Olar & Denmark from far away.
 // data/network.json holds business and public-office listings only; data/bulletin.json is the
 // SC Market Bulletin's land and hunting ads, refreshed daily. Call notes stay in this phone's localStorage.
+import { report, isNew } from './seen.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NOTES_KEY = 'leaseScout.network.v1';
@@ -76,6 +77,7 @@ const KIND = { wanted: ['Hunters wanting land', 'warn'], hunting: ['Hunting land
 function renderBulletin() {
   const box = $('#netBulletin');
   if (!bulletin?.ads?.length) { box.innerHTML = '<div class="empty">No land or hunting ads in recent issues.</div>'; return; }
+  report('network', bulletin.ads.map((a) => a.key));
   // Where the land is: a county named in the ad ("80.2A EDGEFIELD CO", "hunting in Barnwell"), else the advertiser's county.
   const near = (a) => {
     const said = `${a.heading} ${a.text}`;
@@ -90,7 +92,7 @@ function renderBulletin() {
   box.innerHTML = ads.map((a) => {
     const [label, cls] = KIND[a.kind] || [a.kind, ''];
     return `<article class="card">
-      <div class="tags"><span class="tag ${cls}">${esc(label)}</span>${near(a) ? '<span class="tag star">Near Olar/Denmark</span>' : ''}<span class="tag">${esc(a.lastIssue)}</span></div>
+      <div class="tags">${isNew('network', a.key) ? '<span class="tag new">NEW</span>' : ''}<span class="tag ${cls}">${esc(label)}</span>${near(a) ? '<span class="tag star">Near Olar/Denmark</span>' : ''}<span class="tag">${esc(a.lastIssue)}</span></div>
       <h3 style="margin-top:6px">${esc(a.heading)}</h3>
       <p class="small" style="margin:4px 0">${esc(a.text)}</p>
       <div class="meta">${esc(a.name)} · ${esc(a.county)} County</div>

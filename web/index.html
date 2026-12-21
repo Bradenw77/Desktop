@@ -20,6 +20,9 @@
         <h1>Lease Scout</h1>
         <p id="updated" class="muted">Loading…</p>
       </div>
+      <button type="button" id="alertBtn" class="bell" title="Phone alerts" aria-label="Phone alerts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+      </button>
     </div>
   </header>
 
@@ -248,12 +251,55 @@
         <button id="landLock" class="linkish">Lock</button>
       </div>
     </section>
+    <!-- Bow lots -->
+    <section id="tab-bow" class="tab" data-tab="bow" hidden>
+      <div id="bowLocked" class="filters">
+        <h2 style="margin-top:4px">Bow lots in town</h2>
+        <p class="small">Homes on 2 acres or more, with at least an acre of woods, inside town and city limits in the same counties as Landowners. Ask the owner if you and your dad can bowhunt the woods behind the house.</p>
+        <p class="small muted">Same passphrase as the Landowners tab.</p>
+        <form id="bowForm" class="row wrap">
+          <input id="bowPass" type="password" autocomplete="current-password" placeholder="Passphrase" required style="flex:1;min-width:180px">
+          <button class="primary" type="submit">Unlock</button>
+        </form>
+        <p id="bowMsg" class="small"></p>
+      </div>
+      <div id="bowOpen" hidden>
+        <div class="filters">
+          <div class="chips" id="bowStateChips" role="group" aria-label="State"></div>
+          <div class="row wrap">
+            <select id="bowCounty" aria-label="County"></select>
+            <select id="bowTown" aria-label="Town"></select>
+          </div>
+          <div class="row wrap">
+            <select id="bowWoods" aria-label="Woods">
+              <option value="1">1+ ac of woods</option>
+              <option value="2">2+ ac of woods</option>
+              <option value="5">5+ ac of woods</option>
+              <option value="10">10+ ac of woods</option>
+            </select>
+            <select id="bowSort" aria-label="Sort">
+              <option value="score">Best lot</option>
+              <option value="woods">Most woods</option>
+              <option value="acres">Most acres</option>
+              <option value="town">By town</option>
+            </select>
+          </div>
+          <label class="toggle"><input type="checkbox" id="bowLives"> Owner lives there (one knock on the door)</label>
+          <div class="chips" id="bowStatusChips" role="group" aria-label="Status"></div>
+          <div class="row wrap"><button type="button" id="bowQueue">Print queued letters</button></div>
+          <p class="small muted">Before you ask: towns can have their own rules on shooting a bow inside limits. In Georgia, the state says cities can’t ban hunting itself, but check anyway. Each card links a search for that town’s rules. It’s also worth meeting the neighbors you’d hunt next to.</p>
+          <p id="bowCount" class="small muted"></p>
+        </div>
+        <div id="bowList" class="list"></div>
+        <button type="button" id="bowMore" class="more" hidden></button>
+      </div>
+    </section>
   </main>
 
   <nav class="tabs" role="tablist">
     <button role="tab" data-go="matches" aria-selected="true">
       <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg>
-      <span>Matches</span><i id="badgeMatches"></i>
+      <span>Matches</span><i id="badgeMatches"></i><b class="nw" id="new-matches"></b>
     </button>
     <button role="tab" data-go="saved" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
@@ -261,15 +307,19 @@
     </button>
     <button role="tab" data-go="land" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M3 20h18L14 7l-3 5-2-3z"/></svg>
-      <span>Landowners</span><i id="badgeLand"></i>
+      <span>Landowners</span><i id="badgeLand"></i><b class="nw" id="new-land"></b>
+    </button>
+    <button role="tab" data-go="bow" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M4 20 20 4m0 0h-5m5 0v5M4 20l2-5 3 3zM7 4c6 1 12 7 13 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span>Bow lots</span><b class="nw" id="new-bow"></b>
     </button>
     <button role="tab" data-go="sale" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3z"/></svg>
-      <span>For sale</span>
+      <span>For sale</span><b class="nw" id="new-sale"></b>
     </button>
     <button role="tab" data-go="network" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-      <span>Network</span>
+      <span>Network</span><b class="nw" id="new-network"></b>
     </button>
     <button role="tab" data-go="sources" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z"/></svg>
@@ -346,6 +396,47 @@
     </form>
   </dialog>
 
+  <dialog id="bowLetterDialog" class="wide">
+    <form method="dialog">
+      <h3 id="bowLetterTitle">Letter</h3>
+      <div class="chips small" id="bowLetterKind" role="group" aria-label="Letter type"></div>
+      <textarea id="bowLetterText" rows="16"></textarea>
+      <menu>
+        <button type="button" id="bowLetterCopy">Copy</button>
+        <button type="button" id="bowLetterPrint">Print</button>
+        <button type="button" id="bowLetterReset">Reset</button>
+        <button value="sent" class="primary">Mark sent</button>
+        <button value="cancel">Close</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="bowNoteDialog">
+    <form method="dialog">
+      <h3 id="bowNoteTitle"></h3>
+      <label>Status <select id="bowNoteStatus"></select></label>
+      <label>Notes (what they said, days that work, where to park) <textarea id="bowNoteText" rows="5"></textarea></label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="alertDialog">
+    <form method="dialog">
+      <h3>Phone alerts</h3>
+      <p class="small">Get a notification on your phone when something new shows up: new lease matches (every day), land for sale, Market Bulletin ads, and new landowners or bow lots (counts only, never names).</p>
+      <ol class="small">
+        <li>Install the free <b>ntfy</b> app: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a>. No account needed.</li>
+        <li>In the app tap <b>+</b> and subscribe to this topic:<br><code id="alertTopic"></code> <button type="button" id="alertCopy">Copy</button></li>
+        <li>Allow notifications when it asks.</li>
+      </ol>
+      <p class="small muted">Tapping an alert opens the right tab here. You can also <a id="alertWeb" target="_blank" rel="noopener">see past alerts in the browser</a>. In the app, each tab also shows a green number for what's new since you last looked.</p>
+      <menu><button value="cancel" class="primary">Done</button></menu>
+    </form>
+  </dialog>
+
   <dialog id="mapDialog" class="map-dialog">
     <header class="map-head">
       <div><b id="mapTitle"></b><span id="mapSub"></span></div>
@@ -362,5 +453,6 @@
   <script src="landowners.js" type="module"></script>
   <script src="forsale.js" type="module"></script>
   <script src="network.js" type="module"></script>
+  <script src="homes.js" type="module"></script>
 </body>
 </html>

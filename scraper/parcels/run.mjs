@@ -19,7 +19,8 @@ import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
 import { habitatFor, combineCover, woodsPct } from './habitat.mjs';
 import { roadAccess } from './access.mjs';
 import { scoreLead, absenteeBand } from './score.mjs';
-import { encryptJSON } from './crypto.mjs';
+import { encryptJSON, decryptJSON } from './crypto.mjs';
+import { notifyCounts } from '../lib/alert.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -219,7 +220,12 @@ if (passphrase) {
   if (only) {
     console.log('(--only run: not overwriting data/leads.enc.json)');
   } else {
+    // Count owners that weren't in the last run, for the phone alert (count only: no names leave the job).
+    let prevIds = null;
+    try { prevIds = new Set(decryptJSON(JSON.parse(await readFile(path.join(ROOT, 'data/leads.enc.json'), 'utf8')), passphrase).leads.map((l) => l.id)); } catch {}
+    meta.newCount = prevIds ? leads.filter((l) => !prevIds.has(l.id)).length : 0;
     await writeFile(path.join(ROOT, 'data/leads.enc.json'), JSON.stringify(encryptJSON(payload, passphrase)));
+    await notifyCounts('landowners', meta.newCount, 'land');
     await writeFile(path.join(ROOT, 'data/leads-meta.json'), JSON.stringify(meta, null, 1) + '\n');
   }
 }
