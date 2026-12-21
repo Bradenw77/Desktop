@@ -5,7 +5,7 @@ import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
 import './sync.js';
 import { registerMail } from './mailout.js';
-import { isLiked, likeButton, likedOf, register as registerLikes } from './likes.js';
+import { isLiked, isHidden, likeButton, nopeButton, likedOf, register as registerLikes } from './likes.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,7 +49,7 @@ async function unlock(pass) {
 
 function filtered() {
   const minW = +ui.woods;
-  return homes.filter((h) => !isLiked(h.id) && (ui.state === 'ALL' || h.state === ui.state)
+  return homes.filter((h) => !isLiked(h.id) && !isHidden(h.id) && (ui.state === 'ALL' || h.state === ui.state)
     && (ui.county === 'ALL' || h.countyId === ui.county)
     && (ui.town === 'ALL' || `${h.town}|${h.state}` === ui.town)
     && (ui.lives === 'all' || h.home?.lives === 'yes' || (ui.lives === 'nearby' && h.home?.lives === 'nearby'))
@@ -99,6 +99,7 @@ function card(h) {
       <button data-bow="letter">Letter</button>
       ${likeButton(h.id, 'bow')}
       <button data-bow="note">${s === 'new' ? 'Track' : 'Update'}</button>
+      ${isLiked(h.id) ? '' : nopeButton(h.id, 'bow', h.owner)}
     </div>
     <details class="why"><summary>Why this lot · town rules</summary>
       ${(h.reasons || []).map(esc).join('<br>')}

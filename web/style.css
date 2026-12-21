@@ -276,3 +276,9 @@ button.like.on { background: #fde7ec; color: #b0003a; border-color: #f4b3c2; fon
 .taxsale h4 { margin: 12px 0 4px; }
 .taxsale ul { margin: 4px 0; padding-left: 18px; }
 .taxsale li { margin: 4px 0; }
+.btns > .nope { flex: 0 0 auto; color: var(--muted); }
+.hidden-places summary { cursor: pointer; font-weight: 600; }
+.hid-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.btns { flex-wrap: wrap; }
+.btns > * { min-width: calc(25% - 6px); }
+.btns > .nope { flex: 1 1 0; }

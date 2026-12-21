@@ -1,6 +1,6 @@
 // Lease Scout dashboard. Static: reads data/*.json, keeps your saved/contacted list in localStorage.
 import { report, isNew as seenNew } from './seen.js';
-import { renderSavedLikes, count as likeCount, allLikes, mergeLikes } from './likes.js';
+import { renderSavedLikes, renderHidden, isHidden, nopeButton, count as likeCount, allLikes, mergeLikes } from './likes.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => (n == null ? '—' : `$${Math.round(n).toLocaleString('en-US')}`);
@@ -125,6 +125,7 @@ function card(l, { dim = false, reason = '' } = {}) {
       <button data-act="save" class="${sv ? 'on' : ''}">${sv ? `★ ${esc(statusLabel[sv.status] || 'Saved')}` : '☆ Save'}</button>
       <button data-act="contact">✆ Log contact</button>
       <a href="${esc(l.url)}" target="_blank" rel="noopener">Open ↗</a>
+      ${sv ? '' : nopeButton(l.id, 'matches', l.title)}
     </div>
     <details class="why"><summary>Why this score · first seen ${esc(ago(l.firstSeen))}</summary>${(s.reasons || []).map(esc).join('<br>')}</details>
   </article>`;
@@ -134,7 +135,7 @@ function renderMatches() {
   const list = filtered();
   const shown = []; const hidden = [];
   // Saved leases come off Matches; they're on the Saved tab.
-  for (const l of list) if (!saved.items[l.id]) (classify(l) === 'ok' ? shown : hidden).push(l);
+  for (const l of list) if (!saved.items[l.id] && !isHidden(l.id)) (classify(l) === 'ok' ? shown : hidden).push(l);
   sortList(shown);
   $('#matchList').innerHTML = shown.length ? shown.map((l) => card(l)).join('')
     : `<div class="empty">${data.listings.length ? 'Nothing matches these filters right now.<br>Timber companies mostly post new tracts April–August; the daily scrape will catch them.' : 'No listings yet. The daily GitHub Action fills this in.'}</div>`;
@@ -166,6 +167,7 @@ function snapshot(l) {
 
 function renderSaved() {
   renderSavedLikes($('#likedList'));
+  renderHidden($('#hiddenPlaces'));
   const items = Object.values(saved.items).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
   const counts = Object.fromEntries(STATUSES.map(([k]) => [k, items.filter((i) => i.status === k).length]));
   renderChips($('#statusChips'), [['all', 'All', items.length], ...STATUSES.filter(([k]) => counts[k]).map(([k, v]) => [k, v, counts[k]])], ui.savedFilter, (v) => { ui.savedFilter = v; persistUi(); renderSaved(); });
@@ -305,7 +307,7 @@ function renderSources() {
 }
 
 function renderBadges() { $('#badgeSaved').textContent = (Object.keys(saved.items).length + likeCount()) || ''; }
-window.addEventListener('likes:change', () => { renderSaved(); renderBadges(); });
+window.addEventListener('likes:change', () => { if (!data) return; renderSaved(); renderBadges(); renderMatches(); });
 
 function render() {
   renderChips($('#stateChips'), [['ALL', 'All states'], ...STATES.map((s) => [s, s, data.listings.filter((l) => l.state === s && classify(l) === 'ok').length])], ui.state, (v) => { ui.state = v; persistUi(); render(); });

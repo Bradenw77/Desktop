@@ -8,11 +8,46 @@ export const KINDS = [['land', 'Landowners'], ['bow', 'Bow lots'], ['sale', 'For
 
 const save = () => { localStorage.setItem(KEY, JSON.stringify(likes)); window.dispatchEvent(new CustomEvent('likes:change')); };
 // A removed save stays as a dated marker so the backup on other phones knows it was taken off.
-const live = (x) => x && !x.removed;
+const live = (x) => x && !x.removed && !x.nope;
 export const isLiked = (id) => live(likes[id]);
 export const likedOf = (kind) => Object.values(likes).filter((x) => live(x) && x.kind === kind);
 export const count = () => Object.values(likes).filter(live).length;
 export const allLikes = () => likes;
+// "✕ Remove": the same store marks places you don't want, so they're hidden on every tab and backed up too.
+export const isHidden = (id) => !!likes[id]?.nope;
+export const hiddenOf = () => Object.values(likes).filter((x) => x && x.nope);
+export const nopeButton = (id, kind, title) => `<button type="button" class="nope" data-nope="${esc(id)}" data-nope-kind="${kind}" data-nope-title="${esc(title || '')}" title="Remove: not interested" aria-label="Remove">✕ Remove</button>`;
+const KIND_NAME = { matches: 'Matches', land: 'Landowners', bow: 'Bow lots', sale: 'For sale' };
+function showToast(msg) {
+  const t = document.querySelector('#toast');
+  if (t) { t.textContent = msg; t.classList.add('show'); clearTimeout(showToast.t); showToast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-nope]');
+  if (b) {
+    e.preventDefault();
+    const { nope: id, nopeKind: kind, nopeTitle: title } = b.dataset;
+    const snap = resolvers[kind]?.(id) || {};
+    likes[id] = { id, kind, at: new Date().toISOString(), nope: true, title: snap.title && snap.title !== id ? snap.title : title || id, sub: snap.sub || '' };
+    save();
+    showToast('Removed (bring it back at the bottom of Saved)');
+    return;
+  }
+  const u = e.target.closest('[data-unnope]');
+  if (u) {
+    const id = u.dataset.unnope;
+    likes[id] = { ...likes[id], at: new Date().toISOString(), nope: false, removed: true };
+    save();
+    showToast('Back on its tab');
+  }
+});
+// The list at the bottom of Saved.
+export function renderHidden(el) {
+  if (!el) return;
+  const xs = hiddenOf().sort((a, b) => b.at.localeCompare(a.at));
+  el.hidden = !xs.length;
+  el.innerHTML = xs.length ? `<summary>Removed places (${xs.length})</summary>${xs.map((x) => `<div class="hid-row"><div><b>${esc(x.title)}</b><div class="small muted">${esc(KIND_NAME[x.kind] || '')}${x.sub ? ` · ${esc(x.sub)}` : ''}</div></div><button type="button" class="small" data-unnope="${esc(x.id)}">Bring back</button></div>`).join('')}` : '';
+}
 export function mergeLikes(obj) {
   let n = 0;
   for (const [id, x] of Object.entries(obj || {})) if (!likes[id] && live(x)) { likes[id] = x; n++; }

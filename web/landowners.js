@@ -3,7 +3,7 @@
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
 import { registerMail } from './mailout.js';
-import { isLiked, likeButton, likedOf, register as registerLikes } from './likes.js';
+import { isLiked, isHidden, likeButton, nopeButton, likedOf, register as registerLikes } from './likes.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -132,7 +132,7 @@ function filtered() {
   const [lo, hi] = ui.size.split('-').map(Number);
   // Saved places come off the list; they live on the Saved tab (and under the ♥ Saved chip).
   return leads.filter((l) => {
-    if (isLiked(l.id)) return false;
+    if (isLiked(l.id) || isHidden(l.id)) return false;
     if (ui.state !== 'ALL' && l.state !== ui.state) return false;
     if (ui.county !== 'ALL' && l.countyId !== ui.county) return false;
     if (l.acres < lo || l.acres > hi) return false;
@@ -214,6 +214,7 @@ function card(l) {
       <button data-land="letter">Letter</button>
       ${likeButton(l.id, 'land')}
       <button data-land="note">${s === 'new' ? 'Track' : 'Update'}</button>
+      ${isLiked(l.id) ? '' : nopeButton(l.id, 'land', l.owner)}
     </div>
     <details class="why"><summary>Why this lead · parcels</summary>
       ${(l.reasons || []).map(esc).join('<br>')}

@@ -1,7 +1,7 @@
 // For sale tab: small tracts (about 20-100 acres) listed by land brokerages, checked daily by
 // scraper/forsale/run.mjs into data/forsale.json. Public listing info only; nothing here is private.
 import { report } from './seen.js';
-import { isLiked, likeButton, register as registerLikes } from './likes.js';
+import { isLiked, isHidden, likeButton, nopeButton, register as registerLikes } from './likes.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const UI_KEY = 'leaseScout.saleUi.v1';
@@ -64,6 +64,7 @@ function card(l, seen) {
       <a class="primary" href="${esc(l.url)}" target="_blank" rel="noopener">View listing</a>
       ${sat ? `<a href="${esc(sat)}" target="_blank" rel="noopener">Satellite</a>` : ''}
       ${likeButton(l.id, 'sale')}
+      ${isLiked(l.id) ? '' : nopeButton(l.id, 'sale', l.title || `${l.acres} acres`)}
     </div>
     <div class="small muted">${esc(l.source)} · first seen ${esc(l.firstSeen)}</div>
   </article>`;
@@ -72,7 +73,7 @@ function card(l, seen) {
 function render() {
   if (!data) return;
   const [lo, hi] = ui.acres.split('-').map(Number);
-  let list = data.listings.filter((l) => l.acres >= lo && l.acres <= hi && !isLiked(l.id));
+  let list = data.listings.filter((l) => l.acres >= lo && l.acres <= hi && !isLiked(l.id) && !isHidden(l.id));
   if (nearPt && ui.radius) list = list.filter((l) => l._d != null && l._d <= ui.radius);
   if (ui.pines < 100) list = list.filter((l) => !l.cover || (l.cover.pines || 0) <= ui.pines);
   const by = {
