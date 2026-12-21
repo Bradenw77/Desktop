@@ -131,7 +131,9 @@ const isFarm = (l) => (l.tags || []).includes('farm') || (l.cover ? (l.cover.cro
 function filtered() {
   const [lo, hi] = ui.size.split('-').map(Number);
   if (ui.status === 'liked') return leads.filter((l) => isLiked(l.id));
+  // Saved places come off the list; they live on the Saved tab (and under the ♥ Saved chip).
   return leads.filter((l) => {
+    if (isLiked(l.id)) return false;
     if (ui.state !== 'ALL' && l.state !== ui.state) return false;
     if (ui.county !== 'ALL' && l.countyId !== ui.county) return false;
     if (l.acres < lo || l.acres > hi) return false;
@@ -644,7 +646,7 @@ $('#landImport').onchange = (e) => { if (e.target.files[0]) importTrack(e.target
 if (ui.sort === 'acres') ui.sort = 'acres-desc';
 registerLikes('land', (id) => { const l = leads?.find((x) => x.id === id); return l ? { title: l.owner, sub: `${l.acres} ac · ${l.county} Co., ${l.state}${l.town ? ` · near ${l.town.name}` : ''}` } : { title: id }; });
 window.addEventListener('likes:open', (e) => { if (e.detail === 'land') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
-window.addEventListener('likes:change', () => { if (leads && ui.status === 'liked') render(); });
+window.addEventListener('likes:change', () => { if (leads) render(); });
 
 badge();
 // A bookmarked link like .../#land=PASSPHRASE opens the tab already unlocked. The part after # never

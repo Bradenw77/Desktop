@@ -133,7 +133,8 @@ function card(l, { dim = false, reason = '' } = {}) {
 function renderMatches() {
   const list = filtered();
   const shown = []; const hidden = [];
-  for (const l of list) (classify(l) === 'ok' ? shown : hidden).push(l);
+  // Saved leases come off Matches; they're on the Saved tab.
+  for (const l of list) if (!saved.items[l.id]) (classify(l) === 'ok' ? shown : hidden).push(l);
   sortList(shown);
   $('#matchList').innerHTML = shown.length ? shown.map((l) => card(l)).join('')
     : `<div class="empty">${data.listings.length ? 'Nothing matches these filters right now.<br>Timber companies mostly post new tracts April–August; the daily scrape will catch them.' : 'No listings yet. The daily GitHub Action fills this in.'}</div>`;
@@ -216,7 +217,7 @@ function quickSave(id) {
   const l = data.listings.find((x) => x.id === id);
   if (!l) return;
   saved.items[id] = { id, status: 'saved', notes: '', log: [{ at: new Date().toISOString(), status: 'saved' }], updatedAt: new Date().toISOString(), snapshot: snapshot(l) };
-  persist(); toast('Saved ★'); render();
+  persist(); toast('Saved ★ (moved to the Saved tab)'); render();
 }
 
 function exportSaved() {

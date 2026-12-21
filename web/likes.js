@@ -40,7 +40,7 @@ document.addEventListener('click', (e) => {
   const on = toggle(b.dataset.like, b.dataset.likeKind);
   document.querySelectorAll(`[data-like="${CSS.escape(b.dataset.like)}"]`).forEach((x) => { x.classList.toggle('on', on); x.textContent = on ? '♥ Saved' : '♡ Save'; });
   const t = document.querySelector('#toast');
-  if (t) { t.textContent = on ? 'Saved ♥ (see it on the Saved tab)' : 'Removed from Saved'; t.classList.add('show'); clearTimeout(toggle.t); toggle.t = setTimeout(() => t.classList.remove('show'), 1800); }
+  if (t) { t.textContent = on ? 'Saved ♥ (moved to the Saved tab)' : 'Removed from Saved'; t.classList.add('show'); clearTimeout(toggle.t); toggle.t = setTimeout(() => t.classList.remove('show'), 1800); }
 });
 
 // Saved tab: everything liked, grouped by tab. "Show on map tab" opens that tab with only saved items showing.

@@ -50,7 +50,7 @@ async function unlock(pass) {
 function filtered() {
   const minW = +ui.woods;
   if (ui.status === 'liked') return homes.filter((h) => isLiked(h.id));
-  return homes.filter((h) => (ui.state === 'ALL' || h.state === ui.state)
+  return homes.filter((h) => !isLiked(h.id) && (ui.state === 'ALL' || h.state === ui.state)
     && (ui.county === 'ALL' || h.countyId === ui.county)
     && (ui.town === 'ALL' || `${h.town}|${h.state}` === ui.town)
     && (ui.lives === 'all' || h.home?.lives === 'yes' || (ui.lives === 'nearby' && h.home?.lives === 'nearby'))
@@ -259,7 +259,7 @@ if (ui.sort === 'acres') ui.sort = 'acres-desc';
 if (!['all', 'nearby', 'yes'].includes(ui.lives)) ui.lives = 'all';
 registerLikes('bow', (id) => { const h = homes?.find((x) => x.id === id); return h ? { title: h.owner, sub: `${h.acres} ac (~${h.woodsAc} ac woods) · ${h.site ? `${h.site}, ` : ''}${h.town}, ${h.state}` } : { title: id }; });
 window.addEventListener('likes:open', (e) => { if (e.detail === 'bow') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
-window.addEventListener('likes:change', () => { if (homes && ui.status === 'liked') render(); });
+window.addEventListener('likes:change', () => { if (homes) render(); });
 
 function noCard(t) { return t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us'); }
 registerMail('bow', {
