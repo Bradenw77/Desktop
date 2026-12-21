@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-20T22:56:20.400Z",
+ "generated": "2026-12-21T00:46:51.537Z",
  "counties": [
   {
    "id": "sc-orangeburg",
    "name": "Orangeburg",
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
-   "parcels": 6501,
-   "owners": 4377,
-   "leads": 2265,
+   "parcels": 7709,
+   "owners": 5197,
+   "leads": 1214,
    "viewer": "https://gis2.orangeburgcounty.org/maps/",
    "note": null,
    "dataDate": "2026-12-17"
@@ -18,9 +18,9 @@
    "name": "Colleton",
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
-   "parcels": 6110,
-   "owners": 3838,
-   "leads": 2023,
+   "parcels": 6965,
+   "owners": 4419,
+   "leads": 971,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1046&LayerID=23500&PageTypeID=1&PageID=9797",
    "note": null,
    "dataDate": "2026-11-23"
@@ -31,8 +31,8 @@
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
    "parcels": 14871,
-   "owners": 1502,
-   "leads": 877,
+   "owners": 1699,
+   "leads": 545,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671",
    "note": "County layer last refreshed 2022: confirm the owner on the county site before writing.",
    "dataDate": "2022-09-15"
@@ -42,9 +42,9 @@
    "name": "Dorchester",
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
-   "parcels": 2983,
-   "owners": 1807,
-   "leads": 796,
+   "parcels": 3571,
+   "owners": 2244,
+   "leads": 378,
    "viewer": "https://gisservices.dorchestercounty.net/imap/GISsplash.html",
    "note": null,
    "dataDate": "2026-11-25"
@@ -54,9 +54,9 @@
    "name": "Macon-Bibb",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1567,
-   "owners": 780,
-   "leads": 303,
+   "parcels": 1863,
+   "owners": 988,
+   "leads": 144,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-08-19"
@@ -66,9 +66,9 @@
    "name": "Houston",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1512,
-   "owners": 863,
-   "leads": 398,
+   "parcels": 1858,
+   "owners": 1103,
+   "leads": 208,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=HoustonCountyGA&Layer=Parcels&PageType=Search",
    "note": "This layer has the owner's name but not their mailing address: look it up on the county's qPublic page.",
    "dataDate": "2025-03-20"
@@ -78,9 +78,9 @@
    "name": "Twiggs",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1354,
-   "owners": 900,
-   "leads": 481,
+   "parcels": 1522,
+   "owners": 1019,
+   "leads": 271,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TwiggsCountyGA&Layer=Parcels&PageType=Search",
    "note": "Tax assessor data from Aug 2024, owner name only: look up the mailing address on qPublic.",
    "dataDate": "2025-03-20"
@@ -90,9 +90,9 @@
    "name": "Wilkinson",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1684,
-   "owners": 1193,
-   "leads": 762,
+   "parcels": 1851,
+   "owners": 1336,
+   "leads": 453,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WilkinsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-10-05"
@@ -102,9 +102,9 @@
    "name": "Johnson",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1666,
-   "owners": 1245,
-   "leads": 768,
+   "parcels": 1849,
+   "owners": 1376,
+   "leads": 438,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=JohnsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-10-05"
@@ -114,9 +114,9 @@
    "name": "Upson",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1555,
-   "owners": 1213,
-   "leads": 565,
+   "parcels": 1901,
+   "owners": 1510,
+   "leads": 268,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2026-12-18"
@@ -126,9 +126,9 @@
    "name": "Dooly",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1835,
-   "owners": 1013,
-   "leads": 673,
+   "parcels": 1951,
+   "owners": 1085,
+   "leads": 472,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoolyCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2025-03-03"
@@ -138,9 +138,9 @@
    "name": "Lexington",
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
-   "parcels": 3910,
-   "owners": 3071,
-   "leads": 1082,
+   "parcels": 5190,
+   "owners": 4092,
+   "leads": 433,
    "viewer": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc",
    "note": null,
    "dataDate": null
@@ -150,9 +150,9 @@
    "name": "Sumter",
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
-   "parcels": 3721,
-   "owners": 1917,
-   "leads": 883,
+   "parcels": 4361,
+   "owners": 2321,
+   "leads": 472,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1154&LayerID=30904&PageTypeID=2&PageID=12532",
    "note": null,
    "dataDate": null
@@ -162,9 +162,9 @@
    "name": "Berkeley",
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
-   "parcels": 2414,
-   "owners": 1757,
-   "leads": 654,
+   "parcels": 3139,
+   "owners": 2327,
+   "leads": 300,
    "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html",
    "note": null,
    "dataDate": null
@@ -174,9 +174,9 @@
    "name": "Emanuel",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 2978,
-   "owners": 2274,
-   "leads": 1325,
+   "parcels": 3326,
+   "owners": 2561,
+   "leads": 742,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EmanuelCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": "2025-09-16"
@@ -187,8 +187,8 @@
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
    "parcels": 11740,
-   "owners": 1393,
-   "leads": 834,
+   "owners": 1556,
+   "leads": 528,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652",
    "note": "Bamberg owner names are from a 2020 copy of the county map (Lower Savannah Council of Governments) with no mailing addresses: confirm the current owner and address on the county site before writing.",
    "dataDate": "2020-07-10"
@@ -199,8 +199,8 @@
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
    "parcels": 16761,
-   "owners": 1492,
-   "leads": 780,
+   "owners": 1724,
+   "leads": 415,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643",
    "note": null,
    "dataDate": "2026-12-02"
@@ -208,15 +208,15 @@
  ],
  "excluded": {
   "no owner on record": 11,
-  "over 800 acres": 444,
-  "under 50 acres": 13536,
-  "timber company": 75,
+  "under 100 acres": 28031,
+  "over 400 acres": 1363,
+  "timber company": 76,
   "hunting club": 23,
-  "utility": 91,
-  "government": 422,
-  "conservation": 41,
-  "large holder (1,500+ acres)": 364,
-  "church/nonprofit": 159
+  "utility": 101,
+  "government": 468,
+  "conservation": 42,
+  "large holder (1,500+ acres)": 365,
+  "church/nonprofit": 217
  },
  "manualCounties": [
   {
@@ -321,12 +321,12 @@
    "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WheelerCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
- "total": 15469,
+ "total": 8252,
  "byType": {
-  "business": 3088,
-  "trust": 1047,
-  "individual": 10037,
-  "estate": 1297
+  "business": 2080,
+  "trust": 656,
+  "individual": 4921,
+  "estate": 595
  },
- "strong": 1459
+ "strong": 1408
 }
