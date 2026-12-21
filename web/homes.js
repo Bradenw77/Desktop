@@ -145,7 +145,7 @@ function render() {
 function letterText(h, kind) {
   const m = me();
   const name = m.name || '[Your name]', dad = m.dad || '[your dad’s name]', phone = m.phone || '[your phone]';
-  const who = myWho(m), story = myStory(m), why = myWhy(m);
+  const who = myWho(m), story = myStory(m, h), why = myWhy(m);
   const reach = `call or text me at ${phone}${m.email ? `, or email ${m.email}` : ''}`;
   const where = h.site ? `your place on ${h.site.replace(/^\d+\s+/, '')}` : `your property in ${h.town}`;
   if (kind === 'door') {
@@ -174,7 +174,7 @@ async function printLetters(texts, hs) {
   if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   if (hs.length) toast('Getting the property maps…');
   const backs = await Promise.all(hs.map((h) => parcelMapHtml(h).catch(() => '')));
-  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(noCard(t)).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${hs[i] ? `<div class="letter back">${backs[i]}${photoRow(me())}</div>` : ''}`).join('')
+  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(noCard(t)).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${hs[i] ? `<div class="letter back">${backs[i]}${photoRow(me(), { town: true })}</div>` : ''}`).join('')
     + (hs.length > 1 ? `<div class="letter env"><b>Envelope addresses</b>\n\n${hs.map((h) => esc(mailBlock(h) || `${h.owner}\n${h.site}\n${h.town}, ${h.state}`)).join('\n\n')}</div>` : '');
   await Promise.all([...area.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((ok) => { img.onload = img.onerror = ok; setTimeout(ok, 15000); }))));
   window.print();
@@ -269,7 +269,7 @@ registerMail('bow', {
     const text = noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'));
     return { name: h.owner, line1: h.careOf ? `c/o ${h.careOf}` : h.mail.street, line2: h.careOf ? h.mail.street : '', city: h.mail.city, state: h.mail.state, zip: h.mail.zip, county: h.county, letter: text.slice(Math.max(0, text.indexOf(salutation(h)))) };
   },
-  page: async (h) => `<div class="letter">${esc(noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'))).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${photoRow(me())}</div>`,
+  page: async (h) => `<div class="letter">${esc(noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'))).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${photoRow(me(), { town: true })}</div>`,
   markSent: (h) => setStatus(h.id, 'mailed'),
 });
 

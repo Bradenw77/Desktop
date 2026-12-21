@@ -417,10 +417,9 @@
       <label>Who you are, in a few words ("It's from me, ___, and my dad") <input id="meWho"></label>
       <label>Your story (the heart of every letter: say it the way you'd tell it) <textarea id="meStory" rows="5"></textarea></label>
       <label>Why a letter and not a visit (leave empty to skip) <textarea id="meWhy" rows="4"></textarea></label>
-      <label>Your photo, printed on the back of each letter under the property picture (you and your dad is perfect)
+      <label>Photos, printed side by side on the back of each letter under the property picture (up to 3)
         <input id="mePhoto" type="file" accept="image/*"></label>
-      <img id="mePhotoPrev" class="me-photo-prev" alt="" hidden>
-      <button type="button" id="mePhotoRemove" class="small" hidden>Remove photo</button>
+      <div id="mePhotos" class="me-photos"></div>
       <menu>
         <button value="cancel">Cancel</button>
         <button value="save" class="primary">Save</button>

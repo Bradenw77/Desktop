@@ -280,12 +280,21 @@ function renderAbout() {
 const LETTERS = [['lease', 'Lease the hunting'], ['permission', 'Ask permission'], ['call', 'Phone script']];
 let letterFor = null, letterKind = 'lease';
 export const DEFAULT_WHO = 'a college student at the University of Central Florida';
-export const DEFAULT_STORY = 'When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along. That’s where I learned to hunt, and those trips still mean a lot to both of us. Ever since, we’ve hoped to find a place like that of our own.';
+export const DEFAULT_STORY = 'When I was growing up, our neighbor hunted down in Bamberg County and would bring my dad and me along. That’s where I learned to hunt and where I got my first deer, and those trips still mean a lot to both of us. Ever since, we’ve hoped to find a place like that of our own.';
 export const DEFAULT_WHY = 'I’d much rather have knocked on your door, but with school in Orlando I can’t get up there as often as I’d like, and showing up unannounced didn’t seem right. If you’re open to it, my dad and I would gladly drive up to meet you and walk the land whenever it suits you.';
 // Earlier default stories, replaced by the current one if they were saved unchanged.
-const OLD_STORY = /^(When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along\. That’s where I learned to hunt, and those trips (still )?mean a lot to both of us\. Ever since, I’ve hoped|I’m a college student at the University of Central Florida, and my favorite time)/;
+const OLD_STORY = /^(When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along\. That’s where I learned to hunt, and those trips (still )?mean a lot to both of us\. Ever since, (I|we)’ve hoped|I’m a college student at the University of Central Florida, and my favorite time)/;
 const OLD_WHY = /^I know a letter from a stranger is a little unusual/;
-export const myStory = (me) => (me.story && !OLD_STORY.test(me.story) ? me.story : DEFAULT_STORY).trim();
+export const myStory = (me, place) => localize((me.story && !OLD_STORY.test(me.story) ? me.story : DEFAULT_STORY).trim(), place);
+// "down in Bamberg County" reads closer to home on a letter about land in or next to Bamberg County.
+const NEXT_TO_BAMBERG = /^(Barnwell|Orangeburg|Hampton|Allendale|Colleton|Aiken)$/i;
+function localize(story, place) {
+  if (!place || place.state !== 'SC') return story;
+  const c = String(place.county || '').replace(/\s+County$/i, '');
+  if (/^Bamberg$/i.test(c)) return story.replace('down in Bamberg County', 'right here in Bamberg County');
+  if (NEXT_TO_BAMBERG.test(c)) return story.replace('down in Bamberg County', 'just next door in Bamberg County');
+  return story;
+}
 export const myWhy = (me) => (me.why != null && !OLD_WHY.test(me.why) ? me.why : DEFAULT_WHY).trim();
 export const myWho = (me) => (me.who ?? DEFAULT_WHO).trim();
 
@@ -358,7 +367,7 @@ function letterText(l, kind, opts = {}) {
   const me = track.me || {};
   const name = me.name || '[Your name]';
   const dad = me.dad || '[your dad’s name]';
-  const story = myStory(me), why = myWhy(me), who = myWho(me);
+  const story = myStory(me, l), why = myWhy(me), who = myWho(me);
   const phone = me.phone || '[your phone]';
   const reach = `call or text me at ${phone}${me.email ? `, or email ${me.email}` : ''}`;
   const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -394,9 +403,11 @@ If no → "I understand, thank you. Do you know any neighbors who might be open 
   return `${date}\n\n${salutation(l)}\n\n${ask}\n\n${notThat}\n\n${story} ${fit}\n\n${terms}\n\n${why ? `${why}\n\n` : ''}${already}\n\n${contact}\n\nThank you for reading this far,\n\n\n${name} and ${dad}\n\n${ps}\n`;
 }
 
-// Your photo on the back page, so they can see who's writing.
-export function photoRow(me = track.me || {}) {
-  return me.photo ? `<div class="me-photo"><img src="${me.photo}" alt=""></div>` : '';
+// Your photos on the back page, so they can see who's writing. Hunting photos stay off the in-town letters.
+export const myPhotos = (me) => (Array.isArray(me.photos) ? me.photos : me.photo ? [{ src: me.photo }] : []).filter((p) => p && p.src);
+export function photoRow(me = track.me || {}, opts = {}) {
+  const ps = myPhotos(me).filter((p) => !(opts.town && p.rural)).slice(0, 3);
+  return ps.length ? `<div class="me-photo n${ps.length}">${ps.map((p) => `<img src="${p.src}" alt="">`).join('')}</div>` : '';
 }
 
 // The back page: a map of their land and a reply card to tear off and mail back.
@@ -538,11 +549,15 @@ $('#queueBtn').onclick = async () => {
     if (confirm(`Mark ${q.length} queued letter${q.length > 1 ? 's' : ''} as mailed?`)) { q.forEach((l) => setStatus(l.id, 'mailed')); render(); }
   }, 600);
 };
-let pendingPhoto = '';
+let pendingPhotos = [];
 function showPhoto() {
-  $('#mePhotoPrev').hidden = !pendingPhoto; $('#mePhotoRemove').hidden = !pendingPhoto;
-  if (pendingPhoto) $('#mePhotoPrev').src = pendingPhoto;
+  $('#mePhoto').disabled = pendingPhotos.length >= 3;
+  $('#mePhotos').innerHTML = pendingPhotos.map((p, i) => `<div class="me-ph"><img class="me-photo-prev" src="${p.src}" alt="">
+    <label class="small"><input type="checkbox" data-rural="${i}"${p.rural ? ' checked' : ''}> Leave off backyard (in-town) letters</label>
+    <button type="button" class="small" data-rm="${i}">Remove</button></div>`).join('');
 }
+$('#mePhotos').onclick = (e) => { const i = e.target.dataset?.rm; if (i != null) { pendingPhotos.splice(+i, 1); showPhoto(); } };
+$('#mePhotos').onchange = (e) => { const i = e.target.dataset?.rural; if (i != null) pendingPhotos[+i].rural = e.target.checked; };
 // Shrink the photo to about 700 px so it prints sharp at 1.5 inches but stays small enough to save and back up.
 $('#mePhoto').onchange = async (e) => {
   const f = e.target.files[0]; e.target.value = '';
@@ -552,22 +567,21 @@ $('#mePhoto').onchange = async (e) => {
     const k = Math.min(1, 700 / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    pendingPhoto = c.toDataURL('image/jpeg', 0.85);
+    pendingPhotos.push({ src: c.toDataURL('image/jpeg', 0.85) });
     showPhoto();
   } catch { toast('Could not read that picture'); }
 };
-$('#mePhotoRemove').onclick = () => { pendingPhoto = ''; showPhoto(); };
 $('#meBtn').onclick = () => {
   const me = track.me || {};
   for (const k of ['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr']) $(`#me${k}`).value = me[k.toLowerCase()] || '';
   $('#meWho').value = myWho(me); $('#meStory').value = myStory(me); $('#meWhy').value = myWhy(me);
-  pendingPhoto = me.photo || '';
+  pendingPhotos = myPhotos(me).map((p) => ({ ...p }));
   showPhoto();
   $('#meDialog').showModal();
 };
 $('#meDialog').addEventListener('close', () => {
   if ($('#meDialog').returnValue !== 'save') return;
-  track.me = { photo: pendingPhoto || '', ...Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Who', 'Story', 'Why'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()])), updatedAt: new Date().toISOString() };
+  track.me = { photos: pendingPhotos, ...Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Who', 'Story', 'Why'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()])), updatedAt: new Date().toISOString() };
   saveTrack(); toast('Saved');
 });
 $('#landNoteDialog').addEventListener('close', () => {
