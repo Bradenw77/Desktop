@@ -1,7 +1,7 @@
-// Group one owner's parcels into pieces you could hunt as one: parcels that touch or nearly touch.
+// Group one owner's parcels into what you would lease together: tracts within about 2 miles of each other.
 // Parcels are treated as circles of their own area; two link when the gap between those circles is
-// under GAP_MI (a road, a creek or a neighbor's sliver). Single-link, so a chain of tracts is one piece.
-const GAP_MI = 0.25;
+// under GAP_MI (edge to edge, roughly). Single-link, so a chain of tracts is one piece.
+const GAP_MI = 2;
 const radiusMi = (acres) => Math.sqrt(acres / 640 / Math.PI);
 const miles = (a, b) => {
   const r = Math.PI / 180;

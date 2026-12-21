@@ -113,9 +113,9 @@ test('woods with some ag beats mostly open ag fields', () => {
   assert.ok(open.reasons.some((r) => /little cover/.test(r)));
 });
 
-test('tracts that touch are one piece; scattered tracts are separate leads', async () => {
+test('tracts within 2 miles are one piece; farther ones are separate leads', async () => {
   const { clusterParcels } = await import('../scraper/parcels/cluster.mjs');
-  // Two 40-acre tracts side by side (centers ~0.3 mi apart) and a 60-acre tract 5 miles away.
+  // Two 40-acre tracts side by side and a 60-acre tract about 5 miles away (more than 2 miles apart).
   const a = { acres: 40, lat: 33.2000, lon: -81.2000 };
   const b = { acres: 40, lat: 33.2000, lon: -81.1950 };
   const far = { acres: 60, lat: 33.2700, lon: -81.2000 };
@@ -124,4 +124,11 @@ test('tracts that touch are one piece; scattered tracts are separate leads', asy
   assert.deepEqual(pieces.map((p) => p.reduce((s, x) => s + x.acres, 0)), [80, 60]);
   // A parcel with no location joins the biggest piece.
   assert.equal(clusterParcels([a, b, { acres: 10 }])[0].length, 3);
+});
+
+test('two tracts 1.5 miles apart are leased together', async () => {
+  const { clusterParcels } = await import('../scraper/parcels/cluster.mjs');
+  const a = { acres: 60, lat: 33.2000, lon: -81.2000 };
+  const b = { acres: 50, lat: 33.2217, lon: -81.2000 }; // about 1.5 miles north
+  assert.equal(clusterParcels([a, b]).length, 1);
 });

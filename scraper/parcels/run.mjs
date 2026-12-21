@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Landowner finder: pulls public county parcel layers, keeps private owners' pieces of 100-400 acres (one tract, or 15+ acre tracts of the same owner that touch, added together),
+// Landowner finder: pulls public county parcel layers, keeps private owners' pieces of 100-400 acres (one tract, or 15+ acre tracts of the same owner within about 2 miles of each other, added together),
 // reads habitat (NLCD land cover + NHD streams), scores each owner, and writes the leads ENCRYPTED.
 //
 //   LEADS_PASSPHRASE=... node scraper/parcels/run.mjs [--only sc-orangeburg,ga-bibb] [--no-habitat]
@@ -113,8 +113,10 @@ for (const county of counties) {
       p.key = `${county.id}:${p.id || p.oid}:${Math.round(p.acres)}`;
       if (p.lat == null && cache[p.key]?.lat != null) { p.lat = cache[p.key].lat; p.lon = cache[p.key].lon; }
     }
-    // One lead per piece of land: tracts that touch or nearly touch are combined, scattered ones are not.
-    const pieces = clusterParcels(g.parcels);
+    // One lead per set of tracts you could lease together: same owner, within about 2 miles of each other.
+    // A group over the limit is split into the tracts that actually touch, so those still count.
+    const pieces = clusterParcels(g.parcels).flatMap((ps) =>
+      ps.reduce((t, p) => t + p.acres, 0) > cfg.leadAcres.stretchMax ? clusterParcels(ps, 0.25) : [ps]);
     pieces.forEach((parcels, i) => {
       const total = parcels.reduce((s, p) => s + p.acres, 0);
       let w = null;

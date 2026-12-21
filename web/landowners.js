@@ -250,7 +250,7 @@ function renderAbout() {
   const manual = (meta.manualCounties || []).map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}, ${esc(c.state)}</a>${c.note ? ` <span class="muted">(${esc(c.note)})</span>` : ''}</li>`).join('');
   const ex = Object.entries(meta.excluded || {}).map(([k, v]) => `${esc(k)} ${v.toLocaleString('en-US')}`).join(' · ');
   $('#landAboutBody').innerHTML = `
-    <p>Owners come from each county's public tax-parcel map. Land cover is USGS NLCD (30 m satellite classification) and streams are USGS NHD. Each lead is one piece of 100–400 acres: a single tract, or tracts of 15+ acres with the same owner that touch or nearly touch, added together. Score = size fit (200–400 ac best) + owner type + how far the owner lives from the land + woods, hardwoods/bottoms and creeks.</p>
+    <p>Owners come from each county's public tax-parcel map. Land cover is USGS NLCD (30 m satellite classification) and streams are USGS NHD. Each lead is one piece of 100–400 acres: a single tract, or tracts of 15+ acres with the same owner within about 2 miles of each other, added together. Score = size fit (200–400 ac best) + owner type + how far the owner lives from the land + woods, hardwoods/bottoms and creeks.</p>
     <p><b>Left out:</b> ${ex}. Timber companies (Weyerhaeuser, Rayonier, etc.) were dropped because they already lease through their own programs; you'll find those in New Matches.</p>
     <p><b>Can't tell from records:</b> whether land is already leased. The letter asks politely, and you can mark "Already leased".</p>
     <p><b>Counties in the data</b></p><ul class="about-list">${rows}</ul>
