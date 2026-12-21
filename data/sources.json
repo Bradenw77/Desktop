@@ -569,6 +569,95 @@
       "category": "marketplace",
       "scrapable": false,
       "notes": "Lease listings bundled with liability insurance. Low volume."
+    },
+    {
+      "id": "haydenoutdoors-com",
+      "name": "Hayden Outdoors leases",
+      "url": "https://www.haydenoutdoors.com/leases/",
+      "states": [
+        "AL",
+        "GA",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "discovered",
+      "scrapable": false,
+      "strategy": "watch",
+      "review": "pending",
+      "discovered": "2026-12-21",
+      "discoveryScore": 77,
+      "notes": "Found by weekly discovery via contors. Mentions a login or account. Snippet: Lease marketplacesAlerts31 statesHayden Outdoors leases31 states, browse by state on their siteRanch and land brokerage with a lease listings section that includes hunting leases.HowBrowse lease listings, then contact the brokerageAlertsNew To scrape: review it, then set scrapable:true (the \"watch\" strategy flags page changes) or write a strategy."
+    },
+    {
+      "id": "huntingleaseapp-com",
+      "name": "The Hunting Lease App",
+      "url": "https://www.huntingleaseapp.com/",
+      "states": [
+        "AL"
+      ],
+      "type": "public",
+      "category": "discovered",
+      "scrapable": false,
+      "strategy": "watch",
+      "review": "pending",
+      "discovered": "2026-12-21",
+      "discoveryScore": 18,
+      "notes": "Found by weekly discovery via contors. Snippet: Lease marketplacesStates varyThe Hunting Lease App20+ statesPhone app and website for searching leases by state, acreage and game.HowSearch and filter in the apphuntingleaseapp.comVisit site To scrape: review it, then set scrapable:true (the \"watch\" strategy flags page changes) or write a strategy."
+    },
+    {
+      "id": "ihunt-io",
+      "name": "iHunt hunt clubs",
+      "url": "https://ihunt.io/hunt-clubs",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "waitlist",
+      "category": "discovered",
+      "scrapable": false,
+      "strategy": "watch",
+      "review": "pending",
+      "discovered": "2026-12-21",
+      "discoveryScore": 36,
+      "notes": "Found by weekly discovery via contors. Snippet: Lease marketplacesStates varyiHunt hunt clubsSearchable by stateDirectory of hunt clubs and leases, marked open slots or waiting list.HowFilter by state, then contact the clubihunt.ioVisit site To scrape: review it, then set scrapable:true (the \"watch\" strategy flags page changes) or write a strategy."
+    },
+    {
+      "id": "accessthewild-co",
+      "name": "AccessTheWild",
+      "url": "https://accessthewild.co/",
+      "states": [
+        "AL",
+        "GA",
+        "SC",
+        "TN"
+      ],
+      "type": "aggregator",
+      "category": "discovered",
+      "scrapable": false,
+      "strategy": "watch",
+      "review": "pending",
+      "discovered": "2026-12-21",
+      "discoveryScore": 28,
+      "notes": "Found by weekly discovery via contors. Mentions a login or account. Snippet: Lease marketplacesStates varyAccessTheWildSearchable by stateMarketplace for seasonal hunting leases and day access on private land.HowSearch, then request to bookaccessthewild.coVisit site To scrape: review it, then set scrapable:true (the \"watch\" strategy flags page changes) or write a strategy."
+    },
+    {
+      "id": "merkfarmshunting-com",
+      "name": "Merk Farms Hunting",
+      "url": "https://www.merkfarmshunting.com/",
+      "states": [
+        "TN"
+      ],
+      "type": "public",
+      "category": "discovered",
+      "scrapable": false,
+      "strategy": "watch",
+      "review": "pending",
+      "discovered": "2026-12-21",
+      "discoveryScore": 42,
+      "notes": "Found by weekly discovery via contors. Mentions a login or account. Snippet: Lease marketplaces 5 states Merk Farms Hunting Kentucky, Indiana, Illinois, Ohio, Tennessee and nearby Offers deer and turkey hunting leases on farm ground through memberships, with a master lease list on the site. Ask whether a lease is ex To scrape: review it, then set scrapable:true (the \"watch\" strategy flags page changes) or write a strategy."
     }
-  ]
+  ],
+  "lastDiscovery": "2026-12-21T21:57:15.599Z"
 }
