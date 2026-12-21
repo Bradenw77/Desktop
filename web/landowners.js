@@ -386,7 +386,7 @@ If no → "I understand, thank you. Do you know any neighbors who might be open 
     : `It would be just the two of us: no club and no crowds. We’d pay up front each year at a fair rate for the area, sign your lease or a simple one we bring, and carry hunting-lease liability insurance that names you, so you’re not taking on any risk. Your rules go: when we come, where we drive and what we take. ${l.ownerType === 'business' ? 'A lease fits fine alongside timber or farm work, and we’d work around any cutting or management schedule you have. ' : ''}${extras}`;
   // Many owners already lease it or hunt it themselves. Leases turn over, and an owner who hunts may still want help.
   const already = `If it’s already leased, I completely understand. Leases do change hands, so I’d be grateful if you kept our name for when yours comes up. And if your family hunts it, we’d never want to get in the way of that, but we’d gladly help where it’s useful: hogs and coyotes, does you’d like taken, or work on roads, plots and stands.`;
-  const card = opts.card !== false;
+  const card = opts.card === true; // letters no longer include a reply card
   const contact = card ? `There’s a reply card and a stamped envelope in here if that’s easiest, or you can ${reach}.` : `The easiest way to reach me is to ${reach}.`;
   const ps = card
     ? 'P.S. Even a “no” on the reply card helps us, and we won’t write again. And if you know a neighbor who might say yes, I’d be grateful for their name.'
@@ -396,10 +396,7 @@ If no → "I understand, thank you. Do you know any neighbors who might be open 
 
 // Your photo on the back page, so they can see who's writing.
 export function photoRow(me = track.me || {}) {
-  if (!me.photo) return '';
-  const first = (s) => String(s || '').trim().split(/\s+/)[0];
-  const who = me.name && me.dad ? `${first(me.name)} and my dad, ${first(me.dad)}` : me.name ? first(me.name) : 'us';
-  return `<div class="me-row"><img src="${me.photo}" alt=""><p>That’s ${esc(who)}${me.name && me.dad ? '' : ''}. We’d love to meet you and walk the property whenever it suits you.</p></div>`;
+  return me.photo ? `<div class="me-photo"><img src="${me.photo}" alt=""></div>` : '';
 }
 
 // The back page: a map of their land and a reply card to tear off and mail back.
@@ -438,7 +435,7 @@ async function printLetters(texts, ls = []) {
   if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   if (ls.length) toast('Getting the property maps…');
   const backs = await Promise.all(ls.map((l) => parcelMapHtml(l).catch(() => '')));
-  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(t).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${ls[i] ? `<div class="letter back">${backs[i]}${photoRow()}${replyCard(ls[i])}</div>` : ''}`).join('')
+  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(noCard(t)).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${ls[i] ? `<div class="letter back">${backs[i]}${photoRow()}</div>` : ''}`).join('')
     + (ls.length > 1 ? `<div class="letter env"><b>Envelope addresses</b> (address these by hand)\n\n${ls.map((l) => esc(mailBlock(l) || l.owner)).join('\n\n')}</div>` : '');
   await Promise.all([...area.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((ok) => { img.onload = img.onerror = ok; setTimeout(ok, 15000); }))));
   window.print();
@@ -607,7 +604,7 @@ function downloadMailCsv() {
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   toast(`${count} letter${count > 1 ? 's' : ''} exported${skipped ? ` · ${skipped} skipped (no address)` : ''}`);
 }
-const noCard = (t) => t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us');
+function noCard(t) { return t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us'); }
 // Saved (♡) landowners for the Saved tab's "Send letters" box.
 registerMail('land', {
   find: (id) => leads?.find((l) => l.id === id),
@@ -616,7 +613,7 @@ registerMail('land', {
     const text = noCard(track.items[l.id]?.letters?.lease || letterText(l, 'lease', { card: false }));
     return { name: l.owner, line1: l.careOf ? `c/o ${l.careOf}` : l.mail.street, line2: l.careOf ? l.mail.street : '', city: l.mail.city, state: l.mail.state, zip: l.mail.zip, county: l.county, letter: text.slice(Math.max(0, text.indexOf(salutation(l)))) };
   },
-  page: async (l) => `<div class="letter">${esc(track.items[l.id]?.letters?.lease || letterText(l, 'lease')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(l).catch(() => '')}${photoRow()}${replyCard(l)}</div>`,
+  page: async (l) => `<div class="letter">${esc(noCard(track.items[l.id]?.letters?.lease || letterText(l, 'lease'))).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(l).catch(() => '')}${photoRow()}</div>`,
   markSent: (l) => setStatus(l.id, 'mailed'),
 });
 $('#mailCsvBtn').onclick = downloadMailCsv;

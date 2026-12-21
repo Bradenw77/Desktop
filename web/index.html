@@ -77,7 +77,7 @@
       </div>
       <div class="filters" id="mailoutCard">
         <h2 style="margin-top:4px">Send letters to your saved places</h2>
-        <p class="small">One tap prints every saved place: your letter with their name and address filled in, then a page with an aerial photo of their property outlined in yellow, your photo, and a reply card. Edit any letter first from its card if you want to add a personal line.</p>
+        <p class="small">One tap prints every saved place: your letter with their name and address filled in, then a page with an aerial photo of their property outlined in yellow and your photo under it. Edit any letter first from its card if you want to add a personal line.</p>
         <p id="mailoutStatus" class="small muted"></p>
         <div class="row wrap">
           <button type="button" id="mailoutPrint" class="primary">Print all letters</button>
@@ -92,7 +92,7 @@
             <li>Start a campaign, upload the file, and match the columns: name, address line 1 and 2, city, state, zip, country. Then pick your template.</li>
             <li>Send one in test mode first and check the preview, then send for real.</li>
           </ol>
-          <p>Mailed-for-you letters ask the owner to call or text you, since the service can't add the reply card and stamped envelope. Want the property map and reply card in there? Use <b>Print or save PDF</b> and mail them yourself, or send the PDF through a service that mails a PDF as-is.</p>
+          <p>Letters ask the owner to call or text you. Want the property picture and your photo in there? Use <b>Print or save PDF</b> and mail them yourself, or send the PDF through a service that mails a PDF as-is.</p>
         </details>
       </div>
       <div id="likedList" class="list"></div>
@@ -417,7 +417,7 @@
       <label>Who you are, in a few words ("It's from me, ___, and my dad") <input id="meWho"></label>
       <label>Your story (the heart of every letter: say it the way you'd tell it) <textarea id="meStory" rows="5"></textarea></label>
       <label>Why a letter and not a visit (leave empty to skip) <textarea id="meWhy" rows="4"></textarea></label>
-      <label>Your photo, printed on the back of each letter next to the property map (you and your dad is perfect)
+      <label>Your photo, printed on the back of each letter under the property picture (you and your dad is perfect)
         <input id="mePhoto" type="file" accept="image/*"></label>
       <img id="mePhotoPrev" class="me-photo-prev" alt="" hidden>
       <button type="button" id="mePhotoRemove" class="small" hidden>Remove photo</button>

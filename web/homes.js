@@ -153,7 +153,7 @@ function letterText(h, kind) {
     return `AT THE DOOR (or on the phone) · ${h.site || h.town}\n\n"Hi${n ? `, are you ${n}` : ''}? I’m ${name}, and this is my dad${m.dad ? `, ${m.dad}` : ''}. Sorry to bother you. I know this is an odd thing to ask a stranger, but would you ever let the two of us bowhunt the woods behind your house?\n\nBows only, never a gun, so there’s no noise. We’d hunt from a stand, shooting down into the woods, away from the house, the road and your neighbors. We’d come and go quietly when it suits you and park wherever you say."\n\nIf they hesitate → "We’d be glad to sign a release, show you our hunter-ed cards, and check the town’s rules first. If deer are eating your garden or shrubs, we can help with that too."\nIf yes → Ask: Which days or times are off limits? Where should we park and walk in? Any neighbors we should meet? Can we hang a stand, and where?\nIf no → "No problem at all, thank you for hearing me out." Leave your number.\n\nNotes:\n`;
   }
   const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-  return `${date}\n\n${salutation(h)}\n\nWould you ever let my dad and me bowhunt the woods on ${where}?\n\nI know that’s an unusual thing to find in your mailbox, so let me explain. I’m ${who}, and my dad, ${dad}, and I hunt together. ${story}\n\nWe’d use bows only, never guns, so there’s no noise and nothing that carries past the woods. We’d hunt from a stand and shoot down into the woods, well away from your house, the road and your neighbors. We’d come and go quietly at times that suit you, park where you say, and leave the place the way we found it. We’d check ${h.town}’s rules first and sign a liability release if you’d like. And if deer are eating your garden or shrubs, we’d be glad to help with that.\n\n${why ? `${why}\n\n` : ''}There’s a reply card and a stamped envelope in here if that’s easiest, or you can ${reach}.\n\nThank you for reading this,\n\n\n${name} and ${dad}\n\nP.S. Even a “no” on the reply card helps us, and we won’t write again.\n`;
+  return `${date}\n\n${salutation(h)}\n\nWould you ever let my dad and me bowhunt the woods on ${where}?\n\nI know that’s an unusual thing to find in your mailbox, so let me explain. I’m ${who}, and my dad, ${dad}, and I hunt together. ${story}\n\nWe’d use bows only, never guns, so there’s no noise and nothing that carries past the woods. We’d hunt from a stand and shoot down into the woods, well away from your house, the road and your neighbors. We’d come and go quietly at times that suit you, park where you say, and leave the place the way we found it. We’d check ${h.town}’s rules first and sign a liability release if you’d like. And if deer are eating your garden or shrubs, we’d be glad to help with that.\n\n${why ? `${why}\n\n` : ''}The easiest way to reach me is to ${reach}.\n\nThank you for reading this,\n\n\n${name} and ${dad}\n\nP.S. Even a quick “no” by text helps us, and we won’t write again.\n`;
 }
 
 function replyCard(h) {
@@ -174,7 +174,7 @@ async function printLetters(texts, hs) {
   if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   if (hs.length) toast('Getting the property maps…');
   const backs = await Promise.all(hs.map((h) => parcelMapHtml(h).catch(() => '')));
-  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(t).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${hs[i] ? `<div class="letter back">${backs[i]}${photoRow(me())}${replyCard(hs[i])}</div>` : ''}`).join('')
+  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(noCard(t)).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${hs[i] ? `<div class="letter back">${backs[i]}${photoRow(me())}</div>` : ''}`).join('')
     + (hs.length > 1 ? `<div class="letter env"><b>Envelope addresses</b>\n\n${hs.map((h) => esc(mailBlock(h) || `${h.owner}\n${h.site}\n${h.town}, ${h.state}`)).join('\n\n')}</div>` : '');
   await Promise.all([...area.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((ok) => { img.onload = img.onerror = ok; setTimeout(ok, 15000); }))));
   window.print();
@@ -261,7 +261,7 @@ registerLikes('bow', (id) => { const h = homes?.find((x) => x.id === id); return
 window.addEventListener('likes:open', (e) => { if (e.detail === 'bow') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
 window.addEventListener('likes:change', () => { if (homes && ui.status === 'liked') render(); });
 
-const noCard = (t) => t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us');
+function noCard(t) { return t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us'); }
 registerMail('bow', {
   find: (id) => homes?.find((h) => h.id === id),
   row: (h) => {
@@ -269,7 +269,7 @@ registerMail('bow', {
     const text = noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'));
     return { name: h.owner, line1: h.careOf ? `c/o ${h.careOf}` : h.mail.street, line2: h.careOf ? h.mail.street : '', city: h.mail.city, state: h.mail.state, zip: h.mail.zip, county: h.county, letter: text.slice(Math.max(0, text.indexOf(salutation(h)))) };
   },
-  page: async (h) => `<div class="letter">${esc(track.items[h.id]?.letters?.letter || letterText(h, 'letter')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${photoRow(me())}${replyCard(h)}</div>`,
+  page: async (h) => `<div class="letter">${esc(noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'))).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${photoRow(me())}</div>`,
   markSent: (h) => setStatus(h.id, 'mailed'),
 });
 

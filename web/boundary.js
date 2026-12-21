@@ -220,6 +220,5 @@ export async function parcelMapHtml(l, { w = 900, h = 600 } = {}) {
   const paths = shapes.map((r) => `<path d="M${r.map(px).map((p) => p.join(',')).join('L')}Z"/>`).join('');
   const dots = shapes.length ? '' : pins.map((p) => { const [x, y] = px(p); return `<circle cx="${x}" cy="${y}" r="14"/>`; }).join('');
   const miles = (bw / 1609.34 * Math.cos((cy / 6378137) ? Math.atan(Math.sinh(cy / 6378137)) : 0)).toFixed(1);
-  return `<figure class="pmap"><div class="pmap-box" style="aspect-ratio:${w}/${h}"><img src="${esc(img)}" alt="">${tiles}<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${paths}${dots}</svg></div>
-    <figcaption>The land we're asking about, outlined in yellow (from the ${esc(l.county)} County tax map${l.parcels.length > 1 ? `, ${l.parcels.length} parcels` : ''}, about ${esc(l.acres)} acres). North is up; the picture is about ${miles} miles across.</figcaption></figure>`;
+  return `<figure class="pmap"><div class="pmap-box" style="aspect-ratio:${w}/${h}"><img src="${esc(img)}" alt="">${tiles}<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${paths}${dots}</svg></div></figure>`;
 }
