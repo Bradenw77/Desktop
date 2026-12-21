@@ -170,7 +170,7 @@ dialog.wide { width: min(720px, 96vw); }
 .status-pill.s-queued { background: #fbefd2; color: #6c4b00; }
 .status-pill.s-mailed, .status-pill.s-talking { background: #e1ecf7; color: #18456b; }
 .status-pill.s-interested, .status-pill.s-deal { background: #d7efd9; color: #1d5c25; }
-.status-pill.s-no, .status-pill.s-leased { background: #eee; color: #777; }
+.status-pill.s-no, .status-pill.s-leased, .status-pill.s-own { background: #eee; color: #777; }
 .about-list { font-size: .85rem; padding-left: 18px; }
 @media print {
   body > *:not(#printArea) { display: none !important; }
@@ -228,3 +228,4 @@ dialog menu { flex-wrap: wrap; } dialog menu button { flex: 1 1 auto; }
 #printArea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @media print { #printArea > .letter { page-break-after: auto; break-after: auto; } #printArea > .letter + .letter { break-before: page; page-break-before: always; } }
 @media print { #printArea .letter.back { padding-top: .4in; padding-bottom: 0; } #printArea .pmap { margin-bottom: .2in; } #printArea .reply-card { break-inside: avoid; } }
+@media print { #printArea .letter:not(.back):not(.env) { font-size: 11.5pt; line-height: 1.42; padding: .5in .75in; } }

@@ -10,7 +10,7 @@ const PAGE = 30;
 
 const STATUSES = [
   ['new', 'Not contacted'], ['queued', 'Letter queued'], ['mailed', 'Letter mailed'], ['talking', 'Talking'],
-  ['interested', 'Interested'], ['deal', 'Deal / lease signed'], ['leased', 'Already leased'], ['no', 'Not interested'],
+  ['interested', 'Interested'], ['deal', 'Deal / lease signed'], ['leased', 'Already leased'], ['own', 'They hunt it'], ['no', 'Not interested'],
 ];
 const statusLabel = Object.fromEntries(STATUSES);
 const COVER = [
@@ -33,6 +33,10 @@ const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
 const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); };
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); };
 const st = (id) => track.items[id]?.status || 'new';
+// "Check back on" dates: a lease that ends, or an owner who said "ask me next year".
+const today = () => new Date().toISOString().slice(0, 10);
+const isDue = (id) => { const d = track.items[id]?.checkBack; return !!d && d <= today(); };
+const fmtDay = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 // ---------- decrypt ----------
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -127,7 +131,8 @@ function filtered() {
     for (const w of ui.want) { const t = WANTS.find(([k]) => k === w); if (t && (!m || !t[2](m))) return false; }
     if (nearPt && !(l._d != null && l._d <= ui.radius)) return false;
     const s = st(l.id);
-    if (ui.status === 'open' && (s === 'no' || s === 'leased')) return false;
+    if (ui.status === 'due') return isDue(l.id);
+    if (ui.status === 'open' && ['no', 'leased', 'own'].includes(s) && !isDue(l.id)) return false;
     if (ui.status !== 'open' && ui.status !== 'all' && s !== ui.status) return false;
     return true;
   });
@@ -178,7 +183,7 @@ function card(l) {
   return `<article class="card${l.score >= 70 ? ' strong' : ''}" data-lid="${esc(l.id)}">
     <span class="score" title="Lead score">${l.score}</span>
     <h3>${esc(l.owner)}</h3>
-    <div class="meta">${where}${s !== 'new' ? ` · <span class="status-pill s-${s}">${esc(statusLabel[s])}</span>` : ''}</div>
+    <div class="meta">${where}${s !== 'new' ? ` · <span class="status-pill s-${s}">${esc(statusLabel[s])}</span>` : ''}${track.items[l.id]?.checkBack ? ` · <span class="status-pill ${isDue(l.id) ? 's-interested' : 's-leased'}">${isDue(l.id) ? 'Check back now' : `Check back ${esc(fmtDay(track.items[l.id].checkBack))}`}</span>` : ''}</div>
     ${coverBar(l.cover)}
     <div class="tags">${tags}</div>
     ${l.mail ? `<div class="addr">${esc(mailBlock(l))}</div>` : '<div class="addr muted">No mailing address in this county\'s data: tap County record, search the parcel number, and copy the owner\'s mailing address.</div>'}
@@ -224,7 +229,8 @@ function render() {
   chips($('#landTypeChips'), TYPES, ui.type, set('type'));
   const counts = {};
   for (const l of leads) { const s = st(l.id); counts[s] = (counts[s] || 0) + 1; }
-  chips($('#landStatusChips'), [['open', 'Still open'], ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
+  const due = leads.filter((l) => isDue(l.id)).length;
+  chips($('#landStatusChips'), [['open', 'Still open'], ...(due || ui.status === 'due' ? [['due', 'Check back now', due]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
   const list = sorted(filtered());
   $('#landCount').textContent = `${list.length.toLocaleString('en-US')} landowners match · data from ${meta?.generated ? new Date(meta.generated).toLocaleDateString() : 'county tax maps'}`;
   $('#landList').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">No landowners match these filters.</div>';
@@ -342,7 +348,9 @@ function letterText(l, kind, opts = {}) {
   const { hook, rest } = hookLand(l);
   if (kind === 'call') {
     const n = l.ownerType === 'individual' ? personName(l.owner)?.text : null;
-    return `PHONE SCRIPT · ${l.owner} (${l.county} Co., ${l.acres} ac)\n\n"Hi, ${n ? `is this ${n}` : `may I speak with whoever looks after the land for ${l.owner}`}? My name is ${name}. ${st(l.id) === 'mailed' ? 'I sent you a letter a couple of weeks ago, and I' : 'I'}’m calling to ask if you’d ever consider leasing the hunting rights on ${hook}.\n\nI promise I’m not trying to buy it or sell you anything. I’m ${who}, and ${story.charAt(0).toLowerCase() + story.slice(1)}\n\nIt’d be just my dad and me, insured with you named on the policy, and we’d go by your rules. Would you be open to talking about it?"\n\nIf yes → Is it leased now? Any rules (gates, timber, seasons)? What would you want per year? Could we meet you there and walk it?\nIf it's leased or no → "I understand, thank you. Do you know any neighbors who might be open to it?" Leave your number.\n\nNotes:\n`;
+    return `PHONE SCRIPT · ${l.owner} (${l.county} Co., ${l.acres} ac)\n\n"Hi, ${n ? `is this ${n}` : `may I speak with whoever looks after the land for ${l.owner}`}? My name is ${name}. ${st(l.id) === 'mailed' ? 'I sent you a letter a couple of weeks ago, and I' : 'I'}’m calling to ask if you’d ever consider leasing the hunting rights on ${hook}.\n\nI promise I’m not trying to buy it or sell you anything. I’m ${who}, and ${story.charAt(0).toLowerCase() + story.slice(1)}\n\nIt’d be just my dad and me, insured with you named on the policy, and we’d go by your rules. Would you be open to talking about it?"\n\nIf yes → Is it leased now? Any rules (gates, timber, seasons)? What would you want per year? Could we meet you there and walk it?\nIf it's leased → "I understand. When does the lease come up? Would it be OK if I checked back then?" Write the date in Notes → Check back on.
+If they hunt it themselves → "That makes sense. Would any help be useful: hogs or coyotes, does you'd like taken, work on roads or plots?"
+If no → "I understand, thank you. Do you know any neighbors who might be open to it?" Leave your number.\n\nNotes:\n`;
   }
   const ask = kind === 'permission'
     ? `Would you ever consider letting my dad and me hunt ${hook}?`
@@ -351,18 +359,20 @@ function letterText(l, kind, opts = {}) {
   const fit = `Your land is about ${Math.round(l.acres)} acres${rest ? ` ${rest}` : ''} in ${l.county} County, and from what we can see it looks like the kind of place we’ve been hoping for. There’s a map of it on the back so you know exactly which land I mean.`;
   const extras = [
     far ? 'Since you live a ways from the property, we’d be glad to be your eyes on it and let you know about trespassers, dumping, downed fence or storm damage.' : 'We’d also keep an eye on the place and let you know about trespassers, dumping, downed fence or storm damage.',
-    farm ? 'We’d work around your farming completely: no driving on planted fields, gates left the way we find them, and nothing that gets in the way of your crops or cattle.' : '',
+    farm ? 'We’d work around your farming completely: no driving on planted fields, gates left the way we find them, and nothing that gets in the way of your crops or cattle. We’d gladly help keep the hogs down, too.' : '',
     l.ownerType === 'estate' ? 'I know family land often carries a lot of history, and we’d treat it that way.' : '',
   ].filter(Boolean).join(' ');
   const terms = kind === 'permission'
     ? `It would be just the two of us, on foot and quiet. We’d sign a liability release, follow any rules you set, keep gates closed and pack out everything we bring in. ${extras} We’d gladly help with chores too, like clearing roads, hanging posted signs or fixing fence.`
     : `It would be just the two of us: no club and no crowds. We’d pay up front each year at a fair rate for the area, sign your lease or a simple one we bring, and carry hunting-lease liability insurance that names you, so you’re not taking on any risk. Your rules go: when we come, where we drive and what we take. ${l.ownerType === 'business' ? 'A lease fits fine alongside timber or farm work, and we’d work around any cutting or management schedule you have. ' : ''}${extras}`;
+  // Many owners already lease it or hunt it themselves. Leases turn over, and an owner who hunts may still want help.
+  const already = `If it’s already leased, I completely understand. Leases do change hands, so I’d be grateful if you kept our name for when yours comes up. And if your family hunts it, we’d never want to get in the way of that, but we’d gladly help where it’s useful: hogs and coyotes, does you’d like taken, or work on roads, plots and stands.`;
   const card = opts.card !== false;
   const contact = card ? `There’s a reply card and a stamped envelope in here if that’s easiest, or you can ${reach}.` : `The easiest way to reach me is to ${reach}.`;
   const ps = card
     ? 'P.S. Even a “no” on the reply card helps us, and we won’t write again. And if you know a neighbor who might say yes, I’d be grateful for their name.'
     : `P.S. Even a quick “no” by text helps us, and we won’t write again. And if you know a neighbor who might say yes, I’d be grateful for their name.`;
-  return `${date}\n\n${salutation(l)}\n\n${ask}\n\n${notThat}\n\n${story} ${fit}\n\n${terms}\n\n${why ? `${why}\n\n` : ''}If it’s already leased, or your family hunts it, I completely understand, and thank you for reading this far. ${contact}\n\nThank you,\n\n\n${name} and ${dad}\n\n${ps}\n`;
+  return `${date}\n\n${salutation(l)}\n\n${ask}\n\n${notThat}\n\n${story} ${fit}\n\n${terms}\n\n${why ? `${why}\n\n` : ''}${already}\n\n${contact}\n\nThank you for reading this far,\n\n\n${name} and ${dad}\n\n${ps}\n`;
 }
 
 // The back page: a map of their land and a reply card to tear off and mail back.
@@ -372,7 +382,8 @@ function replyCard(l) {
     <p class="rc-head">✂ · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·</p>
     <p><b>Reply to ${esc(me.name || '[Your name]')}</b> about your land in ${esc(l.county)} County</p>
     <p>☐ Give me a call, I might be open to it</p>
-    <p>☐ It's already leased, or we hunt it ourselves</p>
+    <p>☐ It's leased now. It might open up around: ____________________</p>
+    <p>☐ We hunt it ourselves, but call me about: ☐ hogs/coyotes ☐ does ☐ helping out</p>
     <p>☐ Not interested, thanks</p>
     <p>☐ Try my neighbor: ________________________________</p>
     <p>Your name: ______________________ Phone: ______________________</p>
@@ -421,13 +432,14 @@ function openNote(id) {
   $('#landNoteStatus').innerHTML = STATUSES.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
   $('#landNoteStatus').value = t.status && t.status !== 'new' ? t.status : 'queued';
   $('#landNoteText').value = t.notes || '';
+  $('#landNoteBack').value = t.checkBack || '';
   $('#landNoteLog').innerHTML = (t.log || []).map((e) => `${new Date(e.at).toLocaleDateString()} — ${esc(statusLabel[e.status] || e.status)}`).reverse().join('<br>');
   $('#landNoteDialog').dataset.id = id;
   $('#landNoteDialog').showModal();
 }
 
 function badge() {
-  const n = Object.values(track.items).filter((i) => ['mailed', 'talking', 'interested'].includes(i.status)).length;
+  const n = Object.values(track.items).filter((i) => ['mailed', 'talking', 'interested'].includes(i.status) || (i.checkBack && i.checkBack <= today())).length;
   const b = $('#badgeLand'); if (b) b.textContent = n || '';
 }
 
@@ -516,7 +528,7 @@ $('#meDialog').addEventListener('close', () => {
 $('#landNoteDialog').addEventListener('close', () => {
   const d = $('#landNoteDialog');
   if (d.returnValue !== 'save') return;
-  setStatus(d.dataset.id, $('#landNoteStatus').value, { notes: $('#landNoteText').value.trim() });
+  setStatus(d.dataset.id, $('#landNoteStatus').value, { notes: $('#landNoteText').value.trim(), checkBack: $('#landNoteBack').value || '' });
   render();
 });
 $('#landExport').onclick = exportTrack;
