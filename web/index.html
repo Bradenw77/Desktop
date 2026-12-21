@@ -165,7 +165,7 @@
     <section id="tab-land" class="tab" data-tab="land" hidden>
       <div id="landLocked" class="filters">
         <h2 style="margin-top:4px">Private landowners</h2>
-        <p class="small">Private owners of 50–500 acre tracts in the Orangeburg area and Middle Georgia, pulled from public county tax maps and ranked for woods, creeks, owner type and whether they live far from the land. Write to them about hunting rights.</p>
+        <p class="small">Private owners of 100–400 acre pieces (one tract, or neighboring tracts with the same owner) in the Orangeburg area and Middle Georgia, pulled from public county tax maps and ranked for woods, creeks, owner type and whether they live far from the land. Write to them about hunting rights.</p>
         <p class="small muted">Owner names and addresses are encrypted on this public site. Enter the passphrase to open them on this phone.</p>
         <form id="unlockForm" class="row wrap">
           <input id="passIn" type="password" autocomplete="current-password" placeholder="Passphrase" required style="flex:1;min-width:180px">
@@ -181,10 +181,9 @@
           <div class="row wrap">
             <select id="landCounty" aria-label="County"></select>
             <select id="landSize" aria-label="Acres">
-              <option value="50-500">50–500 ac</option>
-              <option value="200-400">200–400 ac (ideal)</option>
-              <option value="100-500">100–500 ac</option>
-              <option value="50-800">50–800 ac</option>
+              <option value="100-400">100–400 ac</option>
+              <option value="200-400">200–400 ac</option>
+              <option value="100-200">100–200 ac</option>
             </select>
             <select id="landSort" aria-label="Sort">
               <option value="score">Best lead</option>

@@ -112,3 +112,16 @@ test('woods with some ag beats mostly open ag fields', () => {
   assert.ok(edge.score > open.score + 10, `${edge.score} vs ${open.score}`);
   assert.ok(open.reasons.some((r) => /little cover/.test(r)));
 });
+
+test('tracts that touch are one piece; scattered tracts are separate leads', async () => {
+  const { clusterParcels } = await import('../scraper/parcels/cluster.mjs');
+  // Two 40-acre tracts side by side (centers ~0.3 mi apart) and a 60-acre tract 5 miles away.
+  const a = { acres: 40, lat: 33.2000, lon: -81.2000 };
+  const b = { acres: 40, lat: 33.2000, lon: -81.1950 };
+  const far = { acres: 60, lat: 33.2700, lon: -81.2000 };
+  const pieces = clusterParcels([a, far, b]);
+  assert.equal(pieces.length, 2);
+  assert.deepEqual(pieces.map((p) => p.reduce((s, x) => s + x.acres, 0)), [80, 60]);
+  // A parcel with no location joins the biggest piece.
+  assert.equal(clusterParcels([a, b, { acres: 10 }])[0].length, 3);
+});

@@ -1,15 +1,15 @@
 {
   "_about": "Landowner finder. Each county is a public ArcGIS parcel layer published by the county (or its regional commission). Fields map the layer's own column names onto one shape. Acres: first non-empty numeric field wins. Owner: fields joined with a space.",
   "leadAcres": {
-    "min": 50,
-    "max": 500,
+    "min": 100,
+    "max": 400,
     "idealMin": 200,
     "idealMax": 400,
-    "stretchMax": 800
+    "stretchMax": 400
   },
-  "parcelMinAcres": 20,
+  "parcelMinAcres": 15,
   "bigHolderAcres": 1500,
-  "habitatMinParcelAcres": 20,
+  "habitatMinParcelAcres": 15,
   "counties": [
     {
       "id": "sc-orangeburg",
@@ -17,7 +17,7 @@
       "state": "SC",
       "region": "SC Lowcountry / Midlands",
       "url": "https://services2.arcgis.com/bUKn95BqgpYYTnx3/arcgis/rest/services/Main_Public_Tax_Parcel_Map_WFL1/FeatureServer/0",
-      "where": "CalculatedAcres >= 20",
+      "where": "CalculatedAcres >= 15",
       "fields": {
         "id": [
           "parcel_id",
@@ -50,7 +50,7 @@
       "state": "SC",
       "region": "SC Lowcountry / Midlands",
       "url": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/Public_Data/FeatureServer/2",
-      "where": "Acreage >= 20 OR LegalAcres >= 20",
+      "where": "Acreage >= 15 OR LegalAcres >= 15",
       "fields": {
         "id": [
           "PIN"
@@ -119,7 +119,7 @@
       "state": "SC",
       "region": "SC Lowcountry / Midlands",
       "url": "https://services.arcgis.com/ehmkfEMN55hUsomR/arcgis/rest/services/Parcel_PUBLIC/FeatureServer/0",
-      "where": "GIS_ACREAG >= 20 OR TAXED_ACRE >= 20",
+      "where": "GIS_ACREAG >= 15 OR TAXED_ACRE >= 15",
       "fields": {
         "id": [
           "FULL_TMS",
@@ -150,7 +150,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/ParcelCAMA_Current_2025/FeatureServer/0",
-      "where": "totalacres >= 20 OR CALC_ACRE >= 20",
+      "where": "totalacres >= 15 OR CALC_ACRE >= 15",
       "fields": {
         "id": [
           "parcel_no",
@@ -188,7 +188,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/HoustonCoParcels_withOwner/FeatureServer/0",
-      "where": "TOTALACRES >= 20",
+      "where": "TOTALACRES >= 15",
       "fields": {
         "id": [
           "PARCEL_NO",
@@ -211,7 +211,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Twiggs_County_Parcels/FeatureServer/0",
-      "where": "TOTALACRES_1 >= 20",
+      "where": "TOTALACRES_1 >= 15",
       "fields": {
         "id": [
           "PARCEL_NO"
@@ -234,7 +234,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services1.arcgis.com/ue5fMdTkPeHLCobS/arcgis/rest/services/Wilkinson_GA_gdb/FeatureServer/0",
-      "where": "DeededAcres >= 20 OR GISAcres >= 20",
+      "where": "DeededAcres >= 15 OR GISAcres >= 15",
       "fields": {
         "id": [
           "ParcelID"
@@ -274,7 +274,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services1.arcgis.com/ue5fMdTkPeHLCobS/arcgis/rest/services/Johnson_GA_Parcels_gdb/FeatureServer/0",
-      "where": "acreage >= 20 OR acreage_calc >= 20",
+      "where": "acreage >= 15 OR acreage_calc >= 15",
       "fields": {
         "id": [
           "parcel_id"
@@ -314,7 +314,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services7.arcgis.com/TuQ8KXxdnKZCJwrs/arcgis/rest/services/Upson_County_Zoning_Map_2026_all_fields_WFL1/FeatureServer/1",
-      "where": "totalacres >= 20",
+      "where": "totalacres >= 15",
       "fields": {
         "id": [
           "Parcel_No"
@@ -356,7 +356,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ParcelDooly3_2025/FeatureServer/0",
-      "where": "totalacres >= 20",
+      "where": "totalacres >= 15",
       "fields": {
         "id": [
           "Parcel_No"
@@ -398,7 +398,7 @@
       "state": "SC",
       "region": "SC Lowcountry / Midlands",
       "url": "https://maps.lex-co.com/agstserver/rest/services/Property/MapServer/4",
-      "where": "Acres >= 20 OR Legal_Area >= 20",
+      "where": "Acres >= 15 OR Legal_Area >= 15",
       "fields": {
         "id": [
           "TMS"
@@ -443,7 +443,7 @@
       "state": "SC",
       "region": "SC Lowcountry / Midlands",
       "url": "https://gis.sumter-sc.com/server/rest/services/BaseMaps/Sumter_City_County/FeatureServer/7",
-      "where": "deedacre >= 20 OR Calculated_ACREAGE >= 20",
+      "where": "deedacre >= 15 OR Calculated_ACREAGE >= 15",
       "fields": {
         "id": [
           "parcel_number",
@@ -481,7 +481,7 @@
       "state": "SC",
       "region": "SC Lowcountry / Midlands",
       "url": "https://gis.berkeleycountysc.gov/arcgis/rest/services/desktop/internet_map/MapServer/4",
-      "where": "TotalAcres >= 20",
+      "where": "TotalAcres >= 15",
       "fields": {
         "id": [
           "ParcelID",
@@ -515,7 +515,7 @@
       "state": "GA",
       "region": "Middle Georgia",
       "url": "https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Emanuel_CountyWide_GeoData_View/FeatureServer/20",
-      "where": "totalacres >= 20 OR Deed_Acres >= 20",
+      "where": "totalacres >= 15 OR Deed_Acres >= 15",
       "fields": {
         "id": [
           "Parcel_No"

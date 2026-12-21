@@ -15,7 +15,7 @@ export function scoreLead(lead, cfg) {
   let pts = 0;
   const a = lead.acres;
 
-  // Size: 200-400 acres is the sweet spot for two hunters.
+  // Size: 100-400 acres is the sweet spot for two hunters (config leadAcres.idealMin/idealMax).
   let size;
   if (a >= idealMin && a <= idealMax) size = 25;
   else if (a >= 150 && a <= max) size = 20;

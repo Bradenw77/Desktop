@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Landowner finder: pulls public county parcel layers, keeps private owners holding 50-800 acres,
+// Landowner finder: pulls public county parcel layers, keeps private owners' pieces of 100-400 acres (one tract, or 15+ acre tracts of the same owner that touch, added together),
 // reads habitat (NLCD land cover + NHD streams), scores each owner, and writes the leads ENCRYPTED.
 //
 //   LEADS_PASSPHRASE=... node scraper/parcels/run.mjs [--only sc-orangeburg,ga-bibb] [--no-habitat]
@@ -7,6 +7,7 @@
 //
 // Output: data/leads.enc.json (encrypted), data/leads-meta.json (counts only, no names),
 //         cache/habitat.json (land cover per parcel id; public, non-personal).
+import { clusterParcels } from './cluster.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -102,20 +103,31 @@ for (const county of counties) {
   const stats = { id: county.id, name: county.name, state: county.state, region: county.region, parcels: res.rows.length, owners: owners.size, leads: 0, viewer: county.viewer, note: county.note || null, dataDate: lastEdit ? new Date(lastEdit).toISOString().slice(0, 10) : null };
   const cand = [];
   for (const g of owners.values()) {
-    const total = g.parcels.reduce((s, p) => s + p.acres, 0);
     const cls = classifyOwner(g.owner);
+    const ownerTotal = g.parcels.reduce((s, p) => s + p.acres, 0);
     let why = cls.exclude;
-    if (!why && total < cfg.leadAcres.min) why = 'under 50 acres';
-    if (!why && total > cfg.bigHolderAcres) why = 'large holder (1,500+ acres)';
-    else if (!why && total > cfg.leadAcres.stretchMax) why = 'over 800 acres';
+    if (!why && ownerTotal > cfg.bigHolderAcres) why = 'large holder (1,500+ acres)';
     if (why) { meta.excluded[why] = (meta.excluded[why] || 0) + 1; continue; }
-    cand.push({ g, total, cls });
+    // Locations from the layer, or from the cache of earlier runs, so tracts can be grouped by distance.
+    for (const p of g.parcels) {
+      p.key = `${county.id}:${p.id || p.oid}:${Math.round(p.acres)}`;
+      if (p.lat == null && cache[p.key]?.lat != null) { p.lat = cache[p.key].lat; p.lon = cache[p.key].lon; }
+    }
+    // One lead per piece of land: tracts that touch or nearly touch are combined, scattered ones are not.
+    const pieces = clusterParcels(g.parcels);
+    pieces.forEach((parcels, i) => {
+      const total = parcels.reduce((s, p) => s + p.acres, 0);
+      let w = null;
+      if (total < cfg.leadAcres.min) w = `under ${cfg.leadAcres.min} acres`;
+      else if (total > cfg.leadAcres.stretchMax) w = `over ${cfg.leadAcres.stretchMax} acres`;
+      if (w) { meta.excluded[w] = (meta.excluded[w] || 0) + 1; return; }
+      cand.push({ g: { ...g, parcels }, total, cls, piece: i });
+    });
   }
 
   // Geometry + habitat for candidate parcels.
   const need = [];
   for (const { g } of cand) for (const p of g.parcels) {
-    p.key = `${county.id}:${p.id || p.oid}:${Math.round(p.acres)}`;
     used.add(p.key);
     const e = cache[p.key];
     if (p.acres >= cfg.habitatMinParcelAcres && (!fresh(e) || !e.road) && !flag('--no-habitat')) need.push(p);
@@ -140,7 +152,7 @@ for (const county of counties) {
     });
   }
 
-  for (const { g, total, cls } of cand) {
+  for (const { g, total, cls, piece } of cand) {
     for (const p of g.parcels) {
       const h = cache[p.key];
       if (h && p.lat == null) { p.lat = h.lat; p.lon = h.lon; }
@@ -164,7 +176,8 @@ for (const county of counties) {
     }
     const town = center ? nearestPlace(center[0], center[1], county.state) : null;
     const lead = {
-      id: `${county.id}:${createHash('sha1').update(ownerKey(g.owner, g.mail)).digest('hex').slice(0, 10)}`,
+      // The owner's biggest piece keeps the id earlier versions used, so outreach notes stay attached.
+      id: `${county.id}:${createHash('sha1').update(ownerKey(g.owner, g.mail)).digest('hex').slice(0, 10)}${piece ? `-${piece + 1}` : ''}`,
       county: county.name, countyId: county.id, state: county.state, region: county.region,
       owner: titleCase(g.owner), careOf: g.careOf ? titleCase(g.careOf) : '', ownerType: cls.type, tags: cls.tags,
       mail: g.mail, distanceMi, absentee: absenteeBand(distanceMi, outOfState),

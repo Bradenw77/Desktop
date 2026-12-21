@@ -22,12 +22,15 @@ const COVER_LABEL = { pines: 'planted pine', grass: 'grass/clear-cut', 'shrub/cu
 const TYPES = [['all', 'All owners'], ['farm', 'Farms'], ['business', 'Business/LLC'], ['trust', 'Trust'], ['individual', 'Individual'], ['estate', 'Estate/heirs']];
 
 let leads = null;
+
 let noMailCounties = new Set();
 let places = [];
 let nearPt = null; // [lat, lon, name] of the town typed in 'Near a town'
 let meta = null;
 let shown = PAGE;
-const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '50-500', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '100-400', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+// Leads are 100-400 acre pieces now; older saved size choices outside that reset to it.
+if (!['100-400', '200-400', '100-200'].includes(ui.size)) ui.size = '100-400';
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {}, me: {} }; } catch { return { items: {}, me: {} }; } })();
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
 const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); };
@@ -247,7 +250,7 @@ function renderAbout() {
   const manual = (meta.manualCounties || []).map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}, ${esc(c.state)}</a>${c.note ? ` <span class="muted">(${esc(c.note)})</span>` : ''}</li>`).join('');
   const ex = Object.entries(meta.excluded || {}).map(([k, v]) => `${esc(k)} ${v.toLocaleString('en-US')}`).join(' · ');
   $('#landAboutBody').innerHTML = `
-    <p>Owners come from each county's public tax-parcel map. Land cover is USGS NLCD (30 m satellite classification) and streams are USGS NHD. Score = size fit (200–400 ac best) + owner type + how far the owner lives from the land + woods, hardwoods/bottoms and creeks.</p>
+    <p>Owners come from each county's public tax-parcel map. Land cover is USGS NLCD (30 m satellite classification) and streams are USGS NHD. Each lead is one piece of 100–400 acres: a single tract, or tracts of 15+ acres with the same owner that touch or nearly touch, added together. Score = size fit (200–400 ac best) + owner type + how far the owner lives from the land + woods, hardwoods/bottoms and creeks.</p>
     <p><b>Left out:</b> ${ex}. Timber companies (Weyerhaeuser, Rayonier, etc.) were dropped because they already lease through their own programs; you'll find those in New Matches.</p>
     <p><b>Can't tell from records:</b> whether land is already leased. The letter asks politely, and you can mark "Already leased".</p>
     <p><b>Counties in the data</b></p><ul class="about-list">${rows}</ul>
@@ -563,7 +566,7 @@ $('#mailCsvBtn').onclick = downloadMailCsv;
 window.addEventListener('network:mailcsv', downloadMailCsv);
 // The Network tab's "Farm owners near Olar" button.
 window.addEventListener('network:farms', (e) => {
-  Object.assign(ui, { type: 'farm', near: e.detail?.near || 'Olar, SC', radius: e.detail?.radius || 15, sort: 'near', status: 'open', county: 'ALL', state: 'ALL', size: '50-500', ag: 100, mail: false, want: [] });
+  Object.assign(ui, { type: 'farm', near: e.detail?.near || 'Olar, SC', radius: e.detail?.radius || 15, sort: 'near', status: 'open', county: 'ALL', state: 'ALL', size: '100-400', ag: 100, mail: false, want: [] });
   shown = PAGE; saveUi();
   document.querySelector('[data-go=land]')?.click();
   if (leads) { resolveNear(); render(); } else toast('Enter the passphrase to see farm owners');
