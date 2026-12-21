@@ -1,6 +1,46 @@
 {
-  "updated": "2026-12-20T16:12:46.892Z",
+  "updated": "2026-12-21T20:17:57.724Z",
   "listings": [
+    {
+      "id": "larson-mcgowin:hunting-news-safety-information",
+      "source": "larson-mcgowin",
+      "kind": "lease",
+      "title": "Old Brook Timber Management – Approximately 546.03 acres in",
+      "url": "https://larsonmcgowin.com/properties/hunting-news-safety-information/",
+      "state": "AL",
+      "county": "Bibb",
+      "acres": 546.03,
+      "total": 5547.66,
+      "members": null,
+      "perPerson": null,
+      "priceBasis": null,
+      "term": "May 1, 2026 thru April 30, 2027",
+      "priceNote": null,
+      "tract": true,
+      "status": "available",
+      "text": "Old Brook Timber Management – Approximately 546.03 acres in Bibb County, Alabama Bibb County, Alabama 546.03 Acres May 1, 2026 thru April 30, 2027 $10.16/Acre including insurance MORE INFORMATION HUNTING NEWS & SAFETY INFORMATION 2026-2027 MORE INFORMATION",
+      "score": {
+        "score": 81,
+        "perPersonEffective": 1109.53,
+        "perPersonEstimated": true,
+        "budget": "strong",
+        "tags": [],
+        "reasons": [
+          "+10 AL (primary)",
+          "+26 ≤ $2500/person",
+          "−5 $/person estimated at 1 per 100 ac"
+        ],
+        "dogOnly": false,
+        "expired": false,
+        "seeking": false,
+        "guided": false,
+        "staleSeason": false,
+        "match": true,
+        "alert": true
+      },
+      "firstSeen": "2026-12-21T20:17:57.724Z",
+      "active": true
+    },
     {
       "id": "gon-forum-outside:1092084",
       "source": "gon-forum-outside",
@@ -18,7 +58,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-12-13. Posted 2026-12-13. Posted 2026-12-13. Hey Folks - Carolina Moon (CMHC) is gonna be looking for 2 members for 2027. Tractor or equipment owners MAY get moved to the front of the line. Bare details: * 840 acres in 6 tracts - all close to each other (247, 181, 260, 62, 45, 45) * 120 acres / member - * Memberships run 1 Jan to 31 Dec. * 2 bucks per member and addl does * Limited family harvest counts toward any totals * Limited guest days - after the rut * Lowcountry of SC / Bamberg County - tracts are just west of Denmark * Privately owned * 15 ye",
+      "text": "Posted 2026-12-13. Posted 2026-12-13. Posted 2026-12-13. Posted 2026-12-13. Hey Folks - Carolina Moon (CMHC) is gonna be looking for 2 members for 2027. Tractor or equipment owners MAY get moved to the front of the line. Bare details: * 840 acres in 6 tracts - all close to each other (247, 181, 260, 62, 45, 45) * 120 acres / member - * Memberships run 1 Jan to 31 Dec. * 2 bucks per member and addl does * Limited family harvest counts toward any totals * Limited guest days - after the rut * Lowcountry of SC / Bamberg County - tracts are just west of Denmark * Priv",
       "score": {
         "score": 90,
         "perPersonEffective": 2000,
@@ -31,45 +71,6 @@
           "+10 SC (primary)",
           "+22 ≤ $2500/person",
           "+8 120 ac/member"
-        ],
-        "dogOnly": false,
-        "expired": false,
-        "seeking": false,
-        "guided": false,
-        "staleSeason": false,
-        "match": true,
-        "alert": true
-      },
-      "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
-    },
-    {
-      "id": "basecamp:8123",
-      "source": "basecamp",
-      "kind": "lease",
-      "title": "Colbert County, AL – 190 ac (Base Camp #8123)",
-      "url": "https://www.basecampleasing.com/8123/Colbert-County-Alabama-Hunting-Lease.html",
-      "state": "AL",
-      "county": "Colbert",
-      "acres": 190,
-      "total": 3775,
-      "members": 4,
-      "perPerson": 943.75,
-      "priceBasis": "total÷members",
-      "term": null,
-      "priceNote": null,
-      "tract": false,
-      "status": "available",
-      "text": "Property #: 8123 Colbert County, AL Hunting Lease $3775 AVAILABLE COLBERT COUNTY, AL 190 ACRES MAX HUNTERS: 4 If you are looking for a private piece of hunting property in North Alabama, check this one out! The property is located in Colbert County Alabama. The land has good cover, gently rolling hills, streams, and lots of deer sign. There is paved road access and the land has roads for ATV travel with agriculture just to the East. The famous Natchez ... VIEW LEASE",
-      "score": {
-        "score": 86,
-        "perPersonEffective": 943.75,
-        "perPersonEstimated": false,
-        "budget": "strong",
-        "tags": [],
-        "reasons": [
-          "+10 AL (primary)",
-          "+26 ≤ $2500/person"
         ],
         "dogOnly": false,
         "expired": false,
@@ -139,7 +140,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-10-03. Posted 2026-10-03. Posted 2026-10-03. 500 Acres 1500 each 2 spots available PM for details",
+      "text": "Posted 2026-10-03. Posted 2026-10-03. Posted 2026-10-03. Posted 2026-10-03. 500 Acres 1500 each 2 spots available PM for details",
       "score": {
         "score": 84,
         "perPersonEffective": 1500,
@@ -1725,7 +1726,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-18. Posted 2026-09-18. Posted 2026-09-18. Who is still looking? Basecamp has 3 opportunities spread across the state. Get them before they’re gone. 98 acres in Dade County - $2979 341 acres in Henry County - $10805 275 acres in Effingham County - $8250",
+      "text": "Posted 2026-09-18. Posted 2026-09-18. Posted 2026-09-18. Posted 2026-09-18. Who is still looking? Basecamp has 3 opportunities spread across the state. Get them before they’re gone. 98 acres in Dade County - $2979 341 acres in Henry County - $10805 275 acres in Effingham County - $8250",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -1763,7 +1764,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-02. Posted 2026-09-02. Posted 2026-09-02. Rayonier 90 acres in midway Ga for ~$1000 Land locked.. I tried contacting who I assume were neighboring land owners and they were pretty rude, maybe someone else will have better luck Rayonier Hunting www.rayonierhunting.com",
+      "text": "Posted 2026-09-02. Posted 2026-09-02. Posted 2026-09-02. Posted 2026-09-02. Rayonier 90 acres in midway Ga for ~$1000 Land locked.. I tried contacting who I assume were neighboring land owners and they were pretty rude, maybe someone else will have better luck Rayonier Hunting www.rayonierhunting.com",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -2012,7 +2013,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-07. Posted 2026-09-07. Posted 2026-09-07. Retired military looking for hunting club in talbotton or harris county ga",
+      "text": "Posted 2026-09-07. Posted 2026-09-07. Posted 2026-09-07. Posted 2026-09-07. Retired military looking for hunting club in talbotton or harris county ga",
       "score": {
         "score": 30,
         "perPersonEffective": null,
@@ -2282,6 +2283,45 @@
         "reasons": [
           "+10 AL (primary)",
           "+6 hardwoods",
+          "−50 expired / leased"
+        ],
+        "dogOnly": false,
+        "expired": true,
+        "seeking": false,
+        "guided": false,
+        "staleSeason": false,
+        "match": false,
+        "alert": false
+      },
+      "firstSeen": "2026-12-19T01:15:17.413Z",
+      "active": true
+    },
+    {
+      "id": "basecamp:8123",
+      "source": "basecamp",
+      "kind": "lease",
+      "title": "Colbert County, AL – 190 ac (Base Camp #8123)",
+      "url": "https://www.basecampleasing.com/8123/Colbert-County-Alabama-Hunting-Lease.html",
+      "state": "AL",
+      "county": "Colbert",
+      "acres": 190,
+      "total": null,
+      "members": 4,
+      "perPerson": null,
+      "priceBasis": null,
+      "term": null,
+      "priceNote": null,
+      "tract": false,
+      "status": "leased",
+      "text": "Property #: 8123 Colbert County, AL Hunting Lease PENDING COLBERT COUNTY, AL 190 ACRES MAX HUNTERS: 4 This hunting lease is pending and not available. If you are looking for a private piece of hunting property in North Alabama, check this one out! The property is located in Colbert County Alabama. The land has good cover, gently rolling hills, streams, and lots of deer sign. There is paved road access and the land has roads for ATV travel with agriculture just to the East. The famous Natchez ... VIEW LEASE",
+      "score": {
+        "score": 10,
+        "perPersonEffective": null,
+        "perPersonEstimated": false,
+        "budget": "unknown",
+        "tags": [],
+        "reasons": [
+          "+10 AL (primary)",
           "−50 expired / leased"
         ],
         "dogOnly": false,
@@ -5306,8 +5346,7 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": false,
-      "goneAt": "2026-12-20T16:12:46.892Z"
+      "active": true
     }
   ]
 }
