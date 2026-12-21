@@ -18,7 +18,7 @@ const COVER = [['hardwoods', '#2e7d32'], ['mixed woods', '#558b2f'], ['pines', '
 const LABEL = { pines: 'planted pine', grass: 'grass/clear-cut', 'shrub/cutover': 'young growth', 'pasture/hay': 'pasture', crops: 'ag fields', developed: 'house/yard' };
 
 let homes = null, meta = null, shown = PAGE, letterFor = null, letterKind = 'letter';
-const ui = Object.assign({ state: 'ALL', county: 'ALL', town: 'ALL', lives: false, woods: '1', sort: 'score', status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+const ui = Object.assign({ state: 'ALL', county: 'ALL', town: 'ALL', lives: 'all', woods: '1', sort: 'score', status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {} }; } catch { return { items: {} }; } })();
 const me = () => { try { return JSON.parse(localStorage.getItem(LAND_KEY))?.me || {}; } catch { return {}; } };
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
@@ -50,7 +50,7 @@ function filtered() {
   return homes.filter((h) => (ui.state === 'ALL' || h.state === ui.state)
     && (ui.county === 'ALL' || h.countyId === ui.county)
     && (ui.town === 'ALL' || `${h.town}|${h.state}` === ui.town)
-    && (!ui.lives || h.home?.lives)
+    && (ui.lives === 'all' || h.home?.lives === 'yes' || (ui.lives === 'nearby' && h.home?.lives === 'nearby'))
     && h.woodsAc >= minW
     && (ui.status === 'all' ? true : ui.status === 'open' ? !['no'].includes(st(h.id)) : ui.status === 'new-only' ? isNew('bow', h.id) : st(h.id) === ui.status));
 }
@@ -76,7 +76,7 @@ function card(h) {
   const s = st(h.id);
   const tags = [
     isNew('bow', h.id) ? '<span class="tag new">NEW</span>' : '',
-    `<span class="tag${h.home?.lives ? ' good' : ''}">${esc(h.home?.how || '')}</span>`,
+    `<span class="tag${h.home?.lives === 'yes' ? ' good' : h.home?.lives === 'nearby' ? ' good' : ''}">${esc(h.home?.how || '')}</span>`,
     h.streams ? `<span class="tag good">${esc(h.streams.names?.[0] || 'creek/branch')}</span>` : '',
     `<span class="tag">${esc(h.ownerType)}</span>`,
   ].join('');
@@ -124,7 +124,7 @@ function render() {
   const towns = Object.entries(tc).sort((a, b) => a[0].localeCompare(b[0]));
   $('#bowTown').innerHTML = '<option value="ALL">All towns</option>' + towns.map(([k, n]) => `<option value="${esc(k)}">${esc(k.replace('|', ', '))} (${n})</option>`).join('');
   $('#bowTown').value = tc[ui.town] ? ui.town : 'ALL';
-  $('#bowWoods').value = ui.woods; $('#bowSort').value = ui.sort; $('#bowLives').checked = ui.lives;
+  $('#bowWoods').value = ui.woods; $('#bowSort').value = ui.sort; $('#bowLives').value = ui.lives;
   const counts = {};
   for (const h of homes) { const s = st(h.id); counts[s] = (counts[s] || 0) + 1; }
   const nNew = homes.filter((h) => isNew('bow', h.id)).length;
@@ -215,7 +215,7 @@ $('#bowCounty').onchange = (e) => { ui.county = e.target.value; ui.town = 'ALL';
 $('#bowTown').onchange = (e) => { ui.town = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#bowWoods').onchange = (e) => { ui.woods = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#bowSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
-$('#bowLives').onchange = (e) => { ui.lives = e.target.checked; shown = PAGE; saveUi(); render(); };
+$('#bowLives').onchange = (e) => { ui.lives = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#bowList').addEventListener('click', (e) => {
   const b = e.target.closest('[data-bow]');
   if (!b) return;
@@ -253,6 +253,7 @@ $('#bowQueue').onclick = async () => {
 };
 
 if (ui.sort === 'acres') ui.sort = 'acres-desc';
+if (!['all', 'nearby', 'yes'].includes(ui.lives)) ui.lives = 'all';
 registerLikes('bow', (id) => { const h = homes?.find((x) => x.id === id); return h ? { title: h.owner, sub: `${h.acres} ac (~${h.woodsAc} ac woods) · ${h.site ? `${h.site}, ` : ''}${h.town}, ${h.state}` } : { title: id }; });
 window.addEventListener('likes:open', (e) => { if (e.detail === 'bow') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
 window.addEventListener('likes:change', () => { if (homes && ui.status === 'liked') render(); });

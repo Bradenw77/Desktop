@@ -15,6 +15,7 @@ import { queryAll, geometries, ringCentroid, getJSON } from './arcgis.mjs';
 import { classifyOwner, parseCityStateZip, zip5, titleCase, ownerKey, STATE_ABBR } from './owners.mjs';
 import { landCover, woodsPct, combineCover } from './habitat.mjs';
 import { clusterParcels } from './cluster.mjs';
+import { locate, miles } from './geo.mjs';
 import { homeEvidence, siteAddress, scoreHome } from './homeScore.mjs';
 import { encryptJSON, decryptJSON } from './crypto.mjs';
 import { notifyCounts } from '../lib/alert.mjs';
@@ -163,11 +164,22 @@ for (const county of counties) {
       const woods = woodsPct(cover);
       const woodsAc = Math.round((woods / 100) * total * 10) / 10;
       if (woodsAc < cfg.minWoodsAcres) { skip('under 1 acre of woods'); continue; }
-      let home = ps.map((p) => p.home).find((h) => h?.lives) || ps.map((p) => p.home).find(Boolean) || null;
-      if (!home && (cover.developed || 0) >= 5) home = { lives: false, how: 'cleared or built spot on the lot (satellite)' };
-      if (!home && g.mail?.city && g.mail.city.toUpperCase() === g.town.name.toUpperCase()) home = { lives: false, how: 'owner’s mail goes to this town' };
-      if (!home) { skip('no sign of a home'); continue; }
       const big = ps.reduce((a, p) => (p.acres > a.acres ? p : a), ps[0]);
+      // Who lives where. lives: 'yes' = on the lot (tax record or same address); 'nearby' = mail goes to this
+      // town or within about 2 miles; 'away' = lives elsewhere; 'unknown' = county data has no owner address.
+      // Lots with a home are kept whoever owns them; a wooded lot with no home is added when the owner lives nearby.
+      const ev = ps.map((p) => p.home).filter(Boolean);
+      const house = ev.find((h) => !h.lives) || ev[0] || ((cover.developed || 0) >= 5 ? { how: 'cleared or built spot on the lot (satellite)' } : null);
+      let home;
+      if (ev.find((h) => h.lives)) home = { lives: 'yes', how: ev.find((h) => h.lives).how };
+      else if (g.mail) {
+        const at = locate(g.mail);
+        const d = at && big.lat != null ? miles(at, [big.lat, big.lon]) : null;
+        const inTown = (g.mail.city && g.mail.city.toUpperCase() === g.town.name.toUpperCase()) || (d != null && d <= 2);
+        if (inTown) home = { lives: 'nearby', how: house ? `owner lives in ${g.town.name} · ${house.how}` : `owner lives in ${g.town.name} · wooded lot, no house` };
+        else if (house) home = { lives: 'away', how: `owner lives ${d != null ? `${Math.round(d)} mi away` : 'elsewhere'}${g.mail.city ? ` (${g.mail.city}${g.mail.state ? `, ${g.mail.state}` : ''})` : ''} · ${house.how}` };
+      } else if (house) home = { lives: 'unknown', how: `${house.how} · county data doesn’t show where the owner lives` };
+      if (!home) { skip('no home, owner lives elsewhere'); continue; }
       let sc = 0; const names = new Set();
       for (const p of ps) { const w = cache[p.key]?.water; if (w) { sc += w.count; w.names.forEach((n) => names.add(n)); } }
       const h = {

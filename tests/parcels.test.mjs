@@ -153,7 +153,7 @@ test('bow lots: home evidence from flags, addresses and buildings', () => {
 });
 
 test('bow lots: score favors woods, then size, then owner on site', () => {
-  const a = scoreHome({ acres: 12, woodsAc: 8, cover: { hardwoods: 40 }, home: { lives: true } });
+  const a = scoreHome({ acres: 12, woodsAc: 8, cover: { hardwoods: 40 }, home: { lives: 'yes' } });
   const b = scoreHome({ acres: 3, woodsAc: 1.2, cover: { pines: 40 }, home: { lives: false, how: 'cleared or built spot on the lot (satellite)' } });
   assert.ok(a.score > b.score);
   assert.ok(a.score <= 100);

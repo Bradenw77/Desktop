@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T01:29:23.962Z",
+ "generated": "2026-12-21T02:27:41.844Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -7,7 +7,7 @@
    "state": "SC",
    "towns": 17,
    "lots": 1013,
-   "homes": 271,
+   "homes": 272,
    "viewer": "https://gis2.orangeburgcounty.org/maps/"
   },
   {
@@ -34,7 +34,7 @@
    "state": "SC",
    "towns": 9,
    "lots": 1197,
-   "homes": 162,
+   "homes": 167,
    "viewer": "https://gisservices.dorchestercounty.net/imap/GISsplash.html"
   },
   {
@@ -43,7 +43,7 @@
    "state": "GA",
    "towns": 1,
    "lots": 4253,
-   "homes": 1967,
+   "homes": 2030,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search"
   },
   {
@@ -97,7 +97,7 @@
    "state": "GA",
    "towns": 6,
    "lots": 366,
-   "homes": 61,
+   "homes": 62,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoolyCountyGA&Layer=Parcels&PageType=Search"
   },
   {
@@ -106,7 +106,7 @@
    "state": "SC",
    "towns": 16,
    "lots": 2566,
-   "homes": 637,
+   "homes": 644,
    "viewer": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc"
   },
   {
@@ -124,7 +124,7 @@
    "state": "SC",
    "towns": 10,
    "lots": 2225,
-   "homes": 423,
+   "homes": 430,
    "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html"
   },
   {
@@ -163,12 +163,12 @@
   "utility": 133,
   "no owner on record": 131,
   "over 99 acres": 34,
-  "no sign of a home": 835,
+  "no home, owner lives elsewhere": 751,
   "under 1 acre of woods": 3333,
   "no land cover reading": 10,
   "conservation": 15,
   "hunting club": 1
  },
- "total": 5522,
- "newCount": 0
+ "total": 5606,
+ "newCount": 2228
 }

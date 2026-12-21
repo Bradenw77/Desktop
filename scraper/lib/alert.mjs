@@ -20,7 +20,7 @@ export async function sendNtfy({ title, message, click, tags = [], priority = 3 
 // "12 new landowners" style alert for a tab, with a link that opens that tab.
 export async function notifyCounts(label, n, tab, env = process.env, log = console.log) {
   if (!n) return;
-  try { await sendNtfy({ title: `Lease Scout: ${n} new ${label.toLowerCase()}`, message: `Open the ${label} tab to see them.`, click: `${DASH}#tab=${tab}`, tags: ['deer'] }, env); log('Phone alert sent'); }
+  try { if (await sendNtfy({ title: `Lease Scout: ${n} new ${label.toLowerCase()}`, message: `Open the ${label} tab to see them.`, click: `${DASH}#tab=${tab}`, tags: ['deer'] }, env)) log('Phone alert sent'); }
   catch (e) { log(`Phone alert failed: ${e.message}`); }
 }
 
@@ -28,7 +28,7 @@ export async function notifyCounts(label, n, tab, env = process.env, log = conso
 export async function notifyList(label, items, tab, line = (x) => x.title, env = process.env, log = console.log) {
   if (!items.length) return;
   const body = items.slice(0, 8).map((x) => `• ${line(x)}`).join('\n') + (items.length > 8 ? `\n…and ${items.length - 8} more` : '');
-  try { await sendNtfy({ title: `Lease Scout: ${items.length} new ${label.toLowerCase()}`, message: body, click: items.length === 1 && items[0].url ? items[0].url : `${DASH}#tab=${tab}`, tags: ['deer'] }, env); log('Phone alert sent'); }
+  try { if (await sendNtfy({ title: `Lease Scout: ${items.length} new ${label.toLowerCase()}`, message: body, click: items.length === 1 && items[0].url ? items[0].url : `${DASH}#tab=${tab}`, tags: ['deer'] }, env)) log('Phone alert sent'); }
   catch (e) { log(`Phone alert failed: ${e.message}`); }
 }
 

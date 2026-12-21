@@ -262,7 +262,7 @@
     <section id="tab-bow" class="tab" data-tab="bow" hidden>
       <div id="bowLocked" class="filters">
         <h2 style="margin-top:4px">Bow lots in town</h2>
-        <p class="small">Homes on 2 acres or more, with at least an acre of woods, inside town and city limits in the same counties as Landowners. Ask the owner if you and your dad can bowhunt the woods behind the house.</p>
+        <p class="small">Homes on 2 acres or more with at least an acre of woods, plus wooded lots owned by people who live in town, inside town and city limits in the same counties as Landowners. Ask the owner if you and your dad can bowhunt the woods behind the house.</p>
         <p class="small muted">Same passphrase as the Landowners tab.</p>
         <form id="bowForm" class="row wrap">
           <input id="bowPass" type="password" autocomplete="current-password" placeholder="Passphrase" required style="flex:1;min-width:180px">
@@ -292,7 +292,11 @@
               <option value="town">By town</option>
             </select>
           </div>
-          <label class="toggle"><input type="checkbox" id="bowLives"> Owner lives there (one knock on the door)</label>
+          <select id="bowLives" aria-label="Owner lives there">
+            <option value="all">Any owner</option>
+            <option value="nearby">Owner lives there or in town</option>
+            <option value="yes">Owner lives right there</option>
+          </select>
           <div class="chips" id="bowStatusChips" role="group" aria-label="Status"></div>
           <div class="row wrap"><button type="button" id="bowQueue">Print queued letters</button></div>
           <p class="small muted">Before you ask: towns can have their own rules on shooting a bow inside limits. In Georgia, the state says cities can’t ban hunting itself, but check anyway. Each card links a search for that town’s rules. It’s also worth meeting the neighbors you’d hunt next to.</p>

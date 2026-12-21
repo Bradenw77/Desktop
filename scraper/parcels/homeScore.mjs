@@ -50,8 +50,8 @@ export function scoreHome(h) {
   s += as; reasons.push(`${a} acres (+${as})`);
   const hard = (h.cover?.hardwoods || 0) + (h.cover?.['mixed woods'] || 0) + (h.cover?.['wooded swamp'] || 0);
   if (hard >= 30) { s += 8; reasons.push(`hardwoods ${hard}% (+8)`); }
-  if (h.home?.lives) { s += 20; reasons.push('owner lives there: one knock on the door (+20)'); }
-  else if (h.home?.how === 'house on the tax record' || h.home?.how === 'residential lot') { s += 10; reasons.push('a house is on it (+10)'); }
+  if (h.home?.lives === 'yes' || h.home?.lives === true) { s += 20; reasons.push('owner lives there: one knock on the door (+20)'); }
+  else if (h.home?.lives === 'nearby') { s += 14; reasons.push('owner lives in town (+14)'); }
   if (h.streams) { s += 4; reasons.push('creek or branch (+4)'); }
   return { score: Math.min(100, s), reasons };
 }
