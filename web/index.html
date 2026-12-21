@@ -44,6 +44,8 @@
             <option value="newest">Newest + score</option>
             <option value="score">Best score</option>
             <option value="price">Lowest $/person</option>
+            <option value="acres-desc">Acres: most to least</option>
+            <option value="acres-asc">Acres: least to most</option>
           </select>
         </div>
       </div>
@@ -63,6 +65,8 @@
           <button id="copyBtn">Copy as text</button>
         </div>
       </div>
+      <div id="likedList" class="list"></div>
+      <h2 id="savedLeaseHead">Lease listings</h2>
       <div id="savedList" class="list"></div>
     </section>
 
@@ -95,8 +99,10 @@
             <option value="near">Nearest first</option>
             <option value="newest">Newest first</option>
             <option value="ppa">Lowest $/acre</option>
-            <option value="acres">Most acres</option>
+            <option value="acres-desc">Acres: most to least</option>
+            <option value="acres-asc">Acres: least to most</option>
           </select>
+          <label class="toggle"><input type="checkbox" id="saleLiked"> ♥ Saved only</label>
         </div>
         <div class="row wrap">
           <input id="saleNear" list="salePlaceList" type="search" placeholder="Near a town (e.g. Olar, SC)" autocomplete="off" style="flex:2;min-width:160px;margin:0">
@@ -191,7 +197,8 @@
             <select id="landSort" aria-label="Sort">
               <option value="score">Best lead</option>
               <option value="habitat">Best habitat mix</option>
-              <option value="acres">Most acres</option>
+              <option value="acres-desc">Acres: most to least</option>
+              <option value="acres-asc">Acres: least to most</option>
               <option value="woods">Most woods</option>
               <option value="far">Owner farthest away</option>
               <option value="near">Closest to the town</option>
@@ -280,7 +287,8 @@
             <select id="bowSort" aria-label="Sort">
               <option value="score">Best lot</option>
               <option value="woods">Most woods</option>
-              <option value="acres">Most acres</option>
+              <option value="acres-desc">Acres: most to least</option>
+              <option value="acres-asc">Acres: least to most</option>
               <option value="town">By town</option>
             </select>
           </div>

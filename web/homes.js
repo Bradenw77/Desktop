@@ -3,6 +3,7 @@
 import { decrypt, normPass, salutation, personName, myStory, myWhy, myWho } from './landowners.js';
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
+import { isLiked, likeButton, likedOf, register as registerLikes } from './likes.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,6 +46,7 @@ async function unlock(pass) {
 
 function filtered() {
   const minW = +ui.woods;
+  if (ui.status === 'liked') return homes.filter((h) => isLiked(h.id));
   return homes.filter((h) => (ui.state === 'ALL' || h.state === ui.state)
     && (ui.county === 'ALL' || h.countyId === ui.county)
     && (ui.town === 'ALL' || `${h.town}|${h.state}` === ui.town)
@@ -55,7 +57,8 @@ function filtered() {
 const sorted = (xs) => xs.sort({
   score: (a, b) => b.score - a.score,
   woods: (a, b) => b.woodsAc - a.woodsAc,
-  acres: (a, b) => b.acres - a.acres,
+  'acres-desc': (a, b) => b.acres - a.acres,
+  'acres-asc': (a, b) => a.acres - b.acres,
   town: (a, b) => a.town.localeCompare(b.town) || b.score - a.score,
 }[ui.sort] || ((a, b) => b.score - a.score));
 
@@ -92,6 +95,7 @@ function card(h) {
       ${h.center ? `<a href="${esc(sat(h.center))}" target="_blank" rel="noopener">Google</a>` : ''}
       <a href="${esc(link)}" target="_blank" rel="noopener">Tax record</a>
       <button data-bow="letter">Letter</button>
+      ${likeButton(h.id, 'bow')}
       <button data-bow="note">${s === 'new' ? 'Track' : 'Update'}</button>
     </div>
     <details class="why"><summary>Why this lot · town rules</summary>
@@ -124,7 +128,7 @@ function render() {
   const counts = {};
   for (const h of homes) { const s = st(h.id); counts[s] = (counts[s] || 0) + 1; }
   const nNew = homes.filter((h) => isNew('bow', h.id)).length;
-  chips($('#bowStatusChips'), [['open', 'Still open'], ...(nNew ? [['new-only', 'New', nNew]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
+  chips($('#bowStatusChips'), [['open', 'Still open'], ['liked', '♥ Saved', likedOf('bow').length], ...(nNew ? [['new-only', 'New', nNew]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
   const list = sorted(filtered());
   $('#bowCount').textContent = `${list.length.toLocaleString('en-US')} homes match · data from ${meta?.generated ? new Date(meta.generated).toLocaleDateString() : 'county tax maps'}`;
   $('#bowList').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">No homes match these filters.</div>';
@@ -247,6 +251,11 @@ $('#bowQueue').onclick = async () => {
   await printLetters(q.map((h) => track.items[h.id]?.letters?.letter || letterText(h, 'letter')), q);
   setTimeout(() => { if (confirm(`Mark ${q.length} letter${q.length > 1 ? 's' : ''} as sent?`)) { q.forEach((h) => setStatus(h.id, 'mailed')); render(); } }, 600);
 };
+
+if (ui.sort === 'acres') ui.sort = 'acres-desc';
+registerLikes('bow', (id) => { const h = homes?.find((x) => x.id === id); return h ? { title: h.owner, sub: `${h.acres} ac (~${h.woodsAc} ac woods) · ${h.site ? `${h.site}, ` : ''}${h.town}, ${h.state}` } : { title: id }; });
+window.addEventListener('likes:open', (e) => { if (e.detail === 'bow') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
+window.addEventListener('likes:change', () => { if (homes && ui.status === 'liked') render(); });
 
 // Same passphrase as Landowners: if that tab is unlocked on this phone, this one opens too.
 const remembered = localStorage.getItem(PASS_KEY) || new URLSearchParams(location.hash.slice(1)).get('land');

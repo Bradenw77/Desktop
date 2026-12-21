@@ -1,5 +1,6 @@
 // Lease Scout dashboard. Static: reads data/*.json, keeps your saved/contacted list in localStorage.
 import { report, isNew as seenNew } from './seen.js';
+import { renderSavedLikes, count as likeCount, allLikes, mergeLikes } from './likes.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => (n == null ? '—' : `$${Math.round(n).toLocaleString('en-US')}`);
@@ -86,7 +87,9 @@ function sortList(xs) {
     newest: (a, b) => (b.firstSeen || '').slice(0, 10).localeCompare((a.firstSeen || '').slice(0, 10)) || b.score.score - a.score.score,
     score: (a, b) => b.score.score - a.score.score,
     price: (a, b) => (a.score.perPersonEffective ?? 1e9) - (b.score.perPersonEffective ?? 1e9),
-  }[ui.sort];
+    'acres-desc': (a, b) => (b.acres ?? -1) - (a.acres ?? -1),
+    'acres-asc': (a, b) => (a.acres ?? 1e9) - (b.acres ?? 1e9),
+  }[ui.sort] || ((a, b) => b.score.score - a.score.score);
   return xs.sort(by);
 }
 
@@ -161,6 +164,7 @@ function snapshot(l) {
 }
 
 function renderSaved() {
+  renderSavedLikes($('#likedList'));
   const items = Object.values(saved.items).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
   const counts = Object.fromEntries(STATUSES.map(([k]) => [k, items.filter((i) => i.status === k).length]));
   renderChips($('#statusChips'), [['all', 'All', items.length], ...STATUSES.filter(([k]) => counts[k]).map(([k, v]) => [k, v, counts[k]])], ui.savedFilter, (v) => { ui.savedFilter = v; persistUi(); renderSaved(); });
@@ -216,7 +220,7 @@ function quickSave(id) {
 }
 
 function exportSaved() {
-  const blob = new Blob([JSON.stringify({ ...saved, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ ...saved, likes: allLikes(), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
   const name = `lease-scout-${new Date().toISOString().slice(0, 10)}.json`;
   const file = new File([blob], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -238,7 +242,8 @@ async function importSaved(file) {
       if (!mine) { saved.items[id] = item; added++; }
       else if ((item.updatedAt || '') > (mine.updatedAt || '')) { saved.items[id] = item; updated++; }
     }
-    persist(); render(); toast(`Imported: ${added} new, ${updated} updated`);
+    const liked = incoming.likes ? mergeLikes(incoming.likes) : 0;
+    persist(); render(); toast(`Imported: ${added} new, ${updated} updated${liked ? `, ${liked} saved places` : ''}`);
   } catch (e) { toast(`Import failed: ${e.message}`); }
 }
 
@@ -293,7 +298,8 @@ function renderSources() {
   }).join('');
 }
 
-function renderBadges() { $('#badgeSaved').textContent = Object.keys(saved.items).length || ''; }
+function renderBadges() { $('#badgeSaved').textContent = (Object.keys(saved.items).length + likeCount()) || ''; }
+window.addEventListener('likes:change', () => { renderSaved(); renderBadges(); });
 
 function render() {
   renderChips($('#stateChips'), [['ALL', 'All states'], ...STATES.map((s) => [s, s, data.listings.filter((l) => l.state === s && classify(l) === 'ok').length])], ui.state, (v) => { ui.state = v; persistUi(); render(); });

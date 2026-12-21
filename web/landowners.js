@@ -2,6 +2,7 @@
 // drafts letters and tracks outreach. Everything you enter stays in this phone's localStorage.
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
+import { isLiked, likeButton, likedOf, register as registerLikes } from './likes.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -120,6 +121,7 @@ const habitatFit = (l) => {
 const isFarm = (l) => (l.tags || []).includes('farm') || (l.cover ? (l.cover.crops || 0) + (l.cover['pasture/hay'] || 0) >= 30 : false);
 function filtered() {
   const [lo, hi] = ui.size.split('-').map(Number);
+  if (ui.status === 'liked') return leads.filter((l) => isLiked(l.id));
   return leads.filter((l) => {
     if (ui.state !== 'ALL' && l.state !== ui.state) return false;
     if (ui.county !== 'ALL' && l.countyId !== ui.county) return false;
@@ -146,12 +148,13 @@ function filtered() {
 function sorted(xs) {
   const by = {
     score: (a, b) => b.score - a.score || b.acres - a.acres,
-    acres: (a, b) => b.acres - a.acres,
+    'acres-desc': (a, b) => b.acres - a.acres,
+    'acres-asc': (a, b) => a.acres - b.acres,
     woods: (a, b) => (b.woods ?? -1) - (a.woods ?? -1) || b.score - a.score,
     habitat: (a, b) => habitatFit(b) - habitatFit(a) || b.score - a.score,
     near: (a, b) => (a._d ?? 1e9) - (b._d ?? 1e9) || b.score - a.score,
     far: (a, b) => (b.absentee === 'out of state') - (a.absentee === 'out of state') || (b.distanceMi ?? -1) - (a.distanceMi ?? -1),
-  }[ui.sort];
+  }[ui.sort] || ((a, b) => b.score - a.score);
   return xs.slice().sort(by);
 }
 
@@ -199,6 +202,7 @@ function card(l) {
       ${l.center ? `<a href="${esc(satUrl(l.center))}" target="_blank" rel="noopener">Google</a>` : ''}
       <a href="${esc(parcelLink)}" target="_blank" rel="noopener">Tax record</a>
       <button data-land="letter">Letter</button>
+      ${likeButton(l.id, 'land')}
       <button data-land="note">${s === 'new' ? 'Track' : 'Update'}</button>
     </div>
     <details class="why"><summary>Why this lead · parcels</summary>
@@ -236,7 +240,7 @@ function render() {
   const counts = {};
   for (const l of leads) { const s = st(l.id); counts[s] = (counts[s] || 0) + 1; }
   const due = leads.filter((l) => isDue(l.id)).length;
-  chips($('#landStatusChips'), [['open', 'Still open'], ...(due || ui.status === 'due' ? [['due', 'Check back now', due]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
+  chips($('#landStatusChips'), [['open', 'Still open'], ['liked', '♥ Saved', likedOf('land').length], ...(due || ui.status === 'due' ? [['due', 'Check back now', due]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
   const list = sorted(filtered());
   $('#landCount').textContent = `${list.length.toLocaleString('en-US')} landowners match · data from ${meta?.generated ? new Date(meta.generated).toLocaleDateString() : 'county tax maps'}`;
   $('#landList').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">No landowners match these filters.</div>';
@@ -575,6 +579,11 @@ window.addEventListener('network:farms', (e) => {
   if (leads) { resolveNear(); render(); } else toast('Enter the passphrase to see farm owners');
 });
 $('#landImport').onchange = (e) => { if (e.target.files[0]) importTrack(e.target.files[0]); e.target.value = ''; };
+
+if (ui.sort === 'acres') ui.sort = 'acres-desc';
+registerLikes('land', (id) => { const l = leads?.find((x) => x.id === id); return l ? { title: l.owner, sub: `${l.acres} ac · ${l.county} Co., ${l.state}${l.town ? ` · near ${l.town.name}` : ''}` } : { title: id }; });
+window.addEventListener('likes:open', (e) => { if (e.detail === 'land') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
+window.addEventListener('likes:change', () => { if (leads && ui.status === 'liked') render(); });
 
 badge();
 // A bookmarked link like .../#land=PASSPHRASE opens the tab already unlocked. The part after # never

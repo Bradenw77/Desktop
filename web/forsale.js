@@ -1,6 +1,7 @@
 // For sale tab: small tracts (about 20-100 acres) listed by land brokerages, checked daily by
 // scraper/forsale/run.mjs into data/forsale.json. Public listing info only; nothing here is private.
 import { report } from './seen.js';
+import { isLiked, likeButton, register as registerLikes } from './likes.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const UI_KEY = 'leaseScout.saleUi.v1';
@@ -62,6 +63,7 @@ function card(l, seen) {
     <div class="btns">
       <a class="primary" href="${esc(l.url)}" target="_blank" rel="noopener">View listing</a>
       ${sat ? `<a href="${esc(sat)}" target="_blank" rel="noopener">Satellite</a>` : ''}
+      ${likeButton(l.id, 'sale')}
     </div>
     <div class="small muted">${esc(l.source)} · first seen ${esc(l.firstSeen)}</div>
   </article>`;
@@ -71,14 +73,16 @@ function render() {
   if (!data) return;
   const [lo, hi] = ui.acres.split('-').map(Number);
   let list = data.listings.filter((l) => l.acres >= lo && l.acres <= hi);
-  if (nearPt && ui.radius) list = list.filter((l) => l._d != null && l._d <= ui.radius);
-  if (ui.pines < 100) list = list.filter((l) => !l.cover || (l.cover.pines || 0) <= ui.pines);
+  if (ui.liked) list = data.listings.filter((l) => isLiked(l.id));
+  else if (nearPt && ui.radius) list = list.filter((l) => l._d != null && l._d <= ui.radius);
+  if (ui.pines < 100 && !ui.liked) list = list.filter((l) => !l.cover || (l.cover.pines || 0) <= ui.pines);
   const by = {
     near: (a, b) => (a._d ?? 9e9) - (b._d ?? 9e9),
     newest: (a, b) => (b.firstSeen || '').localeCompare(a.firstSeen || '') || (a._d ?? 9e9) - (b._d ?? 9e9),
     ppa: (a, b) => (a.perAcre || 9e9) - (b.perAcre || 9e9),
-    acres: (a, b) => b.acres - a.acres,
-  }[ui.sort];
+    'acres-desc': (a, b) => b.acres - a.acres,
+    'acres-asc': (a, b) => a.acres - b.acres,
+  }[ui.sort] || ((a, b) => (a._d ?? 9e9) - (b._d ?? 9e9));
   list.sort(by);
   const seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
   $('#saleCount').textContent = `${list.length} for sale${nearPt && ui.radius ? ` within ${ui.radius} mi of ${nearPt[2]}` : ''} · checked ${new Date(data.generated).toLocaleDateString()}`;
@@ -114,7 +118,12 @@ async function load() {
 }
 
 $('#saleAcres').value = ui.acres; $('#saleNear').value = ui.near; $('#saleRadius').value = String(ui.radius);
-$('#saleSort').value = ui.sort; $('#salePines').value = String(ui.pines);
+if (ui.sort === 'acres') ui.sort = 'acres-desc';
+$('#saleSort').value = ui.sort; $('#saleLiked').checked = !!ui.liked;
+$('#saleLiked').onchange = (e) => { ui.liked = e.target.checked; save(); render(); };
+registerLikes('sale', (id) => { const l = data?.listings.find((x) => x.id === id); return l ? { title: l.title || `${l.acres} acres`, url: l.url, sub: `${l.acres} ac · ${money(l.price)}${l.county ? ` · ${l.county} Co., ${l.state}` : ''}` } : { title: id }; });
+window.addEventListener('likes:open', (e) => { if (e.detail === 'sale') { ui.liked = true; $('#saleLiked').checked = true; save(); render(); } });
+window.addEventListener('likes:change', () => { if (data && ui.liked) render(); }); $('#salePines').value = String(ui.pines);
 $('#saleAcres').onchange = (e) => { ui.acres = e.target.value; save(); render(); };
 $('#saleRadius').onchange = (e) => { ui.radius = +e.target.value; save(); render(); };
 $('#saleSort').onchange = (e) => { ui.sort = e.target.value; save(); render(); };
