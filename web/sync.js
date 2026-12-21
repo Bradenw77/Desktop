@@ -124,6 +124,9 @@ function paint() {
     : !token() ? 'Not backing up from this phone yet.'
       : m.error ? `Last backup failed: ${m.error}`
         : m.syncedAt ? `Backed up ${new Date(m.syncedAt).toLocaleString()}` : 'Ready: backs up a few seconds after each save.';
+  // Saves only live in this browser until backup is on: say so plainly at the top of the Saved tab.
+  const warn = document.getElementById('syncWarn');
+  if (warn) warn.hidden = !!token();
   const form = document.getElementById('syncSetup');
   if (form) form.hidden = !!token();
   const on = document.getElementById('syncOn');
@@ -144,13 +147,18 @@ document.getElementById('syncNow')?.addEventListener('click', async () => {
 document.getElementById('syncForget')?.addEventListener('click', () => { localStorage.removeItem(TOKEN_KEY); setMeta({ syncedAt: '', error: '' }); paint(); });
 paint();
 
-// On open: bring in anything saved from another phone or browser, then reload once so every tab shows it.
-(async () => {
-  if (!pass()) return;
+// On open (or once Landowners is unlocked): bring in anything saved from another phone or browser,
+// then reload once so every tab shows it.
+let opened = false;
+async function onOpen() {
+  if (!pass() || opened) return;
+  opened = true;
   try {
     const changed = await pull();
     if (changed && !sessionStorage.getItem('leaseScout.synced')) { sessionStorage.setItem('leaseScout.synced', '1'); location.reload(); return; }
     if (token()) schedule();
   } catch (e) { setMeta({ error: `couldn't read the backup (${e.message})` }); }
   paint();
-})();
+}
+onOpen();
+window.addEventListener('mailout:ready', onOpen);
