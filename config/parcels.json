@@ -86,12 +86,11 @@
       "name": "Hampton",
       "state": "SC",
       "region": "SC Lowcountry / Midlands",
-      "url": "https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/Parcels_Published_view/FeatureServer/1",
+      "url": "https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/AGOL_gdb/FeatureServer/1",
       "where": "1=1",
       "fields": {
         "id": [
-          "Map_Number",
-          "Parcel_polygons_TMS"
+          "TMS"
         ],
         "acres": [
           "Tot_Number_Acres"
@@ -110,8 +109,8 @@
           "ZIP_Code"
         ]
       },
-      "note": "County layer last refreshed 2022: confirm the owner on the county site before writing.",
-      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671"
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671",
+      "idPattern": "^(?=.*\\d)(?=.*-)"
     },
     {
       "id": "sc-dorchester",
@@ -348,7 +347,9 @@
           "qPub_Link"
         ]
       },
-      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search"
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search",
+      "badZip": true,
+      "note": "Upson’s layer has no reliable ZIP codes: look up the ZIP by street and city (USPS ZIP lookup) before mailing."
     },
     {
       "id": "ga-dooly",
@@ -574,7 +575,7 @@
         ]
       },
       "noMail": true,
-      "note": "Bamberg owner names are from a 2020 copy of the county map (Lower Savannah Council of Governments) with no mailing addresses: confirm the current owner and address on the county site before writing.",
+      "note": "Owner names from a 2020 county map copy; no public source has Bamberg mailing addresses. Open County record (qPublic), search the parcel number, and copy the owner's mailing address.",
       "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652"
     },
     {
@@ -610,14 +611,44 @@
         ]
       },
       "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643"
+    },
+    {
+      "id": "sc-calhoun",
+      "name": "Calhoun",
+      "state": "SC",
+      "region": "SC Lowcountry / Midlands",
+      "url": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels_Will/FeatureServer/0",
+      "where": "1=1",
+      "fields": {
+        "id": [
+          "TaxPIN",
+          "Parcel_ID"
+        ],
+        "acres": [
+          "Land_Acres"
+        ],
+        "owner": [
+          "Owner1",
+          "Owner2"
+        ],
+        "mailStreet": [
+          "Mailing_Address_1",
+          "Mailing_Address_2"
+        ],
+        "mailCity": [
+          "City"
+        ],
+        "mailState": [
+          "State"
+        ],
+        "mailZip": [
+          "Zip"
+        ]
+      },
+      "viewer": "https://gis.aecomonline.net/Calhounparcel/"
     }
   ],
   "manualCounties": [
-    {
-      "name": "Calhoun",
-      "state": "SC",
-      "url": "https://gis.aecomonline.net/Calhounparcel/"
-    },
     {
       "name": "Allendale",
       "state": "SC",

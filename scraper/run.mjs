@@ -9,6 +9,7 @@ import { launch } from './lib/browser.mjs';
 import { makeListing } from './lib/normalize.mjs';
 import { compileCriteria, scoreListing } from './lib/score.mjs';
 import { notify } from './lib/alert.mjs';
+import { MAX_AGE_DAYS as GON_MAX_AGE, postedDate } from './sources/gon.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (f) => path.join(ROOT, f);
@@ -124,6 +125,18 @@ async function main() {
     if (incomplete.get(l.source)?.has(l.state)) continue;
     if (l.active && okSources.has(l.source) && freshBySource.has(l.source) && !fresh.has(id)) {
       known.set(id, { ...l, active: false, goneAt: nowIso });
+      changed = true;
+    }
+  }
+  // GON forum posts: drop repeated "Posted …" prefixes from older runs, and retire posts past GON_MAX_AGE days.
+  const gonSources = new Set(sources.filter((x) => x.strategy === 'gon').map((x) => x.id));
+  for (const [id, l] of known) {
+    if (!gonSources.has(l.source)) continue;
+    const text = (l.text || '').replace(/^(Posted \d{4}-\d{2}-\d{2}\.\s*){2,}/, (m) => m.match(/^Posted \d{4}-\d{2}-\d{2}\.\s*/)[0]);
+    const posted = postedDate(text);
+    const stale = l.active && posted && now - Date.parse(posted) > GON_MAX_AGE * 864e5;
+    if (text !== (l.text || '') || stale) {
+      known.set(id, { ...l, text, ...(stale ? { active: false, goneAt: nowIso, staleReason: `GON post older than ${GON_MAX_AGE} days` } : {}) });
       changed = true;
     }
   }

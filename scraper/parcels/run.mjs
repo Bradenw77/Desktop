@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid } from './arcgis.mjs';
-import { classifyOwner, parseCityStateZip, zip5, titleCase, ownerKey, STATE_ABBR } from './owners.mjs';
+import { classifyOwner, titleCase, ownerKey, buildMail, mailState } from './owners.mjs';
 import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
 import { habitatFor, combineCover, woodsPct } from './habitat.mjs';
 import { buildingsOn, sumBuildings } from './buildings.mjs';
@@ -80,22 +80,14 @@ for (const county of counties) {
     const acres = acresOf(a, F.acres);
     if (acres < cfg.parcelMinAcres) continue;
     const pid = pick(a, F.id).replace(/[.\s]+$/, '');
+    // Some layers carry label rows ("CHURCH", "ALLENDALE CO") in the id field: keep only real parcel numbers.
+    if (county.idPattern && !new RegExp(county.idPattern).test(pid)) continue;
     if (pid && seen.has(pid)) continue;
     seen.add(pid);
     const owner = joinF(a, F.owner);
-    let mail = null;
-    if (!county.noMail) {
-      const street = joinF(a, F.mailStreet);
-      let city = pick(a, F.mailCity), state = pick(a, F.mailState).toUpperCase(), zip = zip5(pick(a, F.mailZip));
-      if (F.mailCityStateZip) {
-        const p = parseCityStateZip(pick(a, F.mailCityStateZip));
-        city = city || p.city; state = state || p.state; zip = p.zip || zip;
-      }
-      if (state && !STATE_ABBR.has(state)) state = '';
-      if (street || city) mail = { street: titleCase(street), city: titleCase(city), state, zip };
-    }
+    const { mail, careOf } = buildMail(a, F, county, { pick, joinF });
     const key = ownerKey(owner, mail);
-    if (!owners.has(key)) owners.set(key, { owner, careOf: pick(a, F.careOf), mail, parcels: [], landClass: new Set() });
+    if (!owners.has(key)) owners.set(key, { owner, careOf: pick(a, F.careOf) || careOf, mail, parcels: [], landClass: new Set() });
     const g = owners.get(key);
     g.parcels.push({ oid, id: pick(a, F.id).replace(/[.\s]+$/, ''), acres: Math.round(acres * 10) / 10, lat: c?.y, lon: c?.x, link: pick(a, F.link) });
     const lc = pick(a, F.landClass);
@@ -166,7 +158,7 @@ for (const county of counties) {
     const center = big.lat != null ? [big.lat, big.lon] : null;
     const home = g.mail ? locate(g.mail) : null;
     const distanceMi = center && home ? Math.round(miles(center, home)) : null;
-    const outOfState = !!(g.mail?.state && g.mail.state !== county.state);
+    const outOfState = !!(mailState(g.mail) && mailState(g.mail) !== county.state);
     const cover = combineCover(g.parcels.map((p) => ({ cover: cache[p.key]?.cover, acres: p.acres })));
     const names = new Set(); let count = 0;
     for (const p of g.parcels) { const w = cache[p.key]?.water; if (w) { count += w.count; w.names.forEach((n) => names.add(n)); } }

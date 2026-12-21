@@ -3,6 +3,7 @@ name: Daily lease scrape
 on:
   schedule:
     - cron: "17 11 * * *"   # 11:17 UTC daily (6:17 AM Eastern in winter)
+    - cron: "41 19 * * *"   # backup run; GitHub can start schedules hours late or drop them. Skips if today's scrape already landed.
   workflow_dispatch:
     inputs:
       only:
@@ -23,7 +24,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - id: check
+        run: |
+          LAST=$(git log -1 --format=%cs -- data/listings.json)
+          TODAY=$(date -u +%Y-%m-%d)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$LAST" = "$TODAY" ]; then
+            echo "data/listings.json already updated today ($LAST); skipping this scheduled run."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   scrape:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

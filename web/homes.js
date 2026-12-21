@@ -90,7 +90,7 @@ function card(h) {
     <div class="price"><span class="pp">${h.acres} ac</span><span>~${h.woodsAc} ac of woods</span>${h.parcels.length > 1 ? `<span class="muted">${h.parcels.length} lots</span>` : ''}</div>
     ${coverBar(h.cover)}
     <div class="tags">${tags}</div>
-    ${h.mail ? `<div class="addr">${esc(mailBlock(h))}</div>` : '<div class="addr muted">No mailing address in this county\'s data: the home is at the address above, or check the tax record.</div>'}
+    ${h.mail ? `<div class="addr">${esc(mailBlock(h))}</div>` : `<div class="addr muted">No mailing address in this county's data: the home is at the address above, or tap Tax record and search parcel ${esc(h.parcels.map((p) => p.id).join(', '))}.</div>`}
     ${track.items[h.id]?.notes ? `<div class="note">${esc(track.items[h.id].notes)}</div>` : ''}
     <div class="btns">
       <button data-bow="map" class="primary">Property lines</button>

@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid, getJSON } from './arcgis.mjs';
-import { classifyOwner, parseCityStateZip, zip5, titleCase, ownerKey, STATE_ABBR } from './owners.mjs';
+import { classifyOwner, titleCase, ownerKey, buildMail } from './owners.mjs';
 import { landCover, woodsPct, combineCover } from './habitat.mjs';
 import { clusterParcels } from './cluster.mjs';
 import { locate, miles } from './geo.mjs';
@@ -63,14 +63,6 @@ async function townsIn(shape) {
   return (j.features || []).map((f) => ({ name: f.attributes.BASENAME, full: f.attributes.NAME, geoid: f.attributes.GEOID, geom: f.geometry }));
 }
 
-function mailOf(a, F, county) {
-  if (county.noMail) return null;
-  const street = joinF(a, F.mailStreet);
-  let city = pick(a, F.mailCity), state = pick(a, F.mailState).toUpperCase(), zip = zip5(pick(a, F.mailZip));
-  if (F.mailCityStateZip) { const p = parseCityStateZip(pick(a, F.mailCityStateZip)); city = city || p.city; state = state || p.state; zip = p.zip || zip; }
-  if (state && !STATE_ABBR.has(state)) state = '';
-  return street || city ? { street: titleCase(street), city: titleCase(city), state, zip } : null;
-}
 
 async function pool(items, n, fn) {
   let i = 0;
@@ -117,6 +109,7 @@ for (const county of counties) {
         const c = c0 || (F.lat && num(a[F.lat[0]]) ? { y: num(a[F.lat[0]]), x: -Math.abs(num(a[F.lon[0]])) } : null);
         if (c && !inPoly(c.x, c.y, town.geom)) continue; // touches the town line but sits outside it
         const pid = pick(a, F.id).replace(/[.\s]+$/, '') || String(oid);
+        if (county.idPattern && !new RegExp(county.idPattern).test(pid)) continue;
         if (seen.has(pid)) continue;
         seen.add(pid);
         stats.lots++;
@@ -124,9 +117,9 @@ for (const county of counties) {
         const cls = classifyOwner(owner);
         if (cls.exclude) { skip(cls.exclude); continue; }
         if (!['individual', 'trust', 'estate'].includes(cls.type) || cls.tags.includes('developer')) { skip('business-owned'); continue; }
-        const mail = mailOf(a, F, county);
+        const { mail, careOf } = buildMail(a, F, county, { pick, joinF });
         const key = ownerKey(owner, mail);
-        if (!owners.has(key)) owners.set(key, { owner, careOf: pick(a, F.careOf), mail, cls, town, parcels: [] });
+        if (!owners.has(key)) owners.set(key, { owner, careOf: pick(a, F.careOf) || careOf, mail, cls, town, parcels: [] });
         owners.get(key).parcels.push({
           oid, id: pid, acres: Math.round(acres * 10) / 10, lat: c?.y, lon: c?.x, link: pick(a, F.link),
           site: siteAddress(a, H), home: homeEvidence(a, H, mail?.street), key: `${county.id}:${pid}:${Math.round(acres * 10)}`,

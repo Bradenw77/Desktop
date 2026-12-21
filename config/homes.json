@@ -21,6 +21,7 @@
     "sc-berkeley": { "site": ["GIS_Address"] },
     "ga-emanuel": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
     "sc-bamberg": { "bldg": ["txTtBldgsN"] },
-    "sc-barnwell": { "occ": ["Owner_Occupied"], "site": ["Street_Number_E911", "Street_Name_E911"], "bldg": ["Tot_Number_Bldgs"], "use": ["Resdntial"] }
+    "sc-barnwell": { "occ": ["Owner_Occupied"], "site": ["Street_Number_E911", "Street_Name_E911"], "bldg": ["Tot_Number_Bldgs"], "use": ["Resdntial"] },
+    "sc-calhoun": { "site": ["Property_E911_Address"] }
   }
 }

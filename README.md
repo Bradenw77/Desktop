@@ -37,6 +37,8 @@ web/                   static 4-tab dashboard
 3. **First run:** Actions → *Daily lease scrape* → **Run workflow**. The first run seeds the store and sends **no** alerts, unless you tick *alert_on_seed*. After that you get alerts only for listings that are new **and** at or under $3,000/person.
 4. Open `https://<your-user>.github.io/<repo>/` on your phone and use **Add to Home Screen**.
 
+**Schedules run late.** GitHub starts scheduled workflows when it has spare runners, so a run can begin hours after its cron time, or be skipped on a busy day (the 11:17 UTC scrape on 21 Dec 2026 started at 20:17). The daily scrape therefore has a second, backup schedule at 19:41 UTC. That run checks out the repo and stops at once if `data/listings.json` was already committed today. The weekly discovery (Mondays 13:43 UTC) and the monthly landowner run (the 3rd, 09:23 UTC) can drift the same way. Use **Run workflow** whenever you need fresh data now.
+
 ## How scoring works (`config/criteria.json`)
 
 - **$/person:** the price the listing states, or the tract price ÷ member cap (e.g. Base Camp's "Max Hunters", "7 members"). Timber tracts that only give a tract price and acres (Rayonier, Orbis, Weyerhaeuser, AFM, Larson & McGowin) get an **estimate at 1 member per 100 acres**, labeled *estimated* everywhere. Change `acresPerMemberForEstimate` to suit, or set `alertOnEstimated: false`.

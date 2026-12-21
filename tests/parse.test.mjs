@@ -6,7 +6,8 @@ import { parseBlock } from '../scraper/sources/larson.mjs';
 import { parseCard } from '../scraper/sources/basecamp.mjs';
 import { scrub } from '../scraper/sources/westervelt.mjs';
 import { mapProduct } from '../scraper/sources/rayonier.mjs';
-import { mapClub } from '../scraper/sources/weyerhaeuser.mjs';
+import { mapClub, mergeClubs } from '../scraper/sources/weyerhaeuser.mjs';
+import { postedDate, MAX_AGE_DAYS as GON_MAX_AGE } from '../scraper/sources/gon.mjs';
 
 test('per-person price phrasings', () => {
   assert.equal(parsePricing('840 acres / 7 members - dues approx $2K').perPerson, 2000);
@@ -88,4 +89,24 @@ test('personal contact details are scrubbed', () => {
 test('misc mappers', () => {
   const r = mapProduct({ lmsId: '596466', name: 'RLU #596466', county: 'Crenshaw', state: 'Alabama', acres: '511.28', price: '7832.66', startDate: '6/1/2026', endDate: '5/31/2027', computedStatus: 'Available', isBidding: false });
   assert.deepEqual([r.key, r.state, r.acres, r.total, r.status], ['596466', 'Alabama', 511.28, 7832.66, 'available']);
+});
+
+test('Weyerhaeuser: same club in the same county is one listing with both acreages', () => {
+  const loc = { county: 'Greene', stateAbbr: 'AL' };
+  const out = mergeClubs([
+    { productId: 'b', clubName: 'BLACK CREEK HUNTING CLUB', name: 'Lease 2', acres: 267.2, location: loc },
+    { productId: 'a', clubName: 'Black Creek Hunting Club', name: 'Lease 1', acres: 322, location: loc },
+    { productId: 'c', clubName: 'Black Creek Hunting Club', name: 'Lease 3', acres: 100, location: { county: 'Sumter', stateAbbr: 'AL' } },
+  ]);
+  assert.equal(out.length, 2);
+  const m = out.find((x) => x.county === 'Greene');
+  assert.equal(m.key, 'club-a');
+  assert.equal(m.acres, 589);
+  assert.match(m.text, /322 ac\) and .*267 ac\)/);
+});
+
+test('GON: posted date read once; max age is about 45 days', () => {
+  assert.equal(postedDate('Posted 2026-10-01. Posted 2026-10-01. Looking for members'), '2026-10-01');
+  assert.equal(postedDate('no date'), '');
+  assert.ok(GON_MAX_AGE <= 60);
 });

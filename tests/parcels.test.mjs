@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyOwner, parseCityStateZip, zip5, titleCase } from '../scraper/parcels/owners.mjs';
+import { classifyOwner, parseCityStateZip, zip5, titleCase, stateForZip, buildMail, mailState } from '../scraper/parcels/owners.mjs';
 import { encryptJSON, decryptJSON } from '../scraper/parcels/crypto.mjs';
 import { scoreLead, absenteeBand } from '../scraper/parcels/score.mjs';
 import { combineCover, woodsPct } from '../scraper/parcels/habitat.mjs';
@@ -32,7 +32,7 @@ test('excluded owners', () => {
   assert.equal(x('DUKE ENERGY CAROLINAS LLC'), 'utility');
   assert.equal(x('MT PISGAH BAPTIST CHURCH'), 'church/nonprofit');
   assert.equal(x('LOWCOUNTRY LAND TRUST INC'), 'conservation');
-  assert.equal(x('JONES TIMBER CO'), undefined);
+  assert.equal(x('JONES TIMBER CO'), 'timber company'); // Dec 21 audit: timber-tagged businesses are out
 });
 
 test('mailing address parts', () => {
@@ -157,4 +157,53 @@ test('bow lots: score favors woods, then size, then owner on site', () => {
   const b = scoreHome({ acres: 3, woodsAc: 1.2, cover: { pines: 40 }, home: { lives: false, how: 'cleared or built spot on the lot (satellite)' } });
   assert.ok(a.score > b.score);
   assert.ok(a.score <= 100);
+});
+
+test('audit: county governments, school boards, HOAs and timber companies are excluded', () => {
+  const c = (n) => classifyOwner(n);
+  for (const n of ['BARNWELL COUNTY', 'SUMTER COUNTY', 'TWIGGS CO BD OF EDUCATION', 'CITY OF DENMARK', 'COUNTY OF HAMPTON']) assert.equal(c(n).exclude, 'government', n);
+  for (const n of ['OAK HILL HOMEOWNERS ASSOC', 'RIVERBEND POA']) assert.equal(c(n).exclude, 'hoa/poa', n);
+  assert.equal(c('SOUTHERN PINE TIMBER LLC').exclude, 'timber company');
+  assert.equal(c('ACME FORESTRY INC').exclude, 'timber company');
+  // a person surnamed Pine, and businesses that only mention a county or pine, stay in
+  assert.equal(c('PINE JOHN W').exclude, undefined);
+  assert.equal(c('PINE JOHN W').type, 'individual');
+  assert.equal(c('PINE RIDGE FARMS LLC').exclude, undefined);
+  assert.equal(c('COUNTY LINE FARMS LLC').exclude, undefined);
+});
+
+test('audit: ZIP decides the state when the two disagree', () => {
+  assert.equal(stateForZip('29114'), 'SC');
+  assert.equal(stateForZip('31016'), 'GA');
+  assert.equal(stateForZip('27622'), 'NC');
+  assert.equal(stateForZip(''), '');
+  const pick = (a, f) => String((f || []).map((k) => a[k]).find((v) => v) ?? '').trim();
+  const joinF = (a, f) => (f || []).map((k) => a[k]).filter(Boolean).join(' ');
+  const F = { mailStreet: ['a1', 'a2'], mailCity: ['c'], mailState: ['s'], mailZip: ['z'] };
+  // missing state is filled from the ZIP
+  let r = buildMail({ a1: '12 OAK ST', c: 'OLAR', z: '29843' }, F, {}, { pick, joinF });
+  assert.equal(r.mail.state, 'SC');
+  assert.equal(r.mail.addrWarning, undefined);
+  // GA written on the bill but a Raleigh ZIP: flag it, and use NC for out-of-state
+  r = buildMail({ a1: '12 OAK ST', c: 'RALEIGH', s: 'GA', z: '27622' }, F, {}, { pick, joinF });
+  assert.equal(r.mail.stateFromZip, 'NC');
+  assert.equal(mailState(r.mail), 'NC');
+  assert.ok(r.mail.addrWarning);
+  // C/O first line becomes care-of
+  r = buildMail({ a1: 'C/O JANE DOE', a2: 'PO BOX 5', c: 'AIKEN', s: 'SC', z: '29801' }, F, {}, { pick, joinF });
+  assert.equal(r.careOf, 'Jane Doe');
+  assert.equal(r.mail.street, 'PO Box 5');
+  // unreliable ZIPs are blanked, no-mail counties give nothing
+  assert.equal(buildMail({ a1: '1 MAIN', c: 'X', s: 'GA', z: '30286' }, F, { badZip: true }, { pick, joinF }).mail.zip, '');
+  assert.equal(buildMail({ a1: '1 MAIN' }, F, { noMail: true }, { pick, joinF }).mail, null);
+});
+
+test('audit: Hampton ids must look like parcel numbers; Calhoun is scraped, not manual', () => {
+  const h = cfg.counties.find((c) => c.id === 'sc-hampton');
+  const re = new RegExp(h.idPattern);
+  assert.ok(re.test('123-00-00-001'));
+  assert.ok(!re.test('ROW'));
+  assert.ok(!re.test('0'));
+  assert.ok(cfg.counties.some((c) => c.id === 'sc-calhoun'));
+  assert.ok(!(cfg.manualCounties || []).some((c) => /calhoun/i.test(c.name || c.county || c.id || '')));
 });

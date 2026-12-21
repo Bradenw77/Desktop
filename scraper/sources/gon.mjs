@@ -4,7 +4,10 @@ import { findState } from '../lib/normalize.mjs';
 import { scrub } from './westervelt.mjs';
 
 const MAX_NEW_THREADS = 15;
-const MAX_AGE_DAYS = 120;
+export const MAX_AGE_DAYS = 45;
+const POSTED = /^(Posted \d{4}-\d{2}-\d{2}\.\s*)+/;
+// "Posted 2026-11-02. ..." -> "2026-11-02" (the date GON shows for the first post), or ''.
+export const postedDate = (text) => String(text || '').match(/^Posted (\d{4}-\d{2}-\d{2})\./)?.[1] || '';
 
 export async function scrape({ context, source, wanted, known, log }) {
   const page = await context.newPage();
@@ -44,7 +47,7 @@ export async function scrape({ context, source, wanted, known, log }) {
       out.push({
         source: source.id, key, kind: 'club',
         title: t.title, url: t.href, state,
-        text: `${t.date ? `Posted ${t.date.slice(0, 10)}. ` : ''}${scrub(text).slice(0, 550)}`,
+        text: `${t.date ? `Posted ${t.date.slice(0, 10)}. ` : ''}${scrub(text.replace(POSTED, '')).slice(0, 550)}`,
       });
     }
   } finally {

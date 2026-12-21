@@ -54,10 +54,33 @@ export function mapClub(x) {
   };
 }
 
+// One club sometimes holds two Weyerhaeuser leases in the same county, which came through as two cards.
+// Merge them (same club name + county + state) into one listing with both acreages. The key reuses the
+// smallest product id so it matches one of the cards already stored.
+export function mergeClubs(clubs) {
+  const groups = new Map();
+  for (const x of clubs) {
+    const loc = x.location || {};
+    const k = [String(x.clubName || '').trim().toLowerCase(), String(loc.county || '').toLowerCase(), loc.stateAbbr].join('|');
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(x);
+  }
+  return [...groups.values()].map((xs) => {
+    if (xs.length === 1) return mapClub(xs[0]);
+    xs.sort((a, b) => String(a.productId || a.id).localeCompare(String(b.productId || b.id)));
+    const one = mapClub(xs[0]);
+    const acres = xs.map((x) => (x.acres ? Math.round(x.acres) : null));
+    const known = acres.filter(Boolean);
+    one.acres = known.length ? known.reduce((a, b) => a + b, 0) : null;
+    one.text = `Club on ${xs.length} Weyerhaeuser leases in this county: ${xs.map((x, i) => `${x.name || 'lease'}${acres[i] ? ` (${acres[i].toLocaleString('en-US')} ac)` : ''}`).join(' and ')}. Open "Clubs Seeking Members" on the Find A Lease page for contact details.`;
+    return one;
+  });
+}
+
 const titleCase = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
 export async function scrape({ wanted }) {
   const [leases, clubs] = await Promise.all([getJson('/api/Catalog/leases'), getJson('/api/Catalog/clubs')]);
-  const out = [...leases.map(mapLease), ...clubs.map(mapClub)];
+  const out = [...leases.map(mapLease), ...mergeClubs(clubs)];
   return out.filter((l) => wanted.includes(String(l.state || '').toUpperCase()));
 }

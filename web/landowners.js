@@ -236,9 +236,10 @@ function card(l) {
     isNew('land', l.id) ? '<span class="tag new">NEW</span>' : '',
     `<span class="tag owner-type">${esc(l.ownerType)}</span>`,
     ...(l.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`),
-    l.absentee === 'out of state' ? `<span class="tag good">out of state (${esc(l.mail?.state)})</span>` : l.absentee === 'far' ? `<span class="tag good">lives ${l.distanceMi} mi away</span>` : l.absentee === 'local' ? '<span class="tag">lives nearby</span>' : '',
+    l.absentee === 'out of state' ? `<span class="tag good">out of state (${esc(l.mail?.stateFromZip || l.mail?.state)})</span>` : l.absentee === 'far' ? `<span class="tag good">lives ${l.distanceMi} mi away</span>` : l.absentee === 'local' ? '<span class="tag">lives nearby</span>' : '',
     l.access?.type === 'road' ? `<span class="tag good">road${l.access.roads[0] ? `: ${esc(l.access.roads[0])}` : ' frontage'}</span>` : l.access?.type === 'track' ? '<span class="tag">private road/trail only</span>' : l.access?.type === 'none' ? '<span class="tag warn">no road: may be landlocked</span>' : '',
     bldgTag(l.buildings),
+    l.mail?.addrWarning ? `<span class="tag warn" title="${esc(l.mail.addrWarning)}">check address</span>` : '',
     l.streams?.names?.length ? `<span class="tag good">${esc(l.streams.names.slice(0, 2).join(', '))}</span>` : l.streams ? '<span class="tag good">stream</span>' : '',
   ].join('');
   const near = l._d != null ? ` · ${Math.round(l._d)} mi from ${esc(nearPt[2].split(',')[0])}` : l.town ? ` · near ${esc(l.town.name)}${l.town.mi >= 2 ? ` (${l.town.mi} mi)` : ''}` : '';
@@ -250,7 +251,7 @@ function card(l) {
     <div class="meta">${where}${s !== 'new' ? ` · <span class="status-pill s-${s}">${esc(statusLabel[s])}</span>` : ''}${track.items[l.id]?.checkBack ? ` · <span class="status-pill ${isDue(l.id) ? 's-interested' : 's-leased'}">${isDue(l.id) ? 'Check back now' : `Check back ${esc(fmtDay(track.items[l.id].checkBack))}`}</span>` : ''}</div>
     ${coverBar(l.cover)}
     <div class="tags">${tags}</div>
-    ${l.mail ? `<div class="addr">${esc(mailBlock(l))}</div>` : '<div class="addr muted">No mailing address in this county\'s data: tap County record, search the parcel number, and copy the owner\'s mailing address.</div>'}
+    ${l.mail ? `<div class="addr">${esc(mailBlock(l))}</div>` : `<div class="addr muted">No mailing address in this county's data: tap Tax record, search parcel ${esc(l.parcels.map((p) => p.id).join(', '))}, and copy the owner's mailing address.</div>`}
     ${t?.notes ? `<div class="note">${esc(t.notes)}</div>` : ''}
     <div class="btns">
       <button data-land="map" class="primary">Property lines</button>
