@@ -65,14 +65,19 @@
           <button id="copyBtn">Copy as text</button>
         </div>
       </div>
-      <p id="syncWarn" class="warn-box" hidden>⚠ Your saves are only stored in <b>this browser</b>. Opening the link somewhere else (like inside another app, or a home-screen icon) shows an empty list, and the phone can clear them. Turn on the backup below once and they'll follow you everywhere.</p>
+      <p id="syncWarn" class="warn-box" hidden><span id="syncWarnText">⚠ Your saves are only stored in <b>this browser</b>. Turn on the backup below and they'll load in any browser you open the site in.</span></p>
       <div class="filters" id="syncCard">
         <h2 style="margin-top:4px">Back up your saves to GitHub</h2>
         <p class="small">Every save, note, letter draft and "Your info" gets copied to your GitHub repo a few seconds after you make it, locked with your Landowners passphrase. If this browser is cleared, or you open the site on another phone, they come back automatically.</p>
         <p id="syncStatus" class="small muted"></p>
         <div id="syncSetup">
           <p class="small">One-time setup on each phone: on GitHub, make a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>. Set <b>Repository access</b> to only <b>Bradenw77/Desktop</b>, set <b>Contents</b> to <b>Read and write</b>, generate it, and paste it here. It stays on this phone.</p>
-          <div class="row wrap"><input id="syncToken" type="password" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:180px"><button type="button" id="syncSave" class="primary">Turn on backup</button></div>
+          <form id="syncForm" class="row wrap" action="#" autocomplete="on">
+            <input type="text" name="username" autocomplete="username" value="Lease Scout backup" readonly hidden>
+            <input id="syncToken" name="password" type="password" placeholder="github_pat_…" autocomplete="current-password" style="flex:1;min-width:180px">
+            <button type="submit" id="syncSave" class="primary">Turn on backup</button>
+          </form>
+          <p class="small muted">When your phone offers to save the password, say yes. Next time, tap the box and pick it from autofill.</p>
         </div>
         <div id="syncOn" class="row wrap" hidden><button type="button" id="syncNow">Back up now</button><button type="button" id="syncForget">Stop backing up on this phone</button></div>
       </div>

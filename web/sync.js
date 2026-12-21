@@ -127,16 +127,18 @@ function paint() {
   // Saves only live in this browser until backup is on: say so plainly at the top of the Saved tab.
   const warn = document.getElementById('syncWarn');
   if (warn) warn.hidden = !!token();
+  const wt = document.getElementById('syncWarnText');
+  if (wt && m.pulledAt) wt.textContent = '✓ Your saves loaded from your backup. To also back up new saves made in this browser, turn backup on below (autofill can fill in the token).';
   const form = document.getElementById('syncSetup');
   if (form) form.hidden = !!token();
   const on = document.getElementById('syncOn');
   if (on) on.hidden = !token();
 }
-document.getElementById('syncSave')?.addEventListener('click', async () => {
+document.getElementById('syncForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
   const v = document.getElementById('syncToken').value.trim();
   if (!v) return;
   localStorage.setItem(TOKEN_KEY, v);
-  document.getElementById('syncToken').value = '';
   paint();
   try { await push(); } catch { /* shown in status */ }
 });
