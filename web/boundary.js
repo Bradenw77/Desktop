@@ -19,13 +19,26 @@ function loadLeaflet() {
   });
 }
 
+// South Carolina's own statewide aerial survey (SC Revenue & Fiscal Affairs Office, flown winter 2023, about
+// 6-inch detail). Leaf-off, so hardwoods show gray-brown and pines stay green. Public tiles hosted by Esri.
+const SC_2023 = 'https://tiles.arcgis.com/tiles/RvqSyw3diI7dTKo5/arcgis/rest/services/SC_2023_RGB/MapServer/tile/{z}/{y}/{x}';
+let base = null;
 function initMap() {
-  const sat = L.tileLayer(`${USGS}/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, maxNativeZoom: 16, attribution: 'USGS National Map' });
-  const topo = L.tileLayer(`${USGS}/USGSTopo/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, maxNativeZoom: 16, attribution: 'USGS National Map' });
-  map = L.map('mapBox', { layers: [sat], zoomControl: true, attributionControl: true });
-  L.control.layers({ Satellite: sat, Topo: topo }, null, { position: 'topright' }).addTo(map);
+  base = {
+    'SC 2023 winter (sharpest)': L.tileLayer(SC_2023, { maxZoom: 20, maxNativeZoom: 19, attribution: 'SC RFA statewide imagery 2023' }),
+    'Satellite (USGS, summer)': L.tileLayer(`${USGS}/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, maxNativeZoom: 16, attribution: 'USGS National Map' }),
+    Topo: L.tileLayer(`${USGS}/USGSTopo/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, maxNativeZoom: 16, attribution: 'USGS National Map' }),
+  };
+  map = L.map('mapBox', { layers: [base['Satellite (USGS, summer)']], zoomControl: true, attributionControl: true });
+  L.control.layers(base, null, { position: 'topright' }).addTo(map);
   L.control.scale({ imperial: true, metric: false }).addTo(map);
   group = L.layerGroup().addTo(map);
+}
+// SC land opens on the state's 2023 imagery; Georgia stays on USGS (the SC layer is blank outside SC).
+function pickBase(state) {
+  const want = base[state === 'SC' ? 'SC 2023 winter (sharpest)' : 'Satellite (USGS, summer)'];
+  for (const layer of Object.values(base)) if (layer !== want && map.hasLayer(layer)) map.removeLayer(layer);
+  if (!map.hasLayer(want)) map.addLayer(want);
 }
 
 // ArcGIS rings -> Leaflet lat/lon rings (the SVG even-odd fill handles holes and multi-part parcels).
@@ -109,6 +122,7 @@ export async function openBoundary(l) {
     if (!map) initMap();
   } catch (e) { $('#mapMsg').textContent = `Couldn't load the map (${e.message}).`; return; }
   if (me) { me.remove(); me = null; }
+  pickBase(l.state);
   group.clearLayers();
   map.invalidateSize();
   const pts = l.parcels.filter((p) => p.lat != null).map((p) => [p.lat, p.lon]);
