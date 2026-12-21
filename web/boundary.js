@@ -167,3 +167,32 @@ $('#mapMe').onclick = () => {
   }, () => { $('#mapMe').disabled = false; $('#mapMsg').textContent = 'Location not available (check location permission).'; }, { enableHighAccuracy: true, timeout: 15000 });
 };
 $('#mapClose').onclick = () => $('#mapDialog').close();
+
+// ---------- printable parcel map (back of the letter) ----------
+// A USGS satellite snapshot with the owner's parcels outlined, as HTML for the print page.
+const merc = ([lat, lon]) => [lon * 20037508.34 / 180, Math.log(Math.tan(((90 + lat) * Math.PI) / 360)) * 6378137];
+export async function parcelMapHtml(l, { w = 900, h = 600 } = {}) {
+  layersP ??= fetch('data/parcel-layers.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const url = (await layersP)[l.countyId]?.url;
+  let shapes = [];
+  if (url) { try { shapes = [...(await ownerParcels(url, l.parcels)).values()].flat(); } catch { /* pins only */ } }
+  const pins = l.parcels.filter((p) => p.lat != null).map((p) => [p.lat, p.lon]);
+  const pts = shapes.length ? shapes.flat() : pins;
+  if (!pts.length) return '';
+  const xy = pts.map(merc);
+  let [x0, y0, x1, y1] = [Math.min(...xy.map((p) => p[0])), Math.min(...xy.map((p) => p[1])), Math.max(...xy.map((p) => p[0])), Math.max(...xy.map((p) => p[1]))];
+  const pad = Math.max(x1 - x0, y1 - y0) * 0.25 + 250; // meters
+  x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  // Match the picture's shape so nothing stretches.
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  let bw = x1 - x0, bh = y1 - y0;
+  if (bw / bh > w / h) bh = bw * h / w; else bw = bh * w / h;
+  x0 = cx - bw / 2; x1 = cx + bw / 2; y0 = cy - bh / 2; y1 = cy + bh / 2;
+  const px = ([lat, lon]) => { const [x, y] = merc([lat, lon]); return [((x - x0) / bw * w).toFixed(1), ((y1 - y) / bh * h).toFixed(1)]; };
+  const img = `${USGS}/USGSImageryOnly/MapServer/export?bbox=${x0},${y0},${x1},${y1}&bboxSR=3857&imageSR=3857&size=${w},${h}&format=jpg&f=image`;
+  const paths = shapes.map((r) => `<path d="M${r.map(px).map((p) => p.join(',')).join('L')}Z"/>`).join('');
+  const dots = shapes.length ? '' : pins.map((p) => { const [x, y] = px(p); return `<circle cx="${x}" cy="${y}" r="14"/>`; }).join('');
+  const miles = (bw / 1609.34 * Math.cos((cy / 6378137) ? Math.atan(Math.sinh(cy / 6378137)) : 0)).toFixed(1);
+  return `<figure class="pmap"><div class="pmap-box" style="aspect-ratio:${w}/${h}"><img src="${esc(img)}" alt=""><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${paths}${dots}</svg></div>
+    <figcaption>Your land we're asking about, outlined in yellow (from the ${esc(l.county)} County tax map${l.parcels.length > 1 ? `, ${l.parcels.length} parcels` : ''}, about ${esc(l.acres)} acres). North is up; the picture is about ${miles} miles across.</figcaption></figure>`;
+}

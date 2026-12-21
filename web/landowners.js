@@ -1,6 +1,6 @@
 // Landowners tab: decrypts data/leads.enc.json in the browser, ranks private landowners,
 // drafts letters and tracks outreach. Everything you enter stays in this phone's localStorage.
-import { openBoundary } from './boundary.js';
+import { openBoundary, parcelMapHtml } from './boundary.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -249,36 +249,115 @@ function renderAbout() {
 }
 
 // ---------- letters ----------
-const LETTERS = [['lease', 'Lease hunting rights'], ['permission', 'Ask permission'], ['call', 'Phone script']];
+// Written to read like a personal note, not a mailer: the owner's name, your own story, a plain ask,
+// the owner's worries answered (liability first: SC's recreational-use law only protects owners who
+// don't charge), an easy no, a neighbor referral, and a reply card plus a map of their land on the back.
+const LETTERS = [['lease', 'Lease the hunting'], ['permission', 'Ask permission'], ['call', 'Phone script']];
 let letterFor = null, letterKind = 'lease';
+export const DEFAULT_STORY = 'When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along. That’s where I learned to hunt, and those trips still mean a lot to both of us. Ever since, I’ve hoped to find a place like that of our own.';
 
-function salutation(l) {
-  if (l.ownerType === 'business') return `Dear ${l.owner} owners and managers,`;
-  if (l.ownerType === 'trust') return 'Dear Trustee,';
-  if (l.ownerType === 'estate') return `Dear ${l.owner.replace(/\s+(Estate|Etal|Et Al|Heirs).*$/i, '')} family,`;
-  return 'Dear Landowner,';
+const SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
+const cap = (s) => s.replace(/\b([a-z])/g, (c) => c.toUpperCase());
+const given = (ts) => ts.filter((t) => !SUFFIX.test(t)).map((t) => (t.length === 1 ? `${t}.` : t));
+/** Tax rolls list "Last First Middle [& Second]". Turn it into the name a person goes by. */
+export function personName(raw) {
+  const [a, b] = String(raw).replace(/\s+(Et\s?Al|Etal|Etux|Life\s+Est(ate)?\b.*|\(?Estate\)?.*|Heirs.*|Rem\b.*)$/i, '').split(/\s*&\s*|\s+And\s+/);
+  const t = a.trim().split(/\s+/);
+  if (t.length < 2) return null;
+  const last = t[0], firsts = given(t.slice(1));
+  const first = firsts[0]?.length > 2 ? firsts[0] : firsts.join(' ');
+  if (!first) return null;
+  const second = b?.trim().split(/\s+/) || [];
+  if (second.length === 1 && second[0].length > 1) return { last, text: `${first} and ${second[0]} ${last}` };
+  if (second.length > 1) return { last, text: `${first} ${last}`, family: true };
+  return { last, text: `${first} ${last}` };
 }
 
-function letterText(l, kind) {
+const bizName = (o) => o.replace(/\s+(Et\s?Al|Etal)\b.*$/i, '').replace(/\bINC\b/, 'Inc').replace(/\bSc\b/, 'SC');
+function salutation(l) {
+  const co = l.careOf?.replace(/^c\/o\s+/i, '').trim();
+  // Family partnerships and family trusts: "Ginn Edward R. III Fam Part LP", "Jones Family Living Trust".
+  const fam = l.owner.match(/^(?:The\s+)?(.+?)\s+Fam(?:ily)?\b/i);
+  if (fam && /^[A-Za-z.' ]+$/.test(fam[1]) && (l.ownerType === 'business' || l.ownerType === 'trust')) {
+    const words = fam[1].replace(/\./g, '').trim().split(/\s+/);
+    // One word is a surname; several only when it reads Last First [Initial] [Jr/III], so "Julian N Brooks" is left alone.
+    const lastFirst = words.length > 1 && /^([A-Z]|jr|sr|ii|iii|iv)$/i.test(words[words.length - 1]);
+    const n = lastFirst ? personName(words.join(' ')) : null;
+    if (n) return `Dear ${n.text} and family,`;
+    if (words.length === 1) return `Dear ${cap(words[0].toLowerCase())} family,`;
+  }
+  if (l.ownerType === 'business') {
+    if (co && /^[A-Z][a-z]+( [A-Z]\.?)? [A-Z][a-z]+$/.test(co)) return `Dear ${co.replace(/ [A-Z]\.? /, ' ')},`;
+    return `Dear owners of ${bizName(l.owner)},`;
+  }
+  if (l.ownerType === 'trust') {
+    // "Moseley Peggy A Trustee", "Wilt Andrea H & Glenn T. Trustees": last-name-first, ending in Trustee(s).
+    const m = l.owner.match(/^(.+?)\s*-?\s*Trustees?(\s+For)?$/i);
+    const n = m && !/^the\b/i.test(m[1]) ? personName(m[1].replace(/\./g, '')) : null;
+    return n ? `Dear ${n.text},` : 'Dear Trustee,';
+  }
+  const n = personName(l.owner);
+  if (!n) return 'Dear Landowner,';
+  if (l.ownerType === 'estate') return /estate|heirs/i.test(l.owner) && !/life est/i.test(l.owner) ? `Dear ${n.last} family,` : `Dear ${n.text} and family,`;
+  return `Dear ${n.text}${n.family ? ' and family' : ''},`;
+}
+
+// "your land along Little Salkehatchie River, off Salkehatchie Road near Ehrhardt": named roads only.
+const ABBR = { Rd: 'Road', St: 'Street', Hwy: 'Highway', Ave: 'Avenue', Ln: 'Lane', Dr: 'Drive', Pl: 'Place', Ct: 'Court', Cir: 'Circle', Spr: 'Springs', Br: 'Branch', Exd: 'Extension', Ext: 'Extension', Blvd: 'Boulevard', Trl: 'Trail', Pkwy: 'Parkway' };
+function placeLine(l) {
+  const road = (l.access?.roads || []).find((r) => !/\d/.test(r) && !/^(state|county|co|o c|us|sc|ga)\b/i.test(r) && r.split(' ').length >= 2);
+  const nice = road?.replace(/\b(N|S|E|W)\b /, (d) => ({ 'N ': 'North ', 'S ': 'South ', 'E ': 'East ', 'W ': 'West ' }[d])).split(' ').map((w) => ABBR[w.replace('.', '')] || w).join(' ');
+  const creek = l.streams?.names?.[0];
+  return `your land${creek ? ` along ${creek}` : ''}${nice ? `${creek ? ',' : ''} off ${nice}` : ''}${l.town?.name ? ` near ${l.town.name}` : ''}`;
+}
+const sizeLine = (l) => `It’s about ${Math.round(l.acres)} acres in ${l.county} County, and there’s a map of it on the back so you know exactly which land I mean.`;
+
+function letterText(l, kind, opts = {}) {
   const me = track.me || {};
   const name = me.name || '[Your name]';
-  const dad = me.dad || '[your father’s name]';
-  const town = me.town || '[your town]';
-  const contact = [me.phone || '[phone]', me.email].filter(Boolean).join(' · ');
+  const dad = me.dad || '[your dad’s name]';
+  const story = (me.story || DEFAULT_STORY).trim();
+  const phone = me.phone || '[your phone]';
+  const reach = `call or text me at ${phone}${me.email ? `, or email ${me.email}` : ''}`;
   const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-  const parcels = l.parcels.map((p) => p.id).join(', ');
-  const habitat = l.streams?.names?.length ? ` along ${l.streams.names[0]}` : '';
-  const head = `${me.name ? `${me.name}\n` : ''}${me.addr ? `${me.addr}\n` : ''}${contact}\n\n${date}\n\n${mailBlock(l) || l.owner}\n\nRe: Your land in ${l.county} County, ${l.state === 'SC' ? 'South Carolina' : 'Georgia'} (tax parcel ${parcels}, about ${l.acres} acres)\n\n${salutation(l)}\n\n`;
-  const biz = l.ownerType === 'business'
-    ? 'A hunting lease is steady income from land that is otherwise just carrying costs, and it fits fine alongside timber or farm operations. '
-    : '';
+  const far = l.absentee === 'far' || l.absentee === 'out of state';
+  const farm = (l.tags || []).includes('farm') || ((l.cover?.crops || 0) + (l.cover?.['pasture/hay'] || 0) >= 20);
+  const creek = l.streams?.names?.[0];
+  const sign = `${name} and ${dad}`;
   if (kind === 'call') {
-    return `PHONE SCRIPT — ${l.owner} (${l.county} Co., ${l.acres} ac)\n\n"Hi, ${l.ownerType === 'individual' && l.owner.split(' ').length > 1 ? `is this ${l.owner.split(' ')[1]} ${l.owner.split(' ')[0]}` : `may I speak with whoever handles the land for ${l.owner}`}? My name is ${name}. I'm calling about your land in ${l.county} County${habitat}, about ${l.acres} acres off ${'[road]'}.\n\nMy dad and I are looking for one place the two of us can deer hunt, and I wanted to ask if you'd ever consider leasing the hunting rights. It'd just be the two of us: no club, no dogs. We'd carry liability insurance naming you, pay up front, and keep an eye on the place for you.\n\nIs that something you'd be open to talking about?"\n\nIf yes → ask: Is it leased now? Any rules (gates, timber cutting, seasons)? What would you want per year? Could we walk it?\nIf no → "I understand, thank you for your time. If anything changes, I'd love to hear from you." Leave your number.\n\nNotes:\n`;
+    const n = l.ownerType === 'individual' ? personName(l.owner)?.text : null;
+    return `PHONE SCRIPT · ${l.owner} (${l.county} Co., ${l.acres} ac)\n\n"Hi, ${n ? `is this ${n}` : `may I speak with whoever looks after the land for ${l.owner}`}? My name is ${name}. ${l.status === 'mailed' ? 'I sent you a letter a couple of weeks ago about ' : 'I’m calling about '}your land in ${l.county} County, about ${Math.round(l.acres)} acres.\n\n${story}\n\nMy dad and I are looking for one place the two of us can hunt for years, and I wanted to ask if you'd ever consider leasing us the hunting rights. Just the two of us, insured with you named on the policy, and we'd go by your rules.\n\nWould you be open to talking about it?"\n\nIf yes → Is it leased now? Any rules (gates, timber, seasons)? What would you want per year? Could we meet you there and walk it?\nIf it's leased or no → "I understand, thank you. Do you know any neighbors who might be open to it?" Leave your number.\n\nNotes:\n`;
   }
+  const close = `If it’s already leased, or your family hunts it, I completely understand, and thank you for reading this far. And if you know a neighbor who might be open to it, I’d be grateful for the name.\n\n${opts.card === false ? `The easiest way to reach me is to ${reach}.` : `There’s a reply card and a stamped envelope in here if that’s easiest, or you can ${reach}.`}\n\nThank you for your time,\n\n\n${sign}\n`;
+  const extras = [
+    far ? 'Since you live a ways from the property, we’d be glad to be your eyes on it and let you know about trespassers, dumping, downed fence or storm damage.' : 'We’d also keep an eye on the place and let you know about trespassers, dumping, downed fence or storm damage.',
+    farm ? 'We’d work around your farming completely: no driving on planted fields, gates left the way we find them, and nothing that gets in the way of your crops or cattle.' : '',
+    l.ownerType === 'estate' ? 'I know family land often carries a lot of history, and we’d treat it that way.' : '',
+  ].filter(Boolean).join(' ');
+  const opener = `${date}\n\n${salutation(l)}\n\nMy name is ${name}. ${story}\n\n`;
   if (kind === 'permission') {
-    return `${head}My name is ${name}, and my father ${dad} and I are hunters from ${town}. We noticed your property in ${l.county} County${habitat} and wanted to ask, respectfully, whether you would consider letting the two of us hunt it.\n\nWe'd be just two people, on foot, quiet and careful. We will follow any rules you set, sign a liability release, keep gates closed, pack out everything we bring in, and let you know about trespassers, dumping or storm damage we see. We'd also gladly help with chores like clearing roads, hanging posted signs or fixing fence.\n\nIf you already hunt it or have it leased, I completely understand, and thank you for reading this. If you'd be open to talking, I'd be grateful for a call or a text.\n\n${contact}\n\nThank you,\n\n${name} and ${dad}\n`;
+    return `${opener}I’m writing to ask, respectfully, whether you’d consider letting my dad and me hunt ${placeLine(l)}. ${sizeLine(l)}\n\nIt would be just the two of us, on foot and quiet. We’d sign a liability release, follow any rules you set, keep gates closed and pack out everything we bring in. ${extras} We’d gladly help with chores too, like clearing roads, hanging posted signs or fixing fence.\n\n${close}`;
   }
-  return `${head}My name is ${name}. My father ${dad} and I are lifelong hunters from ${town}, and we are looking for one piece of land the two of us can hunt and help look after for years. Your ${l.acres}-acre property in ${l.county} County${habitat} caught our attention, and I'm writing to ask whether you would consider leasing the hunting rights to us.\n\nWhat we have in mind:\n\n  •  Just the two of us: no club, no crowds, no dogs, and guests only with your OK.\n  •  A yearly lease payment, paid up front, at a price that works for you.\n  •  A simple written lease, plus a hunting-lease liability insurance policy that names you as additional insured, so you carry no risk.\n  •  Your rules on gates, roads, timber work and seasons, and the land left cleaner than we found it.\n  •  Another set of eyes on the property: we'll report trespassing, poaching, dumping, downed fences or storm damage.\n\n${biz}If it's already leased, or you hunt it yourself, I completely understand, and thank you for reading. If you might be open to it, I'd welcome a short phone call or the chance to meet you at the property.\n\n${contact}\n\nThank you for your time,\n\n${name} and ${dad}\n`;
+  const biz = l.ownerType === 'business'
+    ? 'A hunting lease is steady income that fits fine alongside timber or farm work, and we’d work around any cutting or management schedule you have. '
+    : '';
+  return `${opener}I’m writing to ask whether you’d ever consider leasing my dad and me the hunting rights on ${placeLine(l)}. ${sizeLine(l)}\n\nIt would be just the two of us: no club and no crowds. We’d pay up front each year at a fair rate for the area, sign your lease or a simple one we bring, and carry hunting-lease liability insurance that names you, so you’re not taking on any risk. Your rules go: when we come, where we drive and what we take. ${biz}${extras}\n\n${close}`;
+}
+
+// The back page: a map of their land and a reply card to tear off and mail back.
+function replyCard(l) {
+  const me = track.me || {};
+  return `<div class="reply-card">
+    <p class="rc-head">✂ · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·</p>
+    <p><b>Reply to ${esc(me.name || '[Your name]')}</b> about your land in ${esc(l.county)} County</p>
+    <p>☐ Give me a call, I might be open to it</p>
+    <p>☐ It's already leased, or we hunt it ourselves</p>
+    <p>☐ Not interested, thanks</p>
+    <p>☐ Try my neighbor: ________________________________</p>
+    <p>Your name: ______________________ Phone: ______________________</p>
+    <p>Best time to call: ______________________</p>
+    <p class="small">Mail back in the stamped envelope${me.addr ? ` to ${esc(me.addr.replace(/\n/g, ', '))}` : ''}, or call or text ${esc(me.phone || '[your phone]')}.</p>
+  </div>`;
 }
 
 function openLetter(id) {
@@ -288,16 +367,21 @@ function openLetter(id) {
   $('#letterTitle').textContent = `Letter to ${letterFor.owner}`;
   const draw = () => {
     chips($('#letterKind'), LETTERS, letterKind, (v) => { letterKind = v; draw(); });
-    $('#letterText').value = track.items[id]?.letter?.[letterKind] || letterText(letterFor, letterKind);
+    $('#letterText').value = track.items[id]?.letters?.[letterKind] || letterText(letterFor, letterKind);
   };
   draw();
   $('#letterDialog').showModal();
 }
 
-function printLetters(texts) {
+// Print letters; with leads, each letter gets a back page with a map of their land and a reply card.
+async function printLetters(texts, ls = []) {
   let area = $('#printArea');
   if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
-  area.innerHTML = texts.map((t) => `<div class="letter">${esc(t)}</div>`).join('');
+  if (ls.length) toast('Getting the property maps…');
+  const backs = await Promise.all(ls.map((l) => parcelMapHtml(l).catch(() => '')));
+  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(t)}</div>${ls[i] ? `<div class="letter back">${backs[i]}${replyCard(ls[i])}</div>` : ''}`).join('')
+    + (ls.length > 1 ? `<div class="letter env"><b>Envelope addresses</b> (address these by hand)\n\n${ls.map((l) => esc(mailBlock(l) || l.owner)).join('\n\n')}</div>` : '');
+  await Promise.all([...area.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((ok) => { img.onload = img.onerror = ok; setTimeout(ok, 15000); }))));
   window.print();
 }
 
@@ -374,11 +458,12 @@ $('#landList').addEventListener('click', (e) => {
 });
 $('#letterCopy').onclick = () => navigator.clipboard.writeText($('#letterText').value).then(() => toast('Copied'), () => toast('Copy failed'));
 $('#letterShare').onclick = () => { if (navigator.share) navigator.share({ title: $('#letterTitle').textContent, text: $('#letterText').value }).catch(() => {}); else toast('Sharing not supported here'); };
-$('#letterPrint').onclick = () => printLetters([$('#letterText').value]);
+$('#letterPrint').onclick = () => printLetters([$('#letterText').value], letterKind === 'call' ? [] : [letterFor]);
+$('#letterReset').onclick = () => { const it = track.items[letterFor.id]; if (it?.letters) { delete it.letters[letterKind]; saveTrack(); } $('#letterText').value = letterText(letterFor, letterKind); toast('Back to the standard letter'); };
 $('#letterText').oninput = () => {
   if (!letterFor) return;
   const cur = track.items[letterFor.id] || { id: letterFor.id, status: 'new', log: [] };
-  track.items[letterFor.id] = { ...cur, letter: { ...(cur.letter || {}), [letterKind]: $('#letterText').value } };
+  track.items[letterFor.id] = { ...cur, letters: { ...(cur.letters || {}), [letterKind]: $('#letterText').value } };
   saveTrack();
 };
 $('#letterDialog').addEventListener('close', () => {
@@ -388,10 +473,10 @@ $('#letterDialog').addEventListener('close', () => {
   else if (st(letterFor.id) === 'new' && letterKind !== 'call') { setStatus(letterFor.id, 'queued'); toast('Added to letter queue'); }
   render();
 });
-$('#queueBtn').onclick = () => {
+$('#queueBtn').onclick = async () => {
   const q = Object.values(track.items).filter((i) => i.status === 'queued').map((i) => leads.find((l) => l.id === i.id)).filter(Boolean);
   if (!q.length) { toast('Tap "Letter" on a landowner to queue it'); return; }
-  printLetters(q.map((l) => track.items[l.id]?.letter?.lease || letterText(l, 'lease')));
+  await printLetters(q.map((l) => track.items[l.id]?.letters?.lease || letterText(l, 'lease')), q);
   setTimeout(() => {
     if (confirm(`Mark ${q.length} queued letter${q.length > 1 ? 's' : ''} as mailed?`)) { q.forEach((l) => setStatus(l.id, 'mailed')); render(); }
   }, 600);
@@ -399,11 +484,12 @@ $('#queueBtn').onclick = () => {
 $('#meBtn').onclick = () => {
   const me = track.me || {};
   for (const k of ['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr']) $(`#me${k}`).value = me[k.toLowerCase()] || '';
+  $('#meStory').value = me.story || DEFAULT_STORY;
   $('#meDialog').showModal();
 };
 $('#meDialog').addEventListener('close', () => {
   if ($('#meDialog').returnValue !== 'save') return;
-  track.me = Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()]));
+  track.me = Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Story'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()]));
   saveTrack(); toast('Saved');
 });
 $('#landNoteDialog').addEventListener('close', () => {
@@ -422,7 +508,8 @@ export function mailCsv() {
   const q = Object.values(track.items).filter((i) => i.status === 'queued').map((i) => leads?.find((l) => l.id === i.id)).filter((l) => l && l.mail);
   const head = ['name', 'address_line1', 'address_line2', 'city', 'state', 'zip', 'county', 'parcel', 'acres', 'letter'];
   const rows = q.map((l) => {
-    const text = track.items[l.id]?.letter?.lease || letterText(l, 'lease');
+    // No reply card goes in a mailed-for-you letter, so that sentence is swapped for a plain one.
+    const text = (track.items[l.id]?.letters?.lease || letterText(l, 'lease', { card: false })).replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ');
     // Services print their own address block and date, so start the body at the greeting.
     const body = text.slice(Math.max(0, text.indexOf(salutation(l))));
     return [l.owner, l.careOf ? `c/o ${l.careOf}` : l.mail.street, l.careOf ? l.mail.street : '', l.mail.city, l.mail.state, l.mail.zip, l.county, l.parcels.map((p) => p.id).join(' '), l.acres, body];
