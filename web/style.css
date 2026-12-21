@@ -272,3 +272,7 @@ button.like.on { background: #fde7ec; color: #b0003a; border-color: #f4b3c2; fon
 .si-body .btns { flex-wrap: wrap; }
 .si-body .btns > * { flex: 1 1 28%; }
 .si-body .cover-key { flex-wrap: wrap; }
+.taxsale summary { cursor: pointer; }
+.taxsale h4 { margin: 12px 0 4px; }
+.taxsale ul { margin: 4px 0; padding-left: 18px; }
+.taxsale li { margin: 4px 0; }
