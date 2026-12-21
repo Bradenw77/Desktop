@@ -34,7 +34,8 @@ export function classifyOwner(rawName) {
   if (/\bTIMBER|FOREST(RY|S)?\b|\bPINE\b/.test(name)) tags.push('timber');
   if (/\b(HEIRS|ET AL|ETAL)\b/.test(name)) tags.push('several owners');
   // Timber companies are excluded; a family whose name has "Pine" in it, or a business named only for pines, is not.
-  if (BUSINESS.test(name) && /\bTIMBER|\bFOREST(RY|S)?\b/.test(name)) return { type: 'timber company', exclude: 'timber company', tags };
+  const own = name.replace(/\s*(%|\bC\s*\/\s*O\b).*$/, ''); // the owner, not who manages it
+  if (BUSINESS.test(own) && /\bTIMBER|\bFOREST(RY|S)?\b/.test(own)) return { type: 'timber company', exclude: 'timber company', tags };
   if (BUSINESS.test(name)) return { type: 'business', tags };
   if (TRUST.test(name)) return { type: 'trust', tags };
   if (ESTATE.test(name)) return { type: 'estate', tags };

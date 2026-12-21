@@ -207,3 +207,8 @@ test('audit: Hampton ids must look like parcel numbers; Calhoun is scraped, not 
   assert.ok(cfg.counties.some((c) => c.id === 'sc-calhoun'));
   assert.ok(!(cfg.manualCounties || []).some((c) => /calhoun/i.test(c.name || c.county || c.id || '')));
 });
+
+test('audit: owners whose land a forestry firm manages (care of) are kept', () => {
+  assert.equal(classifyOwner('SMITH FAMILY LLC %MILLIKEN FORESTRY').exclude, undefined);
+  assert.equal(classifyOwner('SMITH FAMILY LLC C/O ACME FORESTRY').exclude, undefined);
+});
