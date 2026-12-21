@@ -32,8 +32,21 @@ let nearPt = null; // [lat, lon, name] of the town typed in 'Near a town'
 let meta = null;
 let shown = PAGE;
 const ui = Object.assign({ bldg: 'any', state: 'ALL', county: 'ALL', size: '100-400', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
-// Leads are 100-400 acre pieces now; older saved size choices outside that reset to it.
-if (!['100-400', '200-400', '100-200'].includes(ui.size)) ui.size = '100-400';
+// Filters you set yourself: acres min/max, and a min/max for each kind of land cover in % or acres.
+// Older saved choices (fixed menus and chips) carry over into the new boxes.
+if (!ui.cov) {
+  const cov = {};
+  const set = (k, lim, v) => { cov[k] = { ...(cov[k] || {}), [lim]: v }; };
+  if (ui.pines < 100) set('pines', 'max', ui.pines);
+  if (ui.ag < 100) set('fields', 'max', ui.ag);
+  for (const w of ui.want || []) set(w, 'min', { hard: 20, fields: 5, cut: 10 }[w]);
+  if (ui.woods) set('woods', 'min', 50);
+  ui.cov = cov; ui.unit = 'pct';
+  if (ui.absentee) ui.ownerMi = 60;
+  const [lo, hi] = String(ui.size || '100-400').split('-').map(Number);
+  ui.acMin = lo || ''; ui.acMax = hi || '';
+  for (const k of ['pines', 'ag', 'want', 'woods', 'absentee', 'size']) delete ui[k];
+}
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {}, me: {} }; } catch { return { items: {}, me: {} }; } })();
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
 const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); window.dispatchEvent(new Event('store:change')); };
@@ -119,7 +132,17 @@ const mix = (c) => {
   const g = (k) => c[k] || 0;
   return { pines: g('pines'), hard: g('hardwoods') + g('mixed woods') + g('wooded swamp'), fields: g('crops') + g('pasture/hay'), cut: g('shrub/cutover') + g('grass') };
 };
-const WANTS = [['hard', 'Hardwoods/bottoms 20%+', (m) => m.hard >= 20], ['fields', 'Some ag fields/plots', (m) => m.fields >= 5], ['cut', 'Clear-cuts 10%+', (m) => m.cut >= 10]];
+// The land-cover rows in the filter: [key, label]. Values come from NLCD (USGS land cover, 30 m).
+const COVS = [['woods', 'All woods'], ['hard', 'Hardwoods & bottoms'], ['pines', 'Pines'], ['fields', 'Ag fields & pasture'], ['cut', 'Clear-cut & young growth'], ['water', 'Water & marsh']];
+const covPct = (l, k) => {
+  const c = l.cover; if (!c) return null;
+  const m = mix(c);
+  if (k === 'woods') return l.woods ?? (m.pines + m.hard);
+  if (k === 'water') return (c.water || 0) + (c.marsh || 0);
+  return m[k];
+};
+const covVal = (l, k) => { const p = covPct(l, k); return p == null ? null : ui.unit === 'ac' ? (p * l.acres) / 100 : p; };
+const numOr = (v) => (v === '' || v == null || Number.isNaN(+v) ? null : +v);
 const habitatFit = (l) => {
   const m = mix(l.cover);
   if (!m) return -1;
@@ -145,7 +168,9 @@ function bldgTag(b) {
   return `<span class="tag${b.homes ? ' warn' : ''}" title="${b.sqft.toLocaleString('en-US')} sq ft of buildings">🏠 ${parts.join(', ')}</span>`;
 }
 function filtered() {
-  const [lo, hi] = ui.size.split('-').map(Number);
+  const lo = numOr(ui.acMin) ?? 0, hi = numOr(ui.acMax) ?? Infinity;
+  const covF = COVS.map(([k]) => [k, numOr(ui.cov[k]?.min), numOr(ui.cov[k]?.max)]).filter(([, a, b]) => a != null || b != null);
+  const ownerMi = numOr(ui.ownerMi);
   // Saved places come off the list; they live on the Saved tab (and under the ♥ Saved chip).
   return leads.filter((l) => {
     if (isLiked(l.id) || isHidden(l.id)) return false;
@@ -153,16 +178,16 @@ function filtered() {
     if (ui.county !== 'ALL' && l.countyId !== ui.county) return false;
     if (l.acres < lo || l.acres > hi) return false;
     if (ui.type === 'farm') { if (!isFarm(l)) return false; } else if (ui.type !== 'all' && l.ownerType !== ui.type) return false;
-    if (ui.absentee && !(l.absentee === 'far' || l.absentee === 'out of state')) return false;
-    if (ui.woods && !((l.woods ?? 0) >= 50)) return false;
+    if (ownerMi && !((l.distanceMi ?? 0) >= ownerMi)) return false;
     if (ui.creek && !l.streams) return false;
     if (ui.mail && !l.mail && !noMailCounties.has(l.countyId)) return false;
     if (ui.road && l.access?.type !== 'road') return false;
     if (ui.bldg !== 'any' && !bldgOk(l)) return false;
     const m = mix(l.cover);
-    if (ui.pines < 100 && (!m || m.pines > ui.pines)) return false;
-    if (ui.ag < 100 && (!m || m.fields > ui.ag)) return false;
-    for (const w of ui.want) { const t = WANTS.find(([k]) => k === w); if (t && (!m || !t[2](m))) return false; }
+    for (const [k, a, b] of covF) {
+      const v = covVal(l, k);
+      if (v == null || (a != null && v < a) || (b != null && v > b)) return false;
+    }
     if (nearPt && !(l._d != null && l._d <= ui.radius)) return false;
     const s = st(l.id);
     if (ui.status === 'due') return isDue(l.id);
@@ -255,15 +280,15 @@ function render() {
   const counties = [...new Map(leads.filter((l) => ui.state === 'ALL' || l.state === ui.state).map((l) => [l.countyId, `${l.county}, ${l.state}`])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
   $('#landCounty').innerHTML = `<option value="ALL">All counties</option>` + counties.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join('');
   $('#landCounty').value = counties.some(([id]) => id === ui.county) ? ui.county : 'ALL';
-  $('#landSize').value = ui.size; $('#landSort').value = ui.sort;
-  $('#landAbsentee').checked = ui.absentee; $('#landWoods').checked = ui.woods; $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail; $('#landRoad').checked = ui.road;
-  $('#landPines').value = String(ui.pines);
-  $('#landAg').value = String(ui.ag); $('#landBldg').value = ui.bldg;
-  chips($('#landWantChips'), [['any', 'Any cover'], ...WANTS.map(([k, n]) => [k, n])], ui.want.length ? null : 'any', (v) => {
-    ui.want = v === 'any' ? [] : ui.want.includes(v) ? ui.want.filter((x) => x !== v) : [...ui.want, v];
-    shown = PAGE; saveUi(); render();
+  $('#landSort').value = ui.sort;
+  $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail; $('#landRoad').checked = ui.road;
+  $('#landBldg').value = ui.bldg; $('#landBldg').hidden = !leads.some((l) => l.buildings);
+  chips($('#landUnitChips'), [['pct', '% of the land'], ['ac', 'Acres']], ui.unit, (v) => { ui.unit = v; ui.cov = {}; fillCov(); shown = PAGE; saveUi(); render(); });
+  const on = COVS.filter(([k]) => numOr(ui.cov[k]?.min) != null || numOr(ui.cov[k]?.max) != null).map(([k, n]) => {
+    const a = numOr(ui.cov[k].min), b = numOr(ui.cov[k].max), u = ui.unit === 'ac' ? ' ac' : '%';
+    return `${n.toLowerCase()} ${a != null && b != null ? `${a}–${b}${u}` : a != null ? `${a}${u}+` : `≤ ${b}${u}`}`;
   });
-  $('#landWantChips').querySelectorAll('button').forEach((b) => { if (ui.want.includes(b.dataset.v)) b.setAttribute('aria-pressed', 'true'); });
+  $('#landCoverSum').textContent = on.length ? `· ${on.join(' · ')}` : '· any';
   $('#landNear').value = ui.near; $('#landRadius').value = String(ui.radius);
   chips($('#landTypeChips'), TYPES, ui.type, set('type'));
   const counts = {};
@@ -529,12 +554,28 @@ $('#landCounty').onchange = (e) => { ui.county = e.target.value; shown = PAGE; s
 let nearT;
 $('#landNear').oninput = (e) => { clearTimeout(nearT); nearT = setTimeout(() => { ui.near = e.target.value; if (ui.near && ui.sort === 'score') ui.sort = 'near'; shown = PAGE; saveUi(); resolveNear(); render(); }, 250); };
 $('#landRadius').onchange = (e) => { ui.radius = +e.target.value; shown = PAGE; saveUi(); resolveNear(); render(); };
-$('#landPines').onchange = (e) => { ui.pines = +e.target.value; shown = PAGE; saveUi(); render(); };
-$('#landAg').onchange = (e) => { ui.ag = +e.target.value; shown = PAGE; saveUi(); render(); };
+// Min/max boxes: the list updates a moment after you stop typing.
+let typing;
+const later = () => { clearTimeout(typing); typing = setTimeout(() => { shown = PAGE; saveUi(); render(); }, 350); };
+function fillCov() {
+  $('#landCovGrid').innerHTML = `<span></span><span class="small muted">at least</span><span class="small muted">at most</span>${COVS.map(([k, n]) => `<label for="cov-${k}-min">${esc(n)}</label>
+    <input id="cov-${k}-min" data-cov="${k}" data-lim="min" type="number" inputmode="decimal" min="0" placeholder="–" value="${esc(ui.cov[k]?.min ?? '')}">
+    <input id="cov-${k}-max" data-cov="${k}" data-lim="max" type="number" inputmode="decimal" min="0" placeholder="–" value="${esc(ui.cov[k]?.max ?? '')}">`).join('')}`;
+}
+fillCov();
+$('#landCovGrid').addEventListener('input', (e) => {
+  const { cov: k, lim } = e.target.dataset; if (!k) return;
+  ui.cov[k] = { ...(ui.cov[k] || {}), [lim]: e.target.value };
+  later();
+});
+$('#landCovReset').onclick = () => { ui.cov = {}; ui.bldg = 'any'; fillCov(); shown = PAGE; saveUi(); render(); };
+$('#landAcMin').value = ui.acMin ?? ''; $('#landAcMax').value = ui.acMax ?? ''; $('#landOwnerMi').value = ui.ownerMi || '';
+$('#landAcMin').oninput = (e) => { ui.acMin = e.target.value; later(); };
+$('#landAcMax').oninput = (e) => { ui.acMax = e.target.value; later(); };
+$('#landOwnerMi').oninput = (e) => { ui.ownerMi = e.target.value; later(); };
 $('#landBldg').onchange = (e) => { ui.bldg = e.target.value; shown = PAGE; saveUi(); render(); };
-$('#landSize').onchange = (e) => { ui.size = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
-for (const [id, k] of [['#landAbsentee', 'absentee'], ['#landWoods', 'woods'], ['#landCreek', 'creek'], ['#landMail', 'mail'], ['#landRoad', 'road']]) {
+for (const [id, k] of [['#landCreek', 'creek'], ['#landMail', 'mail'], ['#landRoad', 'road']]) {
   $(id).onchange = (e) => { ui[k] = e.target.checked; shown = PAGE; saveUi(); render(); };
 }
 // Card buttons work on this tab and on the Saved tab.
@@ -656,7 +697,8 @@ $('#mailCsvBtn').onclick = downloadMailCsv;
 window.addEventListener('network:mailcsv', downloadMailCsv);
 // The Network tab's "Farm owners near Olar" button.
 window.addEventListener('network:farms', (e) => {
-  Object.assign(ui, { type: 'farm', near: e.detail?.near || 'Olar, SC', radius: e.detail?.radius || 15, sort: 'near', status: 'open', county: 'ALL', state: 'ALL', size: '100-400', ag: 100, mail: false, want: [] });
+  Object.assign(ui, { type: 'farm', near: e.detail?.near || 'Olar, SC', radius: e.detail?.radius || 15, sort: 'near', status: 'open', county: 'ALL', state: 'ALL', acMin: 100, acMax: 400, cov: {}, mail: false });
+  fillCov(); $('#landAcMin').value = 100; $('#landAcMax').value = 400;
   shown = PAGE; saveUi();
   document.querySelector('[data-go=land]')?.click();
   if (leads) { resolveNear(); render(); } else toast('Enter the passphrase to see farm owners');

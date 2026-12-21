@@ -282,3 +282,12 @@ button.like.on { background: #fde7ec; color: #b0003a; border-color: #f4b3c2; fon
 .btns { flex-wrap: wrap; }
 .btns > * { min-width: calc(25% - 6px); }
 .btns > .nope { flex: 1 1 0; }
+/* Landowner filters you set yourself */
+.minmax { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 150px; }
+.minmax input { flex: 1; min-width: 0; width: 60px; margin: 0; }
+.cover-filters > summary { cursor: pointer; font-weight: 600; }
+.cov-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) 1fr 1fr; gap: 6px 8px; align-items: center; margin-top: 8px; }
+.cov-grid input { width: 100%; min-width: 0; margin: 0; padding: 6px 8px; }
+.cov-grid label { font-size: .92rem; }
+.tiny-num { width: 64px; margin: 0 4px; padding: 4px 6px; }
+.minmax input, .tiny-num { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }

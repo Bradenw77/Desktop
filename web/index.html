@@ -245,11 +245,7 @@
           <div class="chips" id="landStateChips" role="group" aria-label="State"></div>
           <div class="row wrap">
             <select id="landCounty" aria-label="County"></select>
-            <select id="landSize" aria-label="Acres">
-              <option value="100-400">100–400 ac</option>
-              <option value="200-400">200–400 ac</option>
-              <option value="100-200">100–200 ac</option>
-            </select>
+            <div class="minmax" aria-label="Acres"><input id="landAcMin" type="number" inputmode="numeric" min="0" placeholder="min"><span>–</span><input id="landAcMax" type="number" inputmode="numeric" min="0" placeholder="max"><span class="muted">ac</span></div>
             <select id="landSort" aria-label="Sort">
               <option value="score">Best lead</option>
               <option value="habitat">Best habitat mix</option>
@@ -273,33 +269,25 @@
             <datalist id="placeList"></datalist>
           </div>
           <p id="landNearMsg" class="small muted" hidden></p>
-          <div class="row wrap">
-            <select id="landPines" aria-label="Pines" style="flex:1">
-              <option value="100">Any amount of pine</option>
-              <option value="25">Pines 25% or less</option>
-              <option value="50">Pines 50% or less</option>
-              <option value="75">Pines 75% or less</option>
-            </select>
-            <select id="landAg" aria-label="Ag fields" style="flex:1">
-              <option value="100">Any amount of ag</option>
-              <option value="25">Ag 25% or less</option>
-              <option value="50">Ag 50% or less</option>
-              <option value="75">Ag 75% or less</option>
-            </select>
-            <select id="landBldg" aria-label="Buildings" style="flex:1">
-              <option value="any">Any buildings</option>
-              <option value="unused">Looks unused: no house or big buildings</option>
-              <option value="nohouse">No house on it</option>
-              <option value="farmhouse">Farm with a farmhouse</option>
-            </select>
-          </div>
-          <div class="chips small" id="landWantChips" role="group" aria-label="Want" style="margin-top:8px"></div>
+          <details class="more cover-filters" id="landCoverBox">
+            <summary>Land cover <span id="landCoverSum" class="small muted"></span></summary>
+            <div class="chips small" id="landUnitChips" role="group" aria-label="Units"></div>
+            <div class="cov-grid" id="landCovGrid"></div>
+            <div class="row wrap">
+              <select id="landBldg" aria-label="Buildings" style="flex:1">
+                <option value="any">Any buildings</option>
+                <option value="unused">Looks unused: no house or big buildings</option>
+                <option value="nohouse">No house on it</option>
+                <option value="farmhouse">Farm with a farmhouse</option>
+              </select>
+              <button type="button" id="landCovReset" class="small">Clear land filters</button>
+            </div>
+          </details>
           <details class="more" id="landMoreFilters">
             <summary>More filters</summary>
             <div class="chips small" id="landTypeChips" role="group" aria-label="Owner type"></div>
             <div class="row wrap">
-              <label class="toggle"><input type="checkbox" id="landAbsentee"> Owner 60+ mi away</label>
-              <label class="toggle"><input type="checkbox" id="landWoods"> Half+ woods</label>
+              <label class="toggle">Owner lives at least <input id="landOwnerMi" type="number" inputmode="numeric" min="0" placeholder="0" class="tiny-num"> mi away</label>
               <label class="toggle"><input type="checkbox" id="landCreek"> Creek/river</label>
               <label class="toggle"><input type="checkbox" id="landMail" checked> Has address</label>
               <label class="toggle"><input type="checkbox" id="landRoad"> Road access</label>
