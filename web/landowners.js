@@ -2,6 +2,7 @@
 // drafts letters and tracks outreach. Everything you enter stays in this phone's localStorage.
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
+import { registerMail } from './mailout.js';
 import { isLiked, likeButton, likedOf, register as registerLikes } from './likes.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -68,6 +69,7 @@ async function unlock(pass, remember) {
     try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
     leads = payload.leads; meta = m;
     report('land', leads.map((l) => l.id));
+    window.dispatchEvent(new Event('mailout:ready'));
     // Counties whose public data has no mailing addresses at all (e.g. Bamberg): don't hide them for it.
     noMailCounties = new Set([...new Set(leads.map((l) => l.countyId))].filter((c) => !leads.some((l) => l.countyId === c && l.mail)));
     places = await fetch('data/places.json').then((r) => (r.ok ? r.json() : { places: [] })).then((j) => j.places).catch(() => []);
@@ -569,6 +571,18 @@ function downloadMailCsv() {
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   toast(`${count} letter${count > 1 ? 's' : ''} exported${skipped ? ` · ${skipped} skipped (no address)` : ''}`);
 }
+const noCard = (t) => t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us');
+// Saved (♡) landowners for the Saved tab's "Send letters" box.
+registerMail('land', {
+  find: (id) => leads?.find((l) => l.id === id),
+  row: (l) => {
+    if (!l.mail) return null;
+    const text = noCard(track.items[l.id]?.letters?.lease || letterText(l, 'lease', { card: false }));
+    return { name: l.owner, line1: l.careOf ? `c/o ${l.careOf}` : l.mail.street, line2: l.careOf ? l.mail.street : '', city: l.mail.city, state: l.mail.state, zip: l.mail.zip, county: l.county, letter: text.slice(Math.max(0, text.indexOf(salutation(l)))) };
+  },
+  page: async (l) => `<div class="letter">${esc(track.items[l.id]?.letters?.lease || letterText(l, 'lease')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(l).catch(() => '')}${replyCard(l)}</div>`,
+  markSent: (l) => setStatus(l.id, 'mailed'),
+});
 $('#mailCsvBtn').onclick = downloadMailCsv;
 window.addEventListener('network:mailcsv', downloadMailCsv);
 // The Network tab's "Farm owners near Olar" button.

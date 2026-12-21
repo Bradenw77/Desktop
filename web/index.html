@@ -75,6 +75,25 @@
         </div>
         <div id="syncOn" class="row wrap" hidden><button type="button" id="syncNow">Back up now</button><button type="button" id="syncForget">Stop backing up on this phone</button></div>
       </div>
+      <div class="filters" id="mailoutCard">
+        <h2 style="margin-top:4px">Send letters to your saved places</h2>
+        <p id="mailoutStatus" class="small muted"></p>
+        <div class="row wrap">
+          <button type="button" id="mailoutCsv" class="primary">File for a mail service</button>
+          <button type="button" id="mailoutPrint">Print or save PDF</button>
+          <button type="button" id="mailoutSent">Mark them sent</button>
+        </div>
+        <details class="small"><summary>How to have them printed and mailed for you</summary>
+          <ol>
+            <li>Tap <b>File for a mail service</b>. It downloads a spreadsheet with one row per saved place: the owner's mailing address and your whole letter, already personalized.</li>
+            <li>Make a free account on <a href="https://www.postgrid.com/print-mail-letters/" target="_blank" rel="noopener">PostGrid</a> (works in the browser, pay per letter). Add your own name and address as the sender.</li>
+            <li>Make a letter template whose body is just <code>{{letter}}</code>.</li>
+            <li>Start a campaign, upload the file, and match the columns: name, address line 1 and 2, city, state, zip, country. Then pick your template.</li>
+            <li>Send one in test mode first and check the preview, then send for real.</li>
+          </ol>
+          <p>Mailed-for-you letters ask the owner to call or text you, since the service can't add the reply card and stamped envelope. Want the property map and reply card in there? Use <b>Print or save PDF</b> and mail them yourself, or send the PDF through a service that mails a PDF as-is.</p>
+        </details>
+      </div>
       <div id="likedList" class="list"></div>
       <h2 id="savedLeaseHead">Lease listings</h2>
       <div id="savedList" class="list"></div>

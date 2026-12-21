@@ -4,6 +4,7 @@ import { decrypt, normPass, salutation, personName, myStory, myWhy, myWho } from
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
 import './sync.js';
+import { registerMail } from './mailout.js';
 import { isLiked, likeButton, likedOf, register as registerLikes } from './likes.js';
 
 const $ = (s) => document.querySelector(s);
@@ -41,6 +42,7 @@ async function unlock(pass) {
     localStorage.setItem(PASS_KEY, pass);
     $('#bowLocked').hidden = true; $('#bowOpen').hidden = false;
     report('bow', homes.map((h) => h.id));
+    window.dispatchEvent(new Event('mailout:ready'));
     render();
   } catch (e) { $('#bowMsg').textContent = e.message; }
 }
@@ -258,6 +260,18 @@ if (!['all', 'nearby', 'yes'].includes(ui.lives)) ui.lives = 'all';
 registerLikes('bow', (id) => { const h = homes?.find((x) => x.id === id); return h ? { title: h.owner, sub: `${h.acres} ac (~${h.woodsAc} ac woods) · ${h.site ? `${h.site}, ` : ''}${h.town}, ${h.state}` } : { title: id }; });
 window.addEventListener('likes:open', (e) => { if (e.detail === 'bow') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
 window.addEventListener('likes:change', () => { if (homes && ui.status === 'liked') render(); });
+
+const noCard = (t) => t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us');
+registerMail('bow', {
+  find: (id) => homes?.find((h) => h.id === id),
+  row: (h) => {
+    if (!h.mail) return null;
+    const text = noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'));
+    return { name: h.owner, line1: h.careOf ? `c/o ${h.careOf}` : h.mail.street, line2: h.careOf ? h.mail.street : '', city: h.mail.city, state: h.mail.state, zip: h.mail.zip, county: h.county, letter: text.slice(Math.max(0, text.indexOf(salutation(h)))) };
+  },
+  page: async (h) => `<div class="letter">${esc(track.items[h.id]?.letters?.letter || letterText(h, 'letter')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${replyCard(h)}</div>`,
+  markSent: (h) => setStatus(h.id, 'mailed'),
+});
 
 // Same passphrase as Landowners: if that tab is unlocked on this phone, this one opens too.
 const remembered = localStorage.getItem(PASS_KEY) || new URLSearchParams(location.hash.slice(1)).get('land');
