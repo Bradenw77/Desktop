@@ -254,7 +254,9 @@ function renderAbout() {
 // don't charge), an easy no, a neighbor referral, and a reply card plus a map of their land on the back.
 const LETTERS = [['lease', 'Lease the hunting'], ['permission', 'Ask permission'], ['call', 'Phone script']];
 let letterFor = null, letterKind = 'lease';
-export const DEFAULT_STORY = 'When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along. That’s where I learned to hunt, and those trips still mean a lot to both of us. Ever since, I’ve hoped to find a place like that of our own.';
+export const DEFAULT_STORY = 'I’m a college student at the University of Central Florida, and my favorite time is spent hunting with my dad. When I was growing up, our neighbor hunted down near Olar and would bring us along. That’s where I learned to hunt, and those trips still mean a lot to both of us. Ever since, I’ve hoped to find a place like that of our own.';
+// Owners get a lot of mail from strangers wanting their land, so say plainly what this is and why it's a letter.
+export const DEFAULT_WHY = 'I know a letter from a stranger is a little unusual, and you probably get plenty of mail from people wanting to buy land. This isn’t that. I’d honestly rather knock on your door, but with school in Orlando I can’t get up there as often as I’d like, and showing up unannounced didn’t seem right either. If you’re open to it, my dad and I would gladly drive up to meet you and walk the land whenever suits you.';
 
 const SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
 const cap = (s) => s.replace(/\b([a-z])/g, (c) => c.toUpperCase());
@@ -316,7 +318,8 @@ function letterText(l, kind, opts = {}) {
   const me = track.me || {};
   const name = me.name || '[Your name]';
   const dad = me.dad || '[your dad’s name]';
-  const story = (me.story || DEFAULT_STORY).trim();
+  const story = (me.story && !me.story.startsWith('When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along.') ? me.story : DEFAULT_STORY).trim();
+  const why = (me.why ?? DEFAULT_WHY).trim();
   const phone = me.phone || '[your phone]';
   const reach = `call or text me at ${phone}${me.email ? `, or email ${me.email}` : ''}`;
   const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -335,13 +338,14 @@ function letterText(l, kind, opts = {}) {
     l.ownerType === 'estate' ? 'I know family land often carries a lot of history, and we’d treat it that way.' : '',
   ].filter(Boolean).join(' ');
   const opener = `${date}\n\n${salutation(l)}\n\nMy name is ${name}. ${story}\n\n`;
+  const whyPara = why ? `${why}\n\n` : '';
   if (kind === 'permission') {
-    return `${opener}I’m writing to ask, respectfully, whether you’d consider letting my dad and me hunt ${placeLine(l)}. ${sizeLine(l)}\n\nIt would be just the two of us, on foot and quiet. We’d sign a liability release, follow any rules you set, keep gates closed and pack out everything we bring in. ${extras} We’d gladly help with chores too, like clearing roads, hanging posted signs or fixing fence.\n\n${close}`;
+    return `${opener}I’m writing to ask, respectfully, whether you’d consider letting my dad and me hunt ${placeLine(l)}. ${sizeLine(l)}\n\nIt would be just the two of us, on foot and quiet. We’d sign a liability release, follow any rules you set, keep gates closed and pack out everything we bring in. ${extras} We’d gladly help with chores too, like clearing roads, hanging posted signs or fixing fence.\n\n${whyPara}${close}`;
   }
   const biz = l.ownerType === 'business'
     ? 'A hunting lease is steady income that fits fine alongside timber or farm work, and we’d work around any cutting or management schedule you have. '
     : '';
-  return `${opener}I’m writing to ask whether you’d ever consider leasing my dad and me the hunting rights on ${placeLine(l)}. ${sizeLine(l)}\n\nIt would be just the two of us: no club and no crowds. We’d pay up front each year at a fair rate for the area, sign your lease or a simple one we bring, and carry hunting-lease liability insurance that names you, so you’re not taking on any risk. Your rules go: when we come, where we drive and what we take. ${biz}${extras}\n\n${close}`;
+  return `${opener}I’m writing to ask whether you’d ever consider leasing my dad and me the hunting rights on ${placeLine(l)}. ${sizeLine(l)}\n\nIt would be just the two of us: no club and no crowds. We’d pay up front each year at a fair rate for the area, sign your lease or a simple one we bring, and carry hunting-lease liability insurance that names you, so you’re not taking on any risk. Your rules go: when we come, where we drive and what we take. ${biz}${extras}\n\n${whyPara}${close}`;
 }
 
 // The back page: a map of their land and a reply card to tear off and mail back.
@@ -484,12 +488,13 @@ $('#queueBtn').onclick = async () => {
 $('#meBtn').onclick = () => {
   const me = track.me || {};
   for (const k of ['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr']) $(`#me${k}`).value = me[k.toLowerCase()] || '';
-  $('#meStory').value = me.story || DEFAULT_STORY;
+  $('#meStory').value = me.story && !me.story.startsWith('When I was growing up, our neighbor hunted down near Olar and would bring my dad and me along.') ? me.story : DEFAULT_STORY;
+  $('#meWhy').value = me.why ?? DEFAULT_WHY;
   $('#meDialog').showModal();
 };
 $('#meDialog').addEventListener('close', () => {
   if ($('#meDialog').returnValue !== 'save') return;
-  track.me = Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Story'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()]));
+  track.me = Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Story', 'Why'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()]));
   saveTrack(); toast('Saved');
 });
 $('#landNoteDialog').addEventListener('close', () => {
