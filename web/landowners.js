@@ -171,6 +171,8 @@ function filtered() {
   const lo = numOr(ui.acMin) ?? 0, hi = numOr(ui.acMax) ?? Infinity;
   const covF = COVS.map(([k]) => [k, numOr(ui.cov[k]?.min), numOr(ui.cov[k]?.max)]).filter(([, a, b]) => a != null || b != null);
   const ownerMi = numOr(ui.ownerMi);
+  // Until building counts are in the data, the Buildings choice is ignored (it would hide everything).
+  const hasBldg = leads.some((x) => x.buildings);
   // Saved places come off the list; they live on the Saved tab (and under the ♥ Saved chip).
   return leads.filter((l) => {
     if (isLiked(l.id) || isHidden(l.id)) return false;
@@ -182,7 +184,7 @@ function filtered() {
     if (ui.creek && !l.streams) return false;
     if (ui.mail && !l.mail && !noMailCounties.has(l.countyId)) return false;
     if (ui.road && l.access?.type !== 'road') return false;
-    if (ui.bldg !== 'any' && !bldgOk(l)) return false;
+    if (ui.bldg !== 'any' && hasBldg && !bldgOk(l)) return false;
     const m = mix(l.cover);
     for (const [k, a, b] of covF) {
       const v = covVal(l, k);
