@@ -25,7 +25,7 @@ let saved = loadSaved();
 function loadSaved() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { version: 1, items: {} }; } catch { return { version: 1, items: {} }; }
 }
-function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); renderBadges(); }
+function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); renderBadges(); window.dispatchEvent(new Event('store:change')); }
 function persistUi() { localStorage.setItem(UI_KEY, JSON.stringify(ui)); }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
 
@@ -205,7 +205,7 @@ function openNote(id) {
       saved.items[id] = { ...cur, status, notes: $('#noteText').value.trim(), log, updatedAt: new Date().toISOString(), snapshot: cur.snapshot || (l ? snapshot(l) : null) };
       persist(); toast('Saved'); render();
     } else if (dlg.returnValue === 'remove') {
-      delete saved.items[id]; persist(); toast('Removed'); render();
+      delete saved.items[id]; saved.removed = { ...(saved.removed || {}), [id]: new Date().toISOString() }; persist(); toast('Removed'); render();
     }
   };
   dlg.showModal();

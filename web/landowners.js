@@ -35,7 +35,7 @@ const ui = Object.assign({ state: 'ALL', county: 'ALL', size: '100-400', sort: '
 if (!['100-400', '200-400', '100-200'].includes(ui.size)) ui.size = '100-400';
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {}, me: {} }; } catch { return { items: {}, me: {} }; } })();
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
-const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); };
+const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); badge(); window.dispatchEvent(new Event('store:change')); };
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); };
 const st = (id) => track.items[id]?.status || 'new';
 // "Check back on" dates: a lease that ends, or an owner who said "ask me next year".
@@ -532,7 +532,7 @@ $('#meBtn').onclick = () => {
 };
 $('#meDialog').addEventListener('close', () => {
   if ($('#meDialog').returnValue !== 'save') return;
-  track.me = Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Who', 'Story', 'Why'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()]));
+  track.me = { ...Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Who', 'Story', 'Why'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()])), updatedAt: new Date().toISOString() };
   saveTrack(); toast('Saved');
 });
 $('#landNoteDialog').addEventListener('close', () => {

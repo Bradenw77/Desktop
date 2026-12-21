@@ -65,6 +65,16 @@
           <button id="copyBtn">Copy as text</button>
         </div>
       </div>
+      <div class="filters" id="syncCard">
+        <h2 style="margin-top:4px">Back up your saves to GitHub</h2>
+        <p class="small">Every save, note, letter draft and "Your info" gets copied to your GitHub repo a few seconds after you make it, locked with your Landowners passphrase. If this browser is cleared, or you open the site on another phone, they come back automatically.</p>
+        <p id="syncStatus" class="small muted"></p>
+        <div id="syncSetup">
+          <p class="small">One-time setup on each phone: on GitHub, make a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>. Set <b>Repository access</b> to only <b>Bradenw77/Desktop</b>, set <b>Contents</b> to <b>Read and write</b>, generate it, and paste it here. It stays on this phone.</p>
+          <div class="row wrap"><input id="syncToken" type="password" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:180px"><button type="button" id="syncSave" class="primary">Turn on backup</button></div>
+        </div>
+        <div id="syncOn" class="row wrap" hidden><button type="button" id="syncNow">Back up now</button><button type="button" id="syncForget">Stop backing up on this phone</button></div>
+      </div>
       <div id="likedList" class="list"></div>
       <h2 id="savedLeaseHead">Lease listings</h2>
       <div id="savedList" class="list"></div>

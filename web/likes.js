@@ -7,13 +7,15 @@ const resolvers = {};
 export const KINDS = [['land', 'Landowners'], ['bow', 'Bow lots'], ['sale', 'For sale']];
 
 const save = () => { localStorage.setItem(KEY, JSON.stringify(likes)); window.dispatchEvent(new CustomEvent('likes:change')); };
-export const isLiked = (id) => !!likes[id];
-export const likedOf = (kind) => Object.values(likes).filter((x) => x.kind === kind);
-export const count = () => Object.keys(likes).length;
+// A removed save stays as a dated marker so the backup on other phones knows it was taken off.
+const live = (x) => x && !x.removed;
+export const isLiked = (id) => live(likes[id]);
+export const likedOf = (kind) => Object.values(likes).filter((x) => live(x) && x.kind === kind);
+export const count = () => Object.values(likes).filter(live).length;
 export const allLikes = () => likes;
 export function mergeLikes(obj) {
   let n = 0;
-  for (const [id, x] of Object.entries(obj || {})) if (!likes[id]) { likes[id] = x; n++; }
+  for (const [id, x] of Object.entries(obj || {})) if (!likes[id] && live(x)) { likes[id] = x; n++; }
   save();
   return n;
 }
@@ -21,13 +23,14 @@ export function mergeLikes(obj) {
 // Each tab tells us how to describe one of its items, for the Saved tab.
 export function register(kind, snap) { resolvers[kind] = snap; }
 
-export const likeButton = (id, kind) => `<button type="button" class="like${likes[id] ? ' on' : ''}" data-like="${esc(id)}" data-like-kind="${kind}">${likes[id] ? '♥ Saved' : '♡ Save'}</button>`;
+export const likeButton = (id, kind) => `<button type="button" class="like${isLiked(id) ? ' on' : ''}" data-like="${esc(id)}" data-like-kind="${kind}">${isLiked(id) ? '♥ Saved' : '♡ Save'}</button>`;
 
 export function toggle(id, kind) {
-  if (likes[id]) delete likes[id];
-  else likes[id] = { id, kind, at: new Date().toISOString(), ...(resolvers[kind]?.(id) || { title: id }) };
+  const now = new Date().toISOString();
+  if (isLiked(id)) likes[id] = { id, kind, at: now, removed: true };
+  else likes[id] = { id, kind, at: now, ...(resolvers[kind]?.(id) || { title: id }) };
   save();
-  return !!likes[id];
+  return isLiked(id);
 }
 
 document.addEventListener('click', (e) => {

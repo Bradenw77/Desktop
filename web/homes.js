@@ -3,6 +3,7 @@
 import { decrypt, normPass, salutation, personName, myStory, myWhy, myWho } from './landowners.js';
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
+import './sync.js';
 import { isLiked, likeButton, likedOf, register as registerLikes } from './likes.js';
 
 const $ = (s) => document.querySelector(s);
@@ -22,7 +23,7 @@ const ui = Object.assign({ state: 'ALL', county: 'ALL', town: 'ALL', lives: 'all
 let track = (() => { try { return JSON.parse(localStorage.getItem(TRACK_KEY)) || { items: {} }; } catch { return { items: {} }; } })();
 const me = () => { try { return JSON.parse(localStorage.getItem(LAND_KEY))?.me || {}; } catch { return {}; } };
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify(ui));
-const saveTrack = () => localStorage.setItem(TRACK_KEY, JSON.stringify(track));
+const saveTrack = () => { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); window.dispatchEvent(new Event('store:change')); };
 const st = (id) => track.items[id]?.status || 'new';
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); };
 
