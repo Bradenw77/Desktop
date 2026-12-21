@@ -222,7 +222,11 @@ if (passphrase) {
   } else {
     // Count owners that weren't in the last run, for the phone alert (count only: no names leave the job).
     let prevIds = null;
-    try { prevIds = new Set(decryptJSON(JSON.parse(await readFile(path.join(ROOT, 'data/leads.enc.json'), 'utf8')), passphrase).leads.map((l) => l.id)); } catch {}
+    try {
+      const prev = decryptJSON(JSON.parse(await readFile(path.join(ROOT, 'data/leads.enc.json'), 'utf8')), passphrase);
+      prevIds = new Set(prev.leads.map((l) => l.id));
+      if (prev.me) payload.me = prev.me; // your name and your dad's for the letters, kept inside the encrypted file
+    } catch {}
     meta.newCount = prevIds ? leads.filter((l) => !prevIds.has(l.id)).length : 0;
     await writeFile(path.join(ROOT, 'data/leads.enc.json'), JSON.stringify(encryptJSON(payload, passphrase)));
     await notifyCounts('landowners', meta.newCount, 'land');

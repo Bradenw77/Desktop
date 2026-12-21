@@ -204,9 +204,22 @@ export async function parcelMapHtml(l, { w = 900, h = 600 } = {}) {
   x0 = cx - bw / 2; x1 = cx + bw / 2; y0 = cy - bh / 2; y1 = cy + bh / 2;
   const px = ([lat, lon]) => { const [x, y] = merc([lat, lon]); return [((x - x0) / bw * w).toFixed(1), ((y1 - y) / bh * h).toFixed(1)]; };
   const img = `${USGS}/USGSImageryOnly/MapServer/export?bbox=${x0},${y0},${x1},${y1}&bboxSR=3857&imageSR=3857&size=${w},${h}&format=jpg&f=image`;
+  // In South Carolina, lay the state's 2023 six-inch aerial tiles over the USGS picture (sharper; USGS shows where a tile is missing).
+  let tiles = '';
+  if (l.state === 'SC') {
+    const R = 20037508.34, z = Math.min(19, Math.ceil(Math.log2((156543.03392 * w * 2) / bw)));
+    const span = (2 * R) / 2 ** z;
+    const tx0 = Math.floor((x0 + R) / span), tx1 = Math.floor((x1 + R) / span), ty0 = Math.floor((R - y1) / span), ty1 = Math.floor((R - y0) / span);
+    const parts = [];
+    for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
+      const left = ((tx * span - R - x0) / bw) * 100, top = ((y1 - (R - ty * span)) / bh) * 100;
+      parts.push(`<img src="${SC_2023.replace('{z}', z).replace('{y}', ty).replace('{x}', tx)}" alt="" onerror="this.remove()" style="left:${left.toFixed(3)}%;top:${top.toFixed(3)}%;width:${((span / bw) * 100).toFixed(3)}%;height:${((span / bh) * 100).toFixed(3)}%">`);
+    }
+    if (parts.length <= 120) tiles = `<div class="tiles">${parts.join('')}</div>`;
+  }
   const paths = shapes.map((r) => `<path d="M${r.map(px).map((p) => p.join(',')).join('L')}Z"/>`).join('');
   const dots = shapes.length ? '' : pins.map((p) => { const [x, y] = px(p); return `<circle cx="${x}" cy="${y}" r="14"/>`; }).join('');
   const miles = (bw / 1609.34 * Math.cos((cy / 6378137) ? Math.atan(Math.sinh(cy / 6378137)) : 0)).toFixed(1);
-  return `<figure class="pmap"><div class="pmap-box" style="aspect-ratio:${w}/${h}"><img src="${esc(img)}" alt=""><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${paths}${dots}</svg></div>
-    <figcaption>Your land we're asking about, outlined in yellow (from the ${esc(l.county)} County tax map${l.parcels.length > 1 ? `, ${l.parcels.length} parcels` : ''}, about ${esc(l.acres)} acres). North is up; the picture is about ${miles} miles across.</figcaption></figure>`;
+  return `<figure class="pmap"><div class="pmap-box" style="aspect-ratio:${w}/${h}"><img src="${esc(img)}" alt="">${tiles}<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${paths}${dots}</svg></div>
+    <figcaption>The land we're asking about, outlined in yellow (from the ${esc(l.county)} County tax map${l.parcels.length > 1 ? `, ${l.parcels.length} parcels` : ''}, about ${esc(l.acres)} acres). North is up; the picture is about ${miles} miles across.</figcaption></figure>`;
 }

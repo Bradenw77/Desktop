@@ -242,3 +242,12 @@ dialog menu { flex-wrap: wrap; } dialog menu button { flex: 1 1 auto; }
 button.like.on { background: #fde7ec; color: #b0003a; border-color: #f4b3c2; font-weight: 700; }
 #likedList h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #likedList h2 button { margin-left: auto; }
+
+/* SC 2023 aerial tiles under the parcel outline, and your photo on the back page */
+#printArea .pmap-box { overflow: hidden; }
+#printArea .pmap-box .tiles { position: absolute; inset: 0; }
+#printArea .pmap-box .tiles img { position: absolute; right: auto; bottom: auto; }
+#printArea .me-row { display: flex; gap: .2in; align-items: center; margin: 0 0 .18in; font: 11.5pt/1.45 Georgia, serif; break-inside: avoid; }
+#printArea .me-row img { width: 1.55in; height: 1.55in; object-fit: cover; border-radius: 6px; flex: none; }
+#printArea .me-row p { margin: 0; }
+.me-photo-prev { display: block; max-width: 120px; max-height: 120px; border-radius: 6px; margin: 6px 0; object-fit: cover; }

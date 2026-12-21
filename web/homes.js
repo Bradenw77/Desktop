@@ -1,6 +1,6 @@
 // Bow lots tab: homes on 2+ acres with woods, inside town or city limits, for asking to bowhunt.
 // Built by scraper/parcels/homes.mjs into data/homes.enc.json (same passphrase as Landowners).
-import { decrypt, normPass, salutation, personName, myStory, myWhy, myWho } from './landowners.js';
+import { decrypt, normPass, salutation, personName, myStory, myWhy, myWho, photoRow } from './landowners.js';
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
 import './sync.js';
@@ -174,7 +174,7 @@ async function printLetters(texts, hs) {
   if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   if (hs.length) toast('Getting the property maps…');
   const backs = await Promise.all(hs.map((h) => parcelMapHtml(h).catch(() => '')));
-  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(t).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${hs[i] ? `<div class="letter back">${backs[i]}${replyCard(hs[i])}</div>` : ''}`).join('')
+  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(t).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${hs[i] ? `<div class="letter back">${backs[i]}${photoRow(me())}${replyCard(hs[i])}</div>` : ''}`).join('')
     + (hs.length > 1 ? `<div class="letter env"><b>Envelope addresses</b>\n\n${hs.map((h) => esc(mailBlock(h) || `${h.owner}\n${h.site}\n${h.town}, ${h.state}`)).join('\n\n')}</div>` : '');
   await Promise.all([...area.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((ok) => { img.onload = img.onerror = ok; setTimeout(ok, 15000); }))));
   window.print();
@@ -269,7 +269,7 @@ registerMail('bow', {
     const text = noCard(track.items[h.id]?.letters?.letter || letterText(h, 'letter'));
     return { name: h.owner, line1: h.careOf ? `c/o ${h.careOf}` : h.mail.street, line2: h.careOf ? h.mail.street : '', city: h.mail.city, state: h.mail.state, zip: h.mail.zip, county: h.county, letter: text.slice(Math.max(0, text.indexOf(salutation(h)))) };
   },
-  page: async (h) => `<div class="letter">${esc(track.items[h.id]?.letters?.letter || letterText(h, 'letter')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${replyCard(h)}</div>`,
+  page: async (h) => `<div class="letter">${esc(track.items[h.id]?.letters?.letter || letterText(h, 'letter')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(h).catch(() => '')}${photoRow(me())}${replyCard(h)}</div>`,
   markSent: (h) => setStatus(h.id, 'mailed'),
 });
 

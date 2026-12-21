@@ -68,6 +68,13 @@ async function unlock(pass, remember) {
     let payload;
     try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
     leads = payload.leads; meta = m;
+    // Your name and your dad's come inside the encrypted file, so they're filled in on any phone.
+    if (payload.me) {
+      track.me = track.me || {};
+      let changed = false;
+      for (const [k, v] of Object.entries(payload.me)) if (v && !track.me[k]) { track.me[k] = v; changed = true; }
+      if (changed) saveTrack();
+    }
     report('land', leads.map((l) => l.id));
     window.dispatchEvent(new Event('mailout:ready'));
     // Counties whose public data has no mailing addresses at all (e.g. Bamberg): don't hide them for it.
@@ -387,6 +394,14 @@ If no → "I understand, thank you. Do you know any neighbors who might be open 
   return `${date}\n\n${salutation(l)}\n\n${ask}\n\n${notThat}\n\n${story} ${fit}\n\n${terms}\n\n${why ? `${why}\n\n` : ''}${already}\n\n${contact}\n\nThank you for reading this far,\n\n\n${name} and ${dad}\n\n${ps}\n`;
 }
 
+// Your photo on the back page, so they can see who's writing.
+export function photoRow(me = track.me || {}) {
+  if (!me.photo) return '';
+  const first = (s) => String(s || '').trim().split(/\s+/)[0];
+  const who = me.name && me.dad ? `${first(me.name)} and my dad, ${first(me.dad)}` : me.name ? first(me.name) : 'us';
+  return `<div class="me-row"><img src="${me.photo}" alt=""><p>That’s ${esc(who)}${me.name && me.dad ? '' : ''}. We’d love to meet you and walk the property whenever it suits you.</p></div>`;
+}
+
 // The back page: a map of their land and a reply card to tear off and mail back.
 function replyCard(l) {
   const me = track.me || {};
@@ -423,7 +438,7 @@ async function printLetters(texts, ls = []) {
   if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   if (ls.length) toast('Getting the property maps…');
   const backs = await Promise.all(ls.map((l) => parcelMapHtml(l).catch(() => '')));
-  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(t).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${ls[i] ? `<div class="letter back">${backs[i]}${replyCard(ls[i])}</div>` : ''}`).join('')
+  area.innerHTML = texts.map((t, i) => `<div class="letter">${esc(t).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div>${ls[i] ? `<div class="letter back">${backs[i]}${photoRow()}${replyCard(ls[i])}</div>` : ''}`).join('')
     + (ls.length > 1 ? `<div class="letter env"><b>Envelope addresses</b> (address these by hand)\n\n${ls.map((l) => esc(mailBlock(l) || l.owner)).join('\n\n')}</div>` : '');
   await Promise.all([...area.querySelectorAll('img')].map((img) => (img.complete ? null : new Promise((ok) => { img.onload = img.onerror = ok; setTimeout(ok, 15000); }))));
   window.print();
@@ -526,15 +541,36 @@ $('#queueBtn').onclick = async () => {
     if (confirm(`Mark ${q.length} queued letter${q.length > 1 ? 's' : ''} as mailed?`)) { q.forEach((l) => setStatus(l.id, 'mailed')); render(); }
   }, 600);
 };
+let pendingPhoto = '';
+function showPhoto() {
+  $('#mePhotoPrev').hidden = !pendingPhoto; $('#mePhotoRemove').hidden = !pendingPhoto;
+  if (pendingPhoto) $('#mePhotoPrev').src = pendingPhoto;
+}
+// Shrink the photo to about 700 px so it prints sharp at 1.5 inches but stays small enough to save and back up.
+$('#mePhoto').onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const bmp = await createImageBitmap(f);
+    const k = Math.min(1, 700 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    pendingPhoto = c.toDataURL('image/jpeg', 0.85);
+    showPhoto();
+  } catch { toast('Could not read that picture'); }
+};
+$('#mePhotoRemove').onclick = () => { pendingPhoto = ''; showPhoto(); };
 $('#meBtn').onclick = () => {
   const me = track.me || {};
   for (const k of ['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr']) $(`#me${k}`).value = me[k.toLowerCase()] || '';
   $('#meWho').value = myWho(me); $('#meStory').value = myStory(me); $('#meWhy').value = myWhy(me);
+  pendingPhoto = me.photo || '';
+  showPhoto();
   $('#meDialog').showModal();
 };
 $('#meDialog').addEventListener('close', () => {
   if ($('#meDialog').returnValue !== 'save') return;
-  track.me = { ...Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Who', 'Story', 'Why'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()])), updatedAt: new Date().toISOString() };
+  track.me = { photo: pendingPhoto || '', ...Object.fromEntries(['Name', 'Dad', 'Town', 'Phone', 'Email', 'Addr', 'Who', 'Story', 'Why'].map((k) => [k.toLowerCase(), $(`#me${k}`).value.trim()])), updatedAt: new Date().toISOString() };
   saveTrack(); toast('Saved');
 });
 $('#landNoteDialog').addEventListener('close', () => {
@@ -580,7 +616,7 @@ registerMail('land', {
     const text = noCard(track.items[l.id]?.letters?.lease || letterText(l, 'lease', { card: false }));
     return { name: l.owner, line1: l.careOf ? `c/o ${l.careOf}` : l.mail.street, line2: l.careOf ? l.mail.street : '', city: l.mail.city, state: l.mail.state, zip: l.mail.zip, county: l.county, letter: text.slice(Math.max(0, text.indexOf(salutation(l)))) };
   },
-  page: async (l) => `<div class="letter">${esc(track.items[l.id]?.letters?.lease || letterText(l, 'lease')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(l).catch(() => '')}${replyCard(l)}</div>`,
+  page: async (l) => `<div class="letter">${esc(track.items[l.id]?.letters?.lease || letterText(l, 'lease')).replace(/^(Would you ever .+\?)$/m, '<b>$1</b>')}</div><div class="letter back">${await parcelMapHtml(l).catch(() => '')}${photoRow()}${replyCard(l)}</div>`,
   markSent: (l) => setStatus(l.id, 'mailed'),
 });
 $('#mailCsvBtn').onclick = downloadMailCsv;
