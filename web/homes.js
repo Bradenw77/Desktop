@@ -49,7 +49,6 @@ async function unlock(pass) {
 
 function filtered() {
   const minW = +ui.woods;
-  if (ui.status === 'liked') return homes.filter((h) => isLiked(h.id));
   return homes.filter((h) => !isLiked(h.id) && (ui.state === 'ALL' || h.state === ui.state)
     && (ui.county === 'ALL' || h.countyId === ui.county)
     && (ui.town === 'ALL' || `${h.town}|${h.state}` === ui.town)
@@ -131,7 +130,7 @@ function render() {
   const counts = {};
   for (const h of homes) { const s = st(h.id); counts[s] = (counts[s] || 0) + 1; }
   const nNew = homes.filter((h) => isNew('bow', h.id)).length;
-  chips($('#bowStatusChips'), [['open', 'Still open'], ['liked', '♥ Saved', likedOf('bow').length], ...(nNew ? [['new-only', 'New', nNew]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
+  chips($('#bowStatusChips'), [['open', 'Still open'], ...(nNew ? [['new-only', 'New', nNew]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
   const list = sorted(filtered());
   $('#bowCount').textContent = `${list.length.toLocaleString('en-US')} homes match · data from ${meta?.generated ? new Date(meta.generated).toLocaleDateString() : 'county tax maps'}`;
   $('#bowList').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">No homes match these filters.</div>';
@@ -219,9 +218,10 @@ $('#bowTown').onchange = (e) => { ui.town = e.target.value; shown = PAGE; saveUi
 $('#bowWoods').onchange = (e) => { ui.woods = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#bowSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#bowLives').onchange = (e) => { ui.lives = e.target.value; shown = PAGE; saveUi(); render(); };
-$('#bowList').addEventListener('click', (e) => {
+// Card buttons work on this tab and on the Saved tab.
+document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bow]');
-  if (!b) return;
+  if (!b || !homes) return;
   const id = b.closest('[data-hid]').dataset.hid;
   if (b.dataset.bow === 'map') openBoundary(homes.find((x) => x.id === id));
   if (b.dataset.bow === 'letter') openLetter(id);
@@ -256,9 +256,10 @@ $('#bowQueue').onclick = async () => {
 };
 
 if (ui.sort === 'acres') ui.sort = 'acres-desc';
+if (ui.status === 'liked') ui.status = 'open'; // saved places live on the Saved tab now
 if (!['all', 'nearby', 'yes'].includes(ui.lives)) ui.lives = 'all';
-registerLikes('bow', (id) => { const h = homes?.find((x) => x.id === id); return h ? { title: h.owner, sub: `${h.acres} ac (~${h.woodsAc} ac woods) · ${h.site ? `${h.site}, ` : ''}${h.town}, ${h.state}` } : { title: id }; });
-window.addEventListener('likes:open', (e) => { if (e.detail === 'bow') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
+registerLikes('bow', (id) => { const h = homes?.find((x) => x.id === id); return h ? { title: h.owner, sub: `${h.acres} ac (~${h.woodsAc} ac woods) · ${h.site ? `${h.site}, ` : ''}${h.town}, ${h.state}` } : { title: id }; },
+  (id) => { const h = homes?.find((x) => x.id === id); return h ? card(h) : null; });
 window.addEventListener('likes:change', () => { if (homes) render(); });
 
 function noCard(t) { return t.replace(/There’s a reply card and a stamped envelope in here if that’s easiest, or you can /, 'The easiest way to reach me is to ').replace('Even a “no” on the reply card helps us', 'Even a quick “no” by text helps us'); }

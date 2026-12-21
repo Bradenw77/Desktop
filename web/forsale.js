@@ -73,9 +73,8 @@ function render() {
   if (!data) return;
   const [lo, hi] = ui.acres.split('-').map(Number);
   let list = data.listings.filter((l) => l.acres >= lo && l.acres <= hi && !isLiked(l.id));
-  if (ui.liked) list = data.listings.filter((l) => isLiked(l.id));
-  else if (nearPt && ui.radius) list = list.filter((l) => l._d != null && l._d <= ui.radius);
-  if (ui.pines < 100 && !ui.liked) list = list.filter((l) => !l.cover || (l.cover.pines || 0) <= ui.pines);
+  if (nearPt && ui.radius) list = list.filter((l) => l._d != null && l._d <= ui.radius);
+  if (ui.pines < 100) list = list.filter((l) => !l.cover || (l.cover.pines || 0) <= ui.pines);
   const by = {
     near: (a, b) => (a._d ?? 9e9) - (b._d ?? 9e9),
     newest: (a, b) => (b.firstSeen || '').localeCompare(a.firstSeen || '') || (a._d ?? 9e9) - (b._d ?? 9e9),
@@ -110,7 +109,7 @@ async function load() {
     fetch('data/places.json').then((r) => (r.ok ? r.json() : { places: [] })).catch(() => ({ places: [] })),
   ]);
   if (!d) { $('#saleList').innerHTML = '<div class="empty">No for-sale data yet.</div>'; return; }
-  data = d; places = p.places || [];
+  data = d; places = p.places || []; window.dispatchEvent(new Event('likes:data'));
   report('sale', (d.listings || []).map((l) => l.id));
   $('#salePlaceList').innerHTML = places.map(([n, st]) => `<option value="${esc(n)}, ${st}">`).join('');
   resolveNear();
@@ -119,10 +118,9 @@ async function load() {
 
 $('#saleAcres').value = ui.acres; $('#saleNear').value = ui.near; $('#saleRadius').value = String(ui.radius);
 if (ui.sort === 'acres') ui.sort = 'acres-desc';
-$('#saleSort').value = ui.sort; $('#saleLiked').checked = !!ui.liked;
-$('#saleLiked').onchange = (e) => { ui.liked = e.target.checked; save(); render(); };
-registerLikes('sale', (id) => { const l = data?.listings.find((x) => x.id === id); return l ? { title: l.title || `${l.acres} acres`, url: l.url, sub: `${l.acres} ac · ${money(l.price)}${l.county ? ` · ${l.county} Co., ${l.state}` : ''}` } : { title: id }; });
-window.addEventListener('likes:open', (e) => { if (e.detail === 'sale') { ui.liked = true; $('#saleLiked').checked = true; save(); render(); } });
+$('#saleSort').value = ui.sort;
+registerLikes('sale', (id) => { const l = data?.listings.find((x) => x.id === id); return l ? { title: l.title || `${l.acres} acres`, url: l.url, sub: `${l.acres} ac · ${money(l.price)}${l.county ? ` · ${l.county} Co., ${l.state}` : ''}` } : { title: id }; },
+  (id) => { const l = data?.listings.find((x) => x.id === id); return l ? card(l, new Set([l.id])) : null; });
 window.addEventListener('likes:change', () => { if (data) render(); }); $('#salePines').value = String(ui.pines);
 $('#saleAcres').onchange = (e) => { ui.acres = e.target.value; save(); render(); };
 $('#saleRadius').onchange = (e) => { ui.radius = +e.target.value; save(); render(); };

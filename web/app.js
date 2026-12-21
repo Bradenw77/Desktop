@@ -174,7 +174,7 @@ function renderSaved() {
     const l = data.listings.find((x) => x.id === i.id);
     const snap = i.snapshot || {};
     const gone = l && !l.active;
-    return `<article class="card" data-id="${esc(i.id)}">
+    return `<details class="saved-item"${openLease.has(i.id) ? ' open' : ''} data-lease="${esc(i.id)}"><summary><span class="si-title">${esc(snap.title)}</span><span class="si-sub">${esc(statusLabel[i.status] || i.status)} · ${esc(snap.state)}${snap.acres ? ` · ${Math.round(snap.acres)} ac` : ''}${snap.perPerson != null ? ` · ${money(snap.perPerson)}/person` : ''}</span></summary><div class="si-body"><article class="card" data-id="${esc(i.id)}">
       <span class="status-pill s-${esc(i.status)}">${esc(statusLabel[i.status] || i.status)}</span>
       <h3 style="margin-top:6px"><a href="${esc(snap.url)}" target="_blank" rel="noopener">${esc(snap.title)}</a></h3>
       <div class="meta">${esc(snap.state)}${snap.county ? ` · ${esc(snap.county)} Co.` : ''}${snap.acres ? ` · ${Math.round(snap.acres)} ac` : ''}${snap.perPerson != null ? ` · ${money(snap.perPerson)}/person${snap.estimated ? ' (est.)' : ''}` : ''} · ${esc(sourceName(snap.source))}</div>
@@ -182,9 +182,14 @@ function renderSaved() {
       ${i.notes ? `<div class="note">${esc(i.notes)}</div>` : ''}
       <div class="sub" style="margin-top:6px">Updated ${esc(ago(i.updatedAt))}</div>
       <div class="btns"><button data-act="contact">✎ Update</button><a href="${esc(snap.url)}" target="_blank" rel="noopener">Open ↗</a></div>
-    </article>`;
-  }).join('') : '<div class="empty">Tap ☆ Save or ✆ Log contact on a listing to track it here. Your list stays on this phone; use Export to back it up or move it.</div>';
+    </article></div></details>`;
+  }).join('') : '';
+  // Only show the lease section when there's something in it, and a hint when nothing is saved anywhere.
+  $('#savedLeaseHead').hidden = $('#savedLeaseFilters').hidden = !items.length;
+  $('#likedEmpty').hidden = !!(items.length || likeCount());
 }
+const openLease = new Set();
+document.addEventListener('toggle', (e) => { const d = e.target; if (d.dataset?.lease) (d.open ? openLease.add(d.dataset.lease) : openLease.delete(d.dataset.lease)); }, true);
 
 function openNote(id) {
   const l = data.listings.find((x) => x.id === id);

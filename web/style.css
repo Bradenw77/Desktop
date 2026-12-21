@@ -258,3 +258,17 @@ button.like.on { background: #fde7ec; color: #b0003a; border-color: #f4b3c2; fon
 .me-ph { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
 
 .warn-box { background: #fff3cd; color: #5c4400; border: 1px solid #e0c36a; border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: .92em; }
+/* Saved tab: one small row per saved place, tap to open its full card */
+.saved-item { border: 1px solid var(--line, #ddd); border-radius: 10px; margin: 6px 0; background: var(--card, #fff); }
+.saved-item > summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.saved-item > summary::-webkit-details-marker { display: none; }
+.saved-item > summary::after { content: "▾ details"; font-size: .8em; color: var(--muted); }
+.saved-item[open] > summary::after { content: '▴ hide'; }
+.si-title { font-weight: 600; }
+.si-sub { font-size: .88em; color: var(--muted); }
+.si-body { padding: 0 6px 6px; }
+.si-body > .card { margin: 0; border: 0; box-shadow: none; }
+#likedList > *, #savedList > * { min-width: 0; }
+.si-body .btns { flex-wrap: wrap; }
+.si-body .btns > * { flex: 1 1 28%; }
+.si-body .cover-key { flex-wrap: wrap; }

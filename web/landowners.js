@@ -130,7 +130,6 @@ const habitatFit = (l) => {
 const isFarm = (l) => (l.tags || []).includes('farm') || (l.cover ? (l.cover.crops || 0) + (l.cover['pasture/hay'] || 0) >= 30 : false);
 function filtered() {
   const [lo, hi] = ui.size.split('-').map(Number);
-  if (ui.status === 'liked') return leads.filter((l) => isLiked(l.id));
   // Saved places come off the list; they live on the Saved tab (and under the ♥ Saved chip).
   return leads.filter((l) => {
     if (isLiked(l.id)) return false;
@@ -251,7 +250,7 @@ function render() {
   const counts = {};
   for (const l of leads) { const s = st(l.id); counts[s] = (counts[s] || 0) + 1; }
   const due = leads.filter((l) => isDue(l.id)).length;
-  chips($('#landStatusChips'), [['open', 'Still open'], ['liked', '♥ Saved', likedOf('land').length], ...(due || ui.status === 'due' ? [['due', 'Check back now', due]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
+  chips($('#landStatusChips'), [['open', 'Still open'], ...(due || ui.status === 'due' ? [['due', 'Check back now', due]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
   const list = sorted(filtered());
   $('#landCount').textContent = `${list.length.toLocaleString('en-US')} landowners match · data from ${meta?.generated ? new Date(meta.generated).toLocaleDateString() : 'county tax maps'}`;
   $('#landList').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">No landowners match these filters.</div>';
@@ -518,9 +517,10 @@ $('#landSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveU
 for (const [id, k] of [['#landAbsentee', 'absentee'], ['#landWoods', 'woods'], ['#landCreek', 'creek'], ['#landMail', 'mail'], ['#landRoad', 'road']]) {
   $(id).onchange = (e) => { ui[k] = e.target.checked; shown = PAGE; saveUi(); render(); };
 }
-$('#landList').addEventListener('click', (e) => {
+// Card buttons work on this tab and on the Saved tab.
+document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-land]');
-  if (!b) return;
+  if (!b || !leads) return;
   const id = b.closest('[data-lid]').dataset.lid;
   if (b.dataset.land === 'map') openBoundary(leads.find((x) => x.id === id));
   if (b.dataset.land === 'letter') openLetter(id);
@@ -644,8 +644,9 @@ window.addEventListener('network:farms', (e) => {
 $('#landImport').onchange = (e) => { if (e.target.files[0]) importTrack(e.target.files[0]); e.target.value = ''; };
 
 if (ui.sort === 'acres') ui.sort = 'acres-desc';
-registerLikes('land', (id) => { const l = leads?.find((x) => x.id === id); return l ? { title: l.owner, sub: `${l.acres} ac · ${l.county} Co., ${l.state}${l.town ? ` · near ${l.town.name}` : ''}` } : { title: id }; });
-window.addEventListener('likes:open', (e) => { if (e.detail === 'land') { ui.status = 'liked'; shown = PAGE; saveUi(); render(); } });
+if (ui.status === 'liked') ui.status = 'open'; // saved places live on the Saved tab now
+registerLikes('land', (id) => { const l = leads?.find((x) => x.id === id); return l ? { title: l.owner, sub: `${l.acres} ac · ${l.county} Co., ${l.state}${l.town ? ` · near ${l.town.name}` : ''}` } : { title: id }; },
+  (id) => { const l = leads?.find((x) => x.id === id); return l ? card(l) : null; });
 window.addEventListener('likes:change', () => { if (leads) render(); });
 
 badge();
