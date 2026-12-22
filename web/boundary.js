@@ -1,6 +1,7 @@
 // Property-line map for the Landowners tab. Draws the owner's parcels (yellow) and the
 // neighbors (white) live from the county's public parcel map, over USGS satellite imagery.
 // Leaflet (BSD-2) is vendored in web/vendor/leaflet and only loaded the first time a map opens.
+import { featureMatchesPid, parcelOids, parcelWhere } from './parcelQuery.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const USGS = 'https://basemap.nationalmap.gov/arcgis/rest/services';
@@ -62,29 +63,60 @@ async function query(url, params) {
 }
 const oidOf = (j) => j.objectIdFieldName || (j.fields || []).find((f) => f.type === 'esriFieldTypeOID')?.name;
 
-// Find this owner's parcels: by stored object id first, and by the parcel's map point if the
-// county renumbered its features since the last refresh.
-async function ownerParcels(url, parcels) {
+function addShape(found, seen, pieces, p, feat, of) {
+  const rs = rings(feat.geometry);
+  if (!rs.length) return;
+  const oid = of ? feat.attributes?.[of] : null;
+  const key = oid != null ? `${String(p.id)}:${oid}` : null;
+  if (key && seen.has(key)) return;
+  if (key) seen.add(key);
+  const prev = found.get(p);
+  found.set(p, prev ? prev.concat(rs) : rs);
+  pieces.push(rs);
+}
+
+// Find this owner's parcels: stored object ids (all pieces when oids is present), then every
+// county feature with the same parcel number, then the parcel's map point if the county
+// renumbered its features since the last refresh.
+async function ownerParcels(url, parcels, idFields = []) {
   const found = new Map();
-  const ids = parcels.filter((p) => p.oid != null).map((p) => p.oid);
+  const pieces = [];
+  const seen = new Set();
+  const ids = [...new Set(parcels.flatMap(parcelOids))];
   if (ids.length) {
     const j = await query(url, { objectIds: ids.join(','), outFields: '*' });
     const of = oidOf(j);
     for (const f of j.features || []) {
-      const p = parcels.find((x) => String(x.oid) === String(f.attributes?.[of]));
+      const oid = f.attributes?.[of];
+      const p = parcels.find((x) => parcelOids(x).some((id) => String(id) === String(oid)));
       const rs = rings(f.geometry);
       if (!p || !rs.length) continue;
-      if (p.lat != null && km(center(rs), [p.lat, p.lon]) > 3) continue; // object id now points elsewhere
-      found.set(p, rs);
+      // A stale object id can point at a different property; parcel-number lookup below still fills those in.
+      if (p.lat != null && km(center(rs), [p.lat, p.lon]) > 3) continue;
+      addShape(found, seen, pieces, p, f, of);
     }
+  }
+  if (idFields.length) {
+    await Promise.all(parcels.filter((p) => p.id).map(async (p) => {
+      const where = parcelWhere(idFields, p.id);
+      if (!where) return;
+      try {
+        const j = await query(url, { where, outFields: '*' });
+        const of = oidOf(j);
+        for (const f of j.features || []) {
+          if (!featureMatchesPid(f.attributes, idFields, p.id)) continue;
+          addShape(found, seen, pieces, p, f, of);
+        }
+      } catch { /* oid / point lookup still used */ }
+    }));
   }
   await Promise.all(parcels.filter((p) => !found.has(p) && p.lat != null).map(async (p) => {
     try {
-      const j = await query(url, { geometry: `${p.lon},${p.lat}`, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: '' });
-      const rs = rings(j.features?.[0]?.geometry);
-      if (rs.length) found.set(p, rs);
+      const j = await query(url, { geometry: `${p.lon},${p.lat}`, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: '*' });
+      addShape(found, seen, pieces, p, j.features?.[0] || {}, oidOf(j));
     } catch { /* drawn as a pin below */ }
   }));
+  found.pieces = pieces;
   return found;
 }
 
@@ -130,13 +162,14 @@ export async function openBoundary(l) {
   else if (l.center) map.setView([l.center.lat, l.center.lon], 14);
 
   layersP ??= fetch('data/parcel-layers.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const url = (await layersP)[l.countyId]?.url;
+  const layer = (await layersP)[l.countyId] || {};
+  const url = layer.url;
   if (!url) { pins(l.parcels); $('#mapMsg').textContent = "This county's map isn't linked. Pins show each parcel's center."; return; }
 
   let found;
-  try { found = await ownerParcels(url, l.parcels); } catch (e) { found = new Map(); }
+  try { found = await ownerParcels(url, l.parcels, layer.id || []); } catch (e) { found = new Map(); }
   if (id !== openId) return;
-  const mine = [...found.values()];
+  const mine = found.pieces?.length ? found.pieces : [...found.values()];
   const drawn = L.featureGroup();
   for (const [p, rs] of found) {
     L.polygon(rs, { color: '#ffeb3b', weight: 3, fillColor: '#ffeb3b', fillOpacity: 0.12 })
@@ -187,9 +220,10 @@ $('#mapClose').onclick = () => $('#mapDialog').close();
 const merc = ([lat, lon]) => [lon * 20037508.34 / 180, Math.log(Math.tan(((90 + lat) * Math.PI) / 360)) * 6378137];
 export async function parcelMapHtml(l, { w = 900, h = 600 } = {}) {
   layersP ??= fetch('data/parcel-layers.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const url = (await layersP)[l.countyId]?.url;
+  const layer = (await layersP)[l.countyId] || {};
+  const url = layer.url;
   let shapes = [];
-  if (url) { try { shapes = [...(await ownerParcels(url, l.parcels)).values()].flat(); } catch { /* pins only */ } }
+  if (url) { try { shapes = [...(await ownerParcels(url, l.parcels, layer.id || [])).values()].flat(); } catch { /* pins only */ } }
   const pins = l.parcels.filter((p) => p.lat != null).map((p) => [p.lat, p.lon]);
   const pts = shapes.length ? shapes.flat() : pins;
   if (!pts.length) return '';

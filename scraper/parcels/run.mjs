@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid } from './arcgis.mjs';
+import { mergeParcelPiece, mergeRings } from './merge.mjs';
 import { classifyOwner, titleCase, ownerKey, canonicalOwnerKey, buildMail, mailState, groupOwnerParcels, parseAcresValue } from './owners.mjs';
 import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
 import { habitatFor, combineCover, woodsPct } from './habitat.mjs';
@@ -88,14 +89,14 @@ for (const county of counties) {
     if (!owner) continue;
     const acresR = Math.round(acres * 10) / 10;
     if (pid && byPid.has(pid)) {
-      const prev = byPid.get(pid);
-      prev.acres = Math.round((prev.acres + acresR) * 10) / 10;
+      mergeParcelPiece(byPid.get(pid), { oid, acres: acresR, lat: c?.y, lon: c?.x, link: pick(a, F.link), landClass: pick(a, F.landClass) });
       continue;
     }
     const { mail, careOf } = buildMail(a, F, county, { pick, joinF });
     const rec = {
       owner, careOf: pick(a, F.careOf) || careOf, mail,
-      oid, id: pid, acres: acresR, lat: c?.y, lon: c?.x, link: pick(a, F.link),
+      oid, oids: [oid], id: pid, acres: acresR, pieceAcres: [acresR], splitAcres: !!county.splitAcres,
+      lat: c?.y, lon: c?.x, link: pick(a, F.link),
       landClass: pick(a, F.landClass),
     };
     rec.key = `${county.id}:${rec.id || rec.oid}:${Math.round(rec.acres)}`;
@@ -138,21 +139,21 @@ for (const county of counties) {
   for (const { g } of cand) for (const p of g.parcels) {
     used.add(p.key);
     const e = cache[p.key];
-    if (p.acres >= cfg.habitatMinParcelAcres && (!fresh(e) || !e.road || !e.bld) && !flag('--no-habitat')) need.push(p);
+    if (p.acres >= cfg.habitatMinParcelAcres && (!fresh(e) || !e.road || !e.bld || (p.oids?.length > 1 && e.parts !== p.oids.length)) && !flag('--no-habitat')) need.push(p);
   }
   if (need.length) {
-    const geo = await geometries(county.url, res.oidField, need.map((p) => p.oid));
+    const geo = await geometries(county.url, res.oidField, [...new Set(need.flatMap((p) => p.oids?.length ? p.oids : [p.oid]))]);
     let done = 0;
     await pool(need, 8, async (p) => {
-      const gm = geo.get(p.oid);
+      const gm = mergeRings((p.oids?.length ? p.oids : [p.oid]).map((id) => geo.get(id)));
       if (!gm) return;
-      if (p.lat == null) { const c = ringCentroid(gm); if (c) { p.lat = c.y; p.lon = c.x; } }
+      if (p.lat == null || (p.oids && p.oids.length > 1)) { const c = ringCentroid(gm); if (c) { p.lat = c.y; p.lon = c.x; } }
       try {
         const old = cache[p.key];
         const hab = fresh(old) ? { cover: old.cover, water: old.water, at: old.at } : await habitatFor(gm);
         const road = old?.road || (await roadAccess(gm).catch(() => null));
         const bld = old?.bld || (await buildingsOn(gm).catch(() => null));
-        cache[p.key] = { ...hab, road, bld, lat: p.lat ?? old?.lat, lon: p.lon ?? old?.lon };
+        cache[p.key] = { ...hab, road, bld, lat: p.lat ?? old?.lat, lon: p.lon ?? old?.lon, parts: p.oids?.length || 1 };
       } catch {}
       if (++done % 200 === 0) {
         console.log(`  ${county.name}: habitat ${done}/${need.length}`);
@@ -195,7 +196,7 @@ for (const county of counties) {
       county: county.name, countyId: county.id, state: county.state, region: county.region,
       owner: titleCase(g.owner), careOf: g.careOf ? titleCase(g.careOf) : '', ownerType: cls.type, tags: cls.tags,
       mail: g.mail, distanceMi, absentee: absenteeBand(distanceMi, outOfState),
-      acres: Math.round(total), parcels: g.parcels.map(({ oid, id, acres, lat, lon, link }) => ({ oid, id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}) })),
+      acres: Math.round(total), parcels: g.parcels.map(({ oid, oids, id, acres, lat, lon, link }) => ({ oid, ...(oids?.length > 1 ? { oids } : {}), id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}) })),
       center: center && { lat: +center[0].toFixed(5), lon: +center[1].toFixed(5) },
       cover, woods: woodsPct(cover), streams: count || names.size ? { count, names: [...names].slice(0, 4) } : null,
       access: access ? { type: access, roads: [...roadNames].slice(0, 3) } : null,
@@ -224,7 +225,7 @@ meta.strong = leads.filter((l) => l.score >= 70).length;
 
 const payload = { generated: meta.generated, leads };
 // Parcel map layers so the app can draw property lines live from each county (public, no owner info).
-await writeFile(path.join(ROOT, 'data/parcel-layers.json'), JSON.stringify(Object.fromEntries(cfg.counties.map((c) => [c.id, { url: c.url }])), null, 1) + '\n');
+await writeFile(path.join(ROOT, 'data/parcel-layers.json'), JSON.stringify(Object.fromEntries(cfg.counties.map((c) => [c.id, { url: c.url, id: c.fields.id }])), null, 1) + '\n');
 // Town list for the "near town" filter (public Census data, no owner info).
 await writeFile(path.join(ROOT, 'data/places.json'), JSON.stringify({ source: 'US Census 2024 Gazetteer places (towns and CDPs)', places: placesIn(['SC', 'GA']) }) + '\n');
 if (plainOut) await writeFile(plainOut, JSON.stringify(payload, null, 1));
