@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyOwner, parseCityStateZip, zip5, titleCase, stateForZip, buildMail, mailState, normalizeOwnerName, groupOwnerParcels } from '../scraper/parcels/owners.mjs';
+import { classifyOwner, parseCityStateZip, zip5, titleCase, stateForZip, buildMail, mailState, normalizeOwnerName, groupOwnerParcels, parseAcresValue, splitCombinedMail, ownerKey } from '../scraper/parcels/owners.mjs';
+import { remapKeyedRecords, resolveLeadId } from '../web/leadIds.js';
+import { createHash } from 'node:crypto';
 import { clusterParcels } from '../scraper/parcels/cluster.mjs';
 import { encryptJSON, decryptJSON } from '../scraper/parcels/crypto.mjs';
 import { scoreLead, absenteeBand } from '../scraper/parcels/score.mjs';
@@ -327,6 +329,78 @@ test('same normalized name at different streets stays separate unless the land i
   ]);
   assert.equal(near.length, 1);
   assert.equal(acresOf(near[0]), 160);
+});
+
+test('saved and removed leads follow legacy ids after regrouping', () => {
+  const hash = (key) => createHash('sha1').update(key).digest('hex').slice(0, 10);
+  const oldA = `sc-orangeburg:${hash(ownerKey("Three B's LLC", { zip: '29115' }))}`;
+  const oldB = `sc-orangeburg:${hash(ownerKey('Three B S LLC', { zip: '29115' }))}`;
+  const current = 'sc-orangeburg:mergedowner';
+  const leads = [{ id: current, legacyIds: [oldA, oldB], owner: "Three B's LLC" }];
+  assert.equal(resolveLeadId(oldA, leads), current);
+  assert.equal(resolveLeadId(oldB, leads), current);
+  assert.equal(resolveLeadId(`${oldB}-2`, leads), current);
+  const likes = {
+    [oldA]: { id: oldA, kind: 'land', at: '2026-12-01T00:00:00.000Z', title: "Three B's LLC" },
+    [oldB]: { id: oldB, kind: 'land', at: '2026-12-02T00:00:00.000Z', nope: true, title: 'Three B S LLC' },
+    'sc-orangeburg:keepme': { id: 'sc-orangeburg:keepme', kind: 'land', at: '2026-12-03T00:00:00.000Z', title: 'Other' },
+  };
+  const remapped = remapKeyedRecords(likes, leads, 'at');
+  assert.equal(remapped[current].nope, true); // newer removed marker wins when two old ids collapse
+  assert.equal(remapped[current].id, current);
+  assert.ok(remapped['sc-orangeburg:keepme']);
+  assert.equal(remapped[oldA], undefined);
+  assert.equal(remapped[oldB], undefined);
+  const savedOnly = remapKeyedRecords({
+    [oldA]: { id: oldA, kind: 'land', at: '2026-12-01T00:00:00.000Z', title: "Three B's LLC" },
+  }, leads, 'at');
+  assert.equal(savedOnly[current].title, "Three B's LLC");
+  assert.equal(savedOnly[current].nope, undefined);
+  const track = remapKeyedRecords({
+    [oldB]: { id: oldB, status: 'queued', notes: 'wrote 12/1', updatedAt: '2026-12-04T00:00:00.000Z' },
+  }, leads, 'updatedAt');
+  assert.equal(track[current].notes, 'wrote 12/1');
+});
+
+test('WinGAP and Ocmulgee mailing lines parse cleanly', () => {
+  const pick = (a, f) => String((f || []).map((k) => a[k]).find((v) => v && String(v).trim() && v !== 'None') ?? '').trim();
+  const joinF = (a, f) => (f || []).map((k) => String(a[k] ?? '').trim()).filter((v) => v && v !== 'None').join(' ');
+  const wingap = { mailStreet: ['ADDRESS1', 'ADDRESS2', 'ADDRESS3'], mailCity: ['CITY'], mailState: ['STATE'], mailZip: ['ZIP_1'] };
+  let r = buildMail({ ADDRESS1: ' ', ADDRESS2: '10 BEGONIA ROAD', ADDRESS3: ' ', CITY: 'PORTAL', STATE: 'GA', ZIP_1: '30450' }, wingap, {}, { pick, joinF });
+  assert.equal(r.mail.street, '10 Begonia Road');
+  assert.equal(r.mail.zip, '30450');
+  r = buildMail({ ADDRESS1: 'C/O JONATHAN PARROTT', ADDRESS2: '3451 COUNTRY CLUB RD', CITY: 'VALDOSTA', STATE: 'GA', ZIP_1: '31605' }, wingap, {}, { pick, joinF });
+  assert.equal(r.careOf, 'Jonathan Parrott');
+  assert.equal(r.mail.street, '3451 Country Club Rd');
+  r = buildMail({ ADDRESS1: 'STEPHANIE LUCK, TRUSTEES', ADDRESS2: '1892 MOODY RD', CITY: 'BARNEY', STATE: 'GA', ZIP_1: '31625' }, wingap, {}, { pick, joinF });
+  assert.equal(r.careOf, 'Stephanie Luck, Trustees');
+  assert.equal(r.mail.street, '1892 Moody Rd');
+  const ocm = { mailStreet: ['MAIL_ADDRE', 'MAIL_AD_01', 'MAIL_AD_02'] };
+  r = buildMail({ MAIL_ADDRE: '1010 ABBEVILLE HWY', MAIL_AD_01: ' ', MAIL_AD_02: 'HAWKINSVILLE GA 31036' }, ocm, {}, { pick, joinF });
+  assert.equal(r.mail.street, '1010 Abbeville Hwy');
+  assert.equal(r.mail.city, 'Hawkinsville');
+  assert.equal(r.mail.state, 'GA');
+  assert.equal(r.mail.zip, '31036');
+  r = buildMail({ MAIL_ADDRE: '150 ROBERSON MILL RD MILLEDGEVILLE, GA 31061', MAIL_AD_01: ' ', MAIL_AD_02: ' ' }, ocm, {}, { pick, joinF });
+  assert.equal(r.mail.street, '150 Roberson Mill Rd');
+  assert.equal(r.mail.city, 'Milledgeville');
+  assert.equal(r.mail.zip, '31061');
+  assert.deepEqual(splitCombinedMail('150 ROBERSON MILL RD MILLEDGEVILLE, GA 31061').city, 'MILLEDGEVILLE');
+  assert.equal(parseAcresValue('183.68 Ac.'), 183.68);
+});
+
+test('new Georgia counties are configured and not left on the manual list', () => {
+  const ids = ['ga-bulloch', 'ga-irwin', 'ga-brooks', 'ga-effingham', 'ga-turner', 'ga-lowndes', 'ga-toombs', 'ga-pierce', 'ga-atkinson', 'ga-cook', 'ga-dougherty', 'ga-jones', 'ga-pulaski', 'ga-bleckley', 'ga-macon'];
+  for (const id of ids) assert.ok(cfg.counties.some((c) => c.id === id), id);
+  assert.equal(cfg.counties.find((c) => c.id === 'ga-macon').noMail, true);
+  assert.equal(cfg.counties.find((c) => c.id === 'ga-macon').fields.acres[0], 'Ac1');
+  assert.match(cfg.counties.find((c) => c.id === 'ga-jones').where, /MUNI_NAME IN/);
+  assert.deepEqual(cfg.counties.find((c) => c.id === 'ga-irwin').fields.owner, ['LASTNAME', 'FIRSTNAME']);
+  assert.deepEqual(cfg.counties.find((c) => c.id === 'ga-bulloch').fields.mailStreet, ['ADDRESS1', 'ADDRESS2', 'ADDRESS3']);
+  for (const name of ['Jones', 'Pulaski', 'Bleckley']) {
+    assert.ok(!(cfg.manualCounties || []).some((c) => c.name === name && c.state === 'GA'), name);
+  }
+  assert.equal(cfg.leadAcres.stretchMax, 400);
 });
 
 test('no-address counties still fuzzy-group by normalized name', () => {

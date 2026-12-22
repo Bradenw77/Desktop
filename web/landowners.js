@@ -3,7 +3,8 @@
 import { openBoundary, parcelMapHtml } from './boundary.js';
 import { report, isNew } from './seen.js';
 import { registerMail } from './mailout.js';
-import { isLiked, isHidden, likeButton, nopeButton, likedOf, register as registerLikes } from './likes.js';
+import { isLiked, isHidden, likeButton, nopeButton, likedOf, register as registerLikes, migrateLeadIds } from './likes.js';
+import { remapKeyedRecords } from './leadIds.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -81,6 +82,9 @@ async function unlock(pass, remember) {
     let payload;
     try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
     leads = payload.leads; meta = m;
+    migrateLeadIds(leads);
+    const remapped = remapKeyedRecords(track.items, leads, 'updatedAt');
+    if (remapped !== track.items) { track.items = remapped; saveTrack(); }
     // Your name and your dad's come inside the encrypted file, so they're filled in on any phone.
     if (payload.me) {
       track.me = track.me || {};

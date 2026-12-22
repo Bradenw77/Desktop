@@ -21,7 +21,7 @@ concurrency:
 jobs:
   leads:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:

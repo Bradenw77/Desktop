@@ -85,6 +85,23 @@ export function zip5(z) {
   return m ? m[0] : '';
 }
 
+// "183.68 Ac." and other county acre strings.
+export function parseAcresValue(v) {
+  const n = parseFloat(String(v ?? '').replace(/[^0-9.]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+const looksLikeStreet = (s) => /\d/.test(s) || /\b(P\s*O\s*BOX|PO BOX|POST OFFICE BOX|RR\s*\d|HC\s*\d)\b/i.test(s);
+const looksLikeCareOf = (s) => /^(C\s*\/\s*O|ATTN:?|%)\b/i.test(s);
+
+// "150 ROBERSON MILL RD MILLEDGEVILLE, GA 31061" -> street + city/state/zip
+export function splitCombinedMail(s) {
+  const t = T(s);
+  const m = t.match(/^(.*\d.*)\s+([A-Za-z][A-Za-z .'-]+?)\s*,?\s+([A-Za-z]{2})\s+(\d{5}(?:-?\d{4})?)$/);
+  if (!m || !STATE_ABBR.has(m[3].toUpperCase())) return null;
+  return { street: m[1].trim(), city: m[2].trim(), state: m[3].toUpperCase(), zip: zip5(m[4]) };
+}
+
 export function titleCase(s) {
   return T(s).toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase())
     .replace(/\b(Llc|Lp|Llp|Inc|Po|Ii|Iii|Iv|Pc|Pllc|Usa)\b/g, (w) => w.toUpperCase())
@@ -233,6 +250,7 @@ export function groupOwnerParcels(records) {
       mail: members.map((m) => m.mail).find((m) => m?.street && m?.zip) || members.map((m) => m.mail).find(Boolean) || null,
       parcels: members.map(({ owner, mail, careOf, landClass, ...p }) => p),
       landClass,
+      legacyKeys: [...new Set(members.map((m) => ownerKey(m.owner, m.mail)))],
     };
   });
 }
@@ -267,13 +285,32 @@ export function stateForZip(zip) {
 export function buildMail(a, F, county, { pick, joinF }) {
   if (county.noMail) return { mail: null, careOf: '' };
   let street = joinF(a, F.mailStreet), careOf = '';
-  const lines = (F.mailStreet || []).map((n) => T(a[n])).filter((v) => v && v !== 'None');
-  if (lines.length > 1 && /^C\s*\/\s*O\b/i.test(lines[0])) { careOf = T(lines[0].replace(/^C\s*\/\s*O\s*/i, '')); street = lines.slice(1).join(' '); }
+  let lines = (F.mailStreet || []).map((n) => T(a[n])).filter((v) => v && v !== 'None');
   let city = pick(a, F.mailCity), state = pick(a, F.mailState).toUpperCase(), zip = county.badZip ? '' : zip5(pick(a, F.mailZip));
   if (F.mailCityStateZip) {
     const p = parseCityStateZip(pick(a, F.mailCityStateZip));
     city = city || p.city; state = state || p.state; zip = county.badZip ? '' : p.zip || zip;
   }
+  // A trailing "CITY ST ZIP" line (Ocmulgee MAIL_AD_02) is the city line, not the street.
+  if (lines.length > 1) {
+    const tail = parseCityStateZip(lines[lines.length - 1]);
+    if (tail.state) {
+      city = city || tail.city; state = state || tail.state; zip = county.badZip ? '' : zip || tail.zip;
+      lines = lines.slice(0, -1);
+    }
+  }
+  if (lines.length === 1) {
+    const combined = splitCombinedMail(lines[0]);
+    if (combined) {
+      street = combined.street;
+      city = city || combined.city; state = state || combined.state; zip = county.badZip ? '' : zip || combined.zip;
+      lines = [combined.street];
+    }
+  }
+  if (lines.length > 1 && (looksLikeCareOf(lines[0]) || (!looksLikeStreet(lines[0]) && lines.slice(1).some(looksLikeStreet)))) {
+    careOf = T(lines[0].replace(/^(C\s*\/\s*O|ATTN:?|%)\s*/i, ''));
+    street = lines.slice(1).join(' ');
+  } else if (lines.length) street = lines.join(' ');
   if (state && !STATE_ABBR.has(state)) state = '';
   if (!street && !city) return { mail: null, careOf };
   const mail = { street: titleCase(street), city: titleCase(city), state, zip };
