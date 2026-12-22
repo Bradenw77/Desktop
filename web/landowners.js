@@ -453,7 +453,7 @@ If no → "I understand, thank you. Do you know any neighbors who might be open 
   ].filter(Boolean).join(' ');
   const terms = kind === 'permission'
     ? `It would be just the two of us, on foot and quiet. We’d sign a liability release, follow your rules, and pack out everything we bring in.${extras ? ` ${extras}` : ''}`
-    : `It would be just the two of us: no club, no guests, and we’d never sublease. We’d pay up front each year at a fair rate, carry liability insurance that names you, and follow your rules on when we come and where we drive.${extras ? ` ${extras}` : ''}`;
+    : `It would be just the two of us: no club, and we’d never sublease. We’d pay up front each year at a fair rate, carry liability insurance that names you, and follow your rules on when we come and where we drive.${extras ? ` ${extras}` : ''}`;
   const already = 'If it’s already leased or your family hunts it, I understand, and I’d be grateful if you kept our name for later.';
   const contact = `${why ? `${why} ` : ''}If you’re open to it, please ${reach}, and we’ll gladly drive up to meet you and walk the land.`;
   return `${date}\n\n${salutation(l)}\n\n${ask}\n\n${intro} ${fit}\n\n${terms}\n\n${already}\n\n${contact}\n\nThank you for considering us,\n\n\n${name} and ${dad}\n\nP.S. Even a quick “no” by text helps, and we won’t write again.\n`;
