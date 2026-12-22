@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T02:27:41.844Z",
+ "generated": "2026-12-22T02:37:47.954Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -24,8 +24,8 @@
    "name": "Hampton",
    "state": "SC",
    "towns": 9,
-   "lots": 586,
-   "homes": 291,
+   "lots": 594,
+   "homes": 294,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671"
   },
   {
@@ -34,7 +34,7 @@
    "state": "SC",
    "towns": 9,
    "lots": 1197,
-   "homes": 167,
+   "homes": 153,
    "viewer": "https://gisservices.dorchestercounty.net/imap/GISsplash.html"
   },
   {
@@ -43,7 +43,7 @@
    "state": "GA",
    "towns": 1,
    "lots": 4253,
-   "homes": 2030,
+   "homes": 2032,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search"
   },
   {
@@ -52,7 +52,7 @@
    "state": "GA",
    "towns": 7,
    "lots": 1703,
-   "homes": 143,
+   "homes": 140,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=HoustonCountyGA&Layer=Parcels&PageType=Search"
   },
   {
@@ -88,7 +88,7 @@
    "state": "GA",
    "towns": 2,
    "lots": 351,
-   "homes": 122,
+   "homes": 116,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search"
   },
   {
@@ -105,8 +105,8 @@
    "name": "Lexington",
    "state": "SC",
    "towns": 16,
-   "lots": 2566,
-   "homes": 644,
+   "lots": 2567,
+   "homes": 624,
    "viewer": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc"
   },
   {
@@ -115,7 +115,7 @@
    "state": "SC",
    "towns": 3,
    "lots": 815,
-   "homes": 128,
+   "homes": 123,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1154&LayerID=30904&PageTypeID=2&PageID=12532"
   },
   {
@@ -124,7 +124,7 @@
    "state": "SC",
    "towns": 10,
    "lots": 2225,
-   "homes": 430,
+   "homes": 422,
    "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html"
   },
   {
@@ -133,7 +133,7 @@
    "state": "GA",
    "towns": 9,
    "lots": 802,
-   "homes": 313,
+   "homes": 307,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EmanuelCountyGA&Layer=Parcels&PageType=Search"
   },
   {
@@ -151,24 +151,169 @@
    "state": "SC",
    "towns": 7,
    "lots": 927,
-   "homes": 329,
+   "homes": 326,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643"
+  },
+  {
+   "id": "sc-calhoun",
+   "name": "Calhoun",
+   "state": "SC",
+   "towns": 2,
+   "lots": 122,
+   "homes": 43,
+   "viewer": "https://gis.aecomonline.net/Calhounparcel/"
+  },
+  {
+   "id": "ga-bulloch",
+   "name": "Bulloch",
+   "state": "GA",
+   "towns": 5,
+   "lots": 705,
+   "homes": 174,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BullochCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-irwin",
+   "name": "Irwin",
+   "state": "GA",
+   "towns": 2,
+   "lots": 156,
+   "homes": 56,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=IrwinCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-brooks",
+   "name": "Brooks",
+   "state": "GA",
+   "towns": 4,
+   "lots": 307,
+   "homes": 81,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BrooksCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-effingham",
+   "name": "Effingham",
+   "state": "GA",
+   "towns": 5,
+   "lots": 548,
+   "homes": 183,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EffinghamCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-turner",
+   "name": "Turner",
+   "state": "GA",
+   "towns": 3,
+   "lots": 297,
+   "homes": 63,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=turnerCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-lowndes",
+   "name": "Lowndes",
+   "state": "GA",
+   "towns": 6,
+   "lots": 1365,
+   "homes": 256,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=LowndesCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-toombs",
+   "name": "Toombs",
+   "state": "GA",
+   "towns": 4,
+   "lots": 803,
+   "homes": 230,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=ToombsCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-pierce",
+   "name": "Pierce",
+   "state": "GA",
+   "towns": 4,
+   "lots": 565,
+   "homes": 184,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PierceCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-atkinson",
+   "name": "Atkinson",
+   "state": "GA",
+   "towns": 2,
+   "lots": 207,
+   "homes": 56,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=AtkinsonCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-cook",
+   "name": "Cook",
+   "state": "GA",
+   "towns": 4,
+   "lots": 530,
+   "homes": 144,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=CookCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-dougherty",
+   "name": "Dougherty",
+   "state": "GA",
+   "towns": 1,
+   "lots": 1411,
+   "homes": 150,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoughertyCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-jones",
+   "name": "Jones",
+   "state": "GA",
+   "towns": 2,
+   "lots": 14,
+   "homes": 3,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=JonesCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-pulaski",
+   "name": "Pulaski",
+   "state": "GA",
+   "towns": 2,
+   "lots": 13,
+   "homes": 4,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PulaskiCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-bleckley",
+   "name": "Bleckley",
+   "state": "GA",
+   "towns": 2,
+   "lots": 19,
+   "homes": 8,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BleckleyCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-macon",
+   "name": "Macon",
+   "state": "GA",
+   "towns": 5,
+   "lots": 301,
+   "homes": 95,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
  "excluded": {
-  "business-owned": 5501,
-  "timber company": 11,
-  "government": 1380,
-  "church/nonprofit": 636,
-  "utility": 133,
-  "no owner on record": 131,
-  "over 99 acres": 34,
-  "no home, owner lives elsewhere": 751,
-  "under 1 acre of woods": 3333,
-  "no land cover reading": 10,
-  "conservation": 15,
+  "business-owned": 7359,
+  "timber company": 83,
+  "government": 2385,
+  "church/nonprofit": 895,
+  "utility": 177,
+  "hoa/poa": 609,
+  "no owner on record": 197,
+  "over 99 acres": 55,
+  "no home, owner lives elsewhere": 933,
+  "under 1 acre of woods": 4576,
+  "no land cover reading": 13,
+  "conservation": 16,
   "hunting club": 1
  },
- "total": 5606,
- "newCount": 2228
+ "total": 7276,
+ "newCount": 1749
 }
