@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid } from './arcgis.mjs';
-import { classifyOwner, titleCase, ownerKey, buildMail, mailState } from './owners.mjs';
+import { classifyOwner, titleCase, ownerKey, canonicalOwnerKey, buildMail, mailState, groupOwnerParcels, parseAcresValue } from './owners.mjs';
 import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
 import { habitatFor, combineCover, woodsPct } from './habitat.mjs';
 import { buildingsOn, sumBuildings } from './buildings.mjs';
@@ -42,8 +42,10 @@ if (!passphrase && !plainOut) {
 const T = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const pick = (a, names = []) => { for (const n of names) { const v = T(a[n]); if (v && v !== 'None' && v !== '0') return v; } return ''; };
 const joinF = (a, names = []) => names.map((n) => T(a[n])).filter((v) => v && v !== 'None').join(' ');
-const num = (v) => { const n = parseFloat(String(v ?? '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
+const num = (v) => parseAcresValue(v);
 const acresOf = (a, names) => { for (const n of names) { const v = num(a[n]); if (v > 0) return v; } return 0; };
+const leadHash = (key) => createHash('sha1').update(key).digest('hex').slice(0, 10);
+const leadId = (countyId, key, piece) => `${countyId}:${leadHash(key)}${piece ? `-${piece + 1}` : ''}`;
 
 // ---- habitat cache ----
 const cachePath = path.join(ROOT, 'cache/habitat.json');
@@ -72,31 +74,41 @@ for (const county of counties) {
     continue;
   }
   const lastEdit = res.info.editingInfo?.dataLastEditDate;
-  // Parcels >= parcelMinAcres, grouped by owner.
-  const owners = new Map();
-  const seen = new Set(); // some county layers list a parcel twice (current and next tax year)
+  // Parcels >= parcelMinAcres. Fuzzy owner grouping runs after locations are filled in, and
+  // before the 100-400 acre filter and spatial clustering.
+  const bag = [];
+  const byPid = new Map(); // some layers split one tax parcel into several polygons
   for (const { oid, a, c: c0 } of res.rows) {
     const c = c0 || (F.lat && num(a[F.lat[0]]) ? { y: num(a[F.lat[0]]), x: -Math.abs(num(a[F.lon[0]])) } : null);
     const acres = acresOf(a, F.acres);
-    if (acres < cfg.parcelMinAcres) continue;
     const pid = pick(a, F.id).replace(/[.\s]+$/, '');
     // Some layers carry label rows ("CHURCH", "ALLENDALE CO") in the id field: keep only real parcel numbers.
     if (county.idPattern && !new RegExp(county.idPattern).test(pid)) continue;
-    if (pid && seen.has(pid)) continue;
-    seen.add(pid);
     const owner = joinF(a, F.owner);
+    if (!owner) continue;
+    const acresR = Math.round(acres * 10) / 10;
+    if (pid && byPid.has(pid)) {
+      const prev = byPid.get(pid);
+      prev.acres = Math.round((prev.acres + acresR) * 10) / 10;
+      continue;
+    }
     const { mail, careOf } = buildMail(a, F, county, { pick, joinF });
-    const key = ownerKey(owner, mail);
-    if (!owners.has(key)) owners.set(key, { owner, careOf: pick(a, F.careOf) || careOf, mail, parcels: [], landClass: new Set() });
-    const g = owners.get(key);
-    g.parcels.push({ oid, id: pick(a, F.id).replace(/[.\s]+$/, ''), acres: Math.round(acres * 10) / 10, lat: c?.y, lon: c?.x, link: pick(a, F.link) });
-    const lc = pick(a, F.landClass);
-    if (lc) g.landClass.add(lc);
+    const rec = {
+      owner, careOf: pick(a, F.careOf) || careOf, mail,
+      oid, id: pid, acres: acresR, lat: c?.y, lon: c?.x, link: pick(a, F.link),
+      landClass: pick(a, F.landClass),
+    };
+    rec.key = `${county.id}:${rec.id || rec.oid}:${Math.round(rec.acres)}`;
+    if (rec.lat == null && cache[rec.key]?.lat != null) { rec.lat = cache[rec.key].lat; rec.lon = cache[rec.key].lon; }
+    bag.push(rec);
+    if (pid) byPid.set(pid, rec);
   }
+  for (let i = bag.length - 1; i >= 0; i--) if (bag[i].acres < cfg.parcelMinAcres) bag.splice(i, 1);
+  const owners = groupOwnerParcels(bag);
 
-  const stats = { id: county.id, name: county.name, state: county.state, region: county.region, parcels: res.rows.length, owners: owners.size, leads: 0, viewer: county.viewer, note: county.note || null, dataDate: lastEdit ? new Date(lastEdit).toISOString().slice(0, 10) : null };
+  const stats = { id: county.id, name: county.name, state: county.state, region: county.region, parcels: res.rows.length, owners: owners.length, leads: 0, viewer: county.viewer, note: county.note || null, dataDate: lastEdit ? new Date(lastEdit).toISOString().slice(0, 10) : null };
   const cand = [];
-  for (const g of owners.values()) {
+  for (const g of owners) {
     const cls = classifyOwner(g.owner);
     const ownerTotal = g.parcels.reduce((s, p) => s + p.acres, 0);
     let why = cls.exclude;
@@ -104,7 +116,7 @@ for (const county of counties) {
     if (why) { meta.excluded[why] = (meta.excluded[why] || 0) + 1; continue; }
     // Locations from the layer, or from the cache of earlier runs, so tracts can be grouped by distance.
     for (const p of g.parcels) {
-      p.key = `${county.id}:${p.id || p.oid}:${Math.round(p.acres)}`;
+      p.key = p.key || `${county.id}:${p.id || p.oid}:${Math.round(p.acres)}`;
       if (p.lat == null && cache[p.key]?.lat != null) { p.lat = cache[p.key].lat; p.lon = cache[p.key].lon; }
     }
     // One lead per set of tracts you could lease together: same owner, within about 2 miles of each other.
@@ -173,8 +185,13 @@ for (const county of counties) {
     }
     const town = center ? nearestPlace(center[0], center[1], county.state) : null;
     const lead = {
-      // The owner's biggest piece keeps the id earlier versions used, so outreach notes stay attached.
-      id: `${county.id}:${createHash('sha1').update(ownerKey(g.owner, g.mail)).digest('hex').slice(0, 10)}${piece ? `-${piece + 1}` : ''}`,
+      // Keep the pre-fuzzy id (exact owner name + ZIP) so saved/removed leads stay attached.
+      // legacyIds lists every earlier spelling that grouped into this owner.
+      id: leadId(county.id, ownerKey(g.owner, g.mail), piece),
+      legacyIds: [...new Set([
+        ...(g.legacyKeys || []).map((k) => leadId(county.id, k, piece)),
+        leadId(county.id, canonicalOwnerKey(g.owner, g.mail), piece),
+      ])].filter((x) => x !== leadId(county.id, ownerKey(g.owner, g.mail), piece)),
       county: county.name, countyId: county.id, state: county.state, region: county.region,
       owner: titleCase(g.owner), careOf: g.careOf ? titleCase(g.careOf) : '', ownerType: cls.type, tags: cls.tags,
       mail: g.mail, distanceMi, absentee: absenteeBand(distanceMi, outOfState),

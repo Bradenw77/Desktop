@@ -646,6 +646,546 @@
         ]
       },
       "viewer": "https://gis.aecomonline.net/Calhounparcel/"
+    },
+    {
+      "id": "ga-bulloch",
+      "name": "Bulloch",
+      "state": "GA",
+      "region": "East Georgia",
+      "url": "https://services6.arcgis.com/XxfLDid4CNOqpdhy/ArcGIS/rest/services/Parcelswithparcelno/FeatureServer/0",
+      "where": "TOTALACRES >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_NO"
+        ],
+        "acres": [
+          "TOTALACRES"
+        ],
+        "owner": [
+          "LASTNAME",
+          "FIRSTNAME"
+        ],
+        "mailStreet": [
+          "ADDRESS1",
+          "ADDRESS2",
+          "ADDRESS3"
+        ],
+        "mailCity": [
+          "CITY"
+        ],
+        "mailState": [
+          "STATE"
+        ],
+        "mailZip": [
+          "ZIP"
+        ],
+        "landClass": [
+          "DIGCLASS"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BullochCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-irwin",
+      "name": "Irwin",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://www.sgrcmaps.com/alma/rest/services/Irwin/ParcelInformation/MapServer/5",
+      "where": "TOTALACRES >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_NO"
+        ],
+        "acres": [
+          "TOTALACRES"
+        ],
+        "owner": [
+          "LASTNAME",
+          "FIRSTNAME"
+        ],
+        "mailStreet": [
+          "ADDRESS1",
+          "ADDRESS2",
+          "ADDRESS3"
+        ],
+        "mailCity": [
+          "CITY"
+        ],
+        "mailState": [
+          "STATE"
+        ],
+        "mailZip": [
+          "ZIP_1",
+          "ZIP"
+        ],
+        "landClass": [
+          "DIGCLASS"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=IrwinCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-brooks",
+      "name": "Brooks",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://www.sgrcmaps.com/alma/rest/services/Brooks/Boundaries/MapServer/0",
+      "where": "TOTALACRES >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_NO"
+        ],
+        "acres": [
+          "TOTALACRES",
+          "ACRES"
+        ],
+        "owner": [
+          "LASTNAME",
+          "FIRSTNAME"
+        ],
+        "mailStreet": [
+          "ADDRESS1",
+          "ADDRESS2",
+          "ADDRESS3"
+        ],
+        "mailCity": [
+          "CITY"
+        ],
+        "mailState": [
+          "STATE"
+        ],
+        "mailZip": [
+          "ZIP_1",
+          "ZIP"
+        ],
+        "landClass": [
+          "DIGCLASS"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BrooksCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-effingham",
+      "name": "Effingham",
+      "state": "GA",
+      "region": "East Georgia",
+      "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Effingham_County_GA_Parcels/FeatureServer/0",
+      "where": "TOTALACRES >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_NO"
+        ],
+        "acres": [
+          "TOTALACRES",
+          "ACRES"
+        ],
+        "owner": [
+          "LASTNAME"
+        ],
+        "mailStreet": [
+          "address1",
+          "address2",
+          "address3"
+        ],
+        "mailCity": [
+          "city"
+        ],
+        "mailState": [
+          "state"
+        ],
+        "mailZip": [
+          "zip"
+        ],
+        "landClass": [
+          "DIGCLASS"
+        ],
+        "mailCityStateZip": [
+          "CityStateZ"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EffinghamCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-turner",
+      "name": "Turner",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://www.sgrcmaps.com/alma/rest/services/Turner/TurnerParcels/MapServer/0",
+      "where": "totalacres >= 15",
+      "fields": {
+        "id": [
+          "Parcel_No"
+        ],
+        "acres": [
+          "totalacres",
+          "Deed_Acres",
+          "Draw_Acres"
+        ],
+        "owner": [
+          "lastname",
+          "firstname"
+        ],
+        "mailStreet": [
+          "address1",
+          "address2",
+          "address3"
+        ],
+        "mailCity": [
+          "city"
+        ],
+        "mailState": [
+          "state"
+        ],
+        "mailZip": [
+          "zip_code",
+          "zip"
+        ],
+        "landClass": [
+          "digclass"
+        ],
+        "link": [
+          "qPub_Link"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=turnerCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-lowndes",
+      "name": "Lowndes",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://services3.arcgis.com/fYt1jp3hqamxgSvI/arcgis/rest/services/TaxParcel/FeatureServer/0",
+      "where": "TOTALACRES >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_NO"
+        ],
+        "acres": [
+          "TOTALACRES"
+        ],
+        "owner": [
+          "LASTNAME"
+        ],
+        "mailStreet": [
+          "ADDRESS2"
+        ],
+        "mailCity": [
+          "CITY"
+        ],
+        "mailState": [
+          "STATE"
+        ],
+        "mailZip": [
+          "ZIP"
+        ],
+        "landClass": [
+          "DIGCLASS"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=LowndesCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-toombs",
+      "name": "Toombs",
+      "state": "GA",
+      "region": "East Georgia",
+      "url": "https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Toombs_County_Wide_View/FeatureServer/19",
+      "where": "totalacres >= 15",
+      "fields": {
+        "id": [
+          "Parcel_No"
+        ],
+        "acres": [
+          "totalacres",
+          "Deed_Acres",
+          "Draw_Acres"
+        ],
+        "owner": [
+          "lastname",
+          "firstname"
+        ],
+        "mailStreet": [
+          "address1",
+          "address2",
+          "address3"
+        ],
+        "mailCity": [
+          "city"
+        ],
+        "mailState": [
+          "state"
+        ],
+        "mailZip": [
+          "zip_code",
+          "zip"
+        ],
+        "landClass": [
+          "digclass"
+        ],
+        "link": [
+          "qPub_Link"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=ToombsCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-pierce",
+      "name": "Pierce",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://www.sgrcmaps.com/alma/rest/services/Pierce/ParcelInformation/MapServer/0",
+      "where": "TOTALACRES >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_NO"
+        ],
+        "acres": [
+          "TOTALACRES"
+        ],
+        "owner": [
+          "LASTNAME",
+          "FIRSTNAME"
+        ],
+        "mailStreet": [
+          "ADDRESS1",
+          "ADDRESS2",
+          "ADDRESS3"
+        ],
+        "mailCity": [
+          "CITY"
+        ],
+        "mailState": [
+          "STATE"
+        ],
+        "mailZip": [
+          "ZIP_1",
+          "ZIP"
+        ],
+        "landClass": [
+          "DIGCLASS"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PierceCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-atkinson",
+      "name": "Atkinson",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://www.sgrcmaps.com/alma/rest/services/Atkinson/PropertyInformation/MapServer/1",
+      "where": "TOTALACRES >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_NO"
+        ],
+        "acres": [
+          "TOTALACRES"
+        ],
+        "owner": [
+          "LASTNAME",
+          "FIRSTNAME"
+        ],
+        "mailStreet": [
+          "ADDRESS1",
+          "ADDRESS2",
+          "ADDRESS3"
+        ],
+        "mailCity": [
+          "CITY"
+        ],
+        "mailState": [
+          "STATE"
+        ],
+        "mailZip": [
+          "ZIP_1",
+          "ZIP"
+        ],
+        "landClass": [
+          "DIGCLASS"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=AtkinsonCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-cook",
+      "name": "Cook",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://www.sgrcmaps.com/alma/rest/services/Cook/Cook_Parcels/MapServer/0",
+      "where": "totalacres >= 15",
+      "fields": {
+        "id": [
+          "Parcel_No"
+        ],
+        "acres": [
+          "totalacres",
+          "Deed_Acres",
+          "Draw_Acres"
+        ],
+        "owner": [
+          "lastname",
+          "firstname"
+        ],
+        "mailStreet": [
+          "address1",
+          "address2",
+          "address3"
+        ],
+        "mailCity": [
+          "city"
+        ],
+        "mailState": [
+          "state"
+        ],
+        "mailZip": [
+          "zip_code",
+          "zip"
+        ],
+        "landClass": [
+          "digclass"
+        ],
+        "link": [
+          "qPub_Link"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=CookCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-dougherty",
+      "name": "Dougherty",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/Parcels_Public_View/FeatureServer/0",
+      "where": "CalcAcre >= 15",
+      "fields": {
+        "id": [
+          "ParcelNum"
+        ],
+        "acres": [
+          "CalcAcre",
+          "TotalAcerage"
+        ],
+        "owner": [
+          "Name"
+        ],
+        "mailStreet": [
+          "MailAddress1",
+          "MailAddress2"
+        ],
+        "mailCity": [
+          "MailCity"
+        ],
+        "mailState": [
+          "MailState"
+        ],
+        "mailZip": [
+          "MailZip"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoughertyCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-jones",
+      "name": "Jones",
+      "state": "GA",
+      "region": "Middle Georgia",
+      "url": "https://services5.arcgis.com/Qgy791PwCQvVznG0/arcgis/rest/services/Parcels_merge_OcmulgeeCounties_over20acres/FeatureServer/0",
+      "where": "MUNI_NAME IN ('Gray-Macon East', 'Round Oak')",
+      "fields": {
+        "id": [
+          "PARCEL_ID"
+        ],
+        "acres": [
+          "ACREAGE",
+          "CALC_ACREA"
+        ],
+        "owner": [
+          "OWNER"
+        ],
+        "mailStreet": [
+          "MAIL_ADDRE",
+          "MAIL_AD_01",
+          "MAIL_AD_02"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=JonesCountyGA&Layer=Parcels&PageType=Search",
+      "note": "2020 Ocmulgee regional snapshot: confirm the owner on the county qPublic page before writing."
+    },
+    {
+      "id": "ga-pulaski",
+      "name": "Pulaski",
+      "state": "GA",
+      "region": "Middle Georgia",
+      "url": "https://services5.arcgis.com/Qgy791PwCQvVznG0/arcgis/rest/services/Parcels_merge_OcmulgeeCounties_over20acres/FeatureServer/0",
+      "where": "MUNI_NAME IN ('Finleyson', 'Hartford', 'Hawkinsville')",
+      "fields": {
+        "id": [
+          "PARCEL_ID"
+        ],
+        "acres": [
+          "ACREAGE",
+          "CALC_ACREA"
+        ],
+        "owner": [
+          "OWNER"
+        ],
+        "mailStreet": [
+          "MAIL_ADDRE",
+          "MAIL_AD_01",
+          "MAIL_AD_02"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PulaskiCountyGA&Layer=Parcels&PageType=Search",
+      "note": "2020 Ocmulgee regional snapshot: confirm the owner on the county qPublic page before writing."
+    },
+    {
+      "id": "ga-bleckley",
+      "name": "Bleckley",
+      "state": "GA",
+      "region": "Middle Georgia",
+      "url": "https://services5.arcgis.com/Qgy791PwCQvVznG0/arcgis/rest/services/Parcels_merge_OcmulgeeCounties_over20acres/FeatureServer/0",
+      "where": "MUNI_NAME IN ('Cochran', 'Northeast Bleckley')",
+      "fields": {
+        "id": [
+          "PARCEL_ID"
+        ],
+        "acres": [
+          "ACREAGE",
+          "CALC_ACREA"
+        ],
+        "owner": [
+          "OWNER"
+        ],
+        "mailStreet": [
+          "MAIL_ADDRE",
+          "MAIL_AD_01",
+          "MAIL_AD_02"
+        ]
+      },
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BleckleyCountyGA&Layer=Parcels&PageType=Search",
+      "note": "2020 Ocmulgee regional snapshot: confirm the owner on the county qPublic page before writing."
+    },
+    {
+      "id": "ga-macon",
+      "name": "Macon",
+      "state": "GA",
+      "region": "Middle Georgia",
+      "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/ArcGIS/rest/services/Parcels12_2018/FeatureServer/0",
+      "where": "1=1",
+      "fields": {
+        "id": [
+          "Parcel_Num"
+        ],
+        "acres": [
+          "Ac1"
+        ],
+        "owner": [
+          "Owner"
+        ]
+      },
+      "noMail": true,
+      "note": "2018 county map: owner name and acreage only. Address is the situs road, not a mailing address. Look up the owner's mailing address on qPublic.",
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconCountyGA&Layer=Parcels&PageType=Search"
     }
   ],
   "manualCounties": [
@@ -666,11 +1206,6 @@
       "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=795&LayerID=11833&PageTypeID=1&PageID=5731"
     },
     {
-      "name": "Jones",
-      "state": "GA",
-      "url": "https://qpublic.schneidercorp.com/Application.aspx?App=JonesCountyGA&Layer=Parcels&PageType=Search"
-    },
-    {
       "name": "Baldwin",
       "state": "GA",
       "url": "https://qpublic.schneidercorp.com/Application.aspx?App=BaldwinCountyGA&Layer=Parcels&PageType=Search"
@@ -679,16 +1214,6 @@
       "name": "Laurens",
       "state": "GA",
       "url": "https://qpublic.schneidercorp.com/Application.aspx?App=LaurensCountyGA&Layer=Parcels&PageType=Search"
-    },
-    {
-      "name": "Bleckley",
-      "state": "GA",
-      "url": "https://qpublic.schneidercorp.com/Application.aspx?App=BleckleyCountyGA&Layer=Parcels&PageType=Search"
-    },
-    {
-      "name": "Pulaski",
-      "state": "GA",
-      "url": "https://qpublic.schneidercorp.com/Application.aspx?App=PulaskiCountyGA&Layer=Parcels&PageType=Search"
     },
     {
       "name": "Putnam",

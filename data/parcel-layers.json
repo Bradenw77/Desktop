@@ -6,7 +6,7 @@
   "url": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/Public_Data/FeatureServer/2"
  },
  "sc-hampton": {
-  "url": "https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/Parcels_Published_view/FeatureServer/1"
+  "url": "https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/AGOL_gdb/FeatureServer/1"
  },
  "sc-dorchester": {
   "url": "https://services.arcgis.com/ehmkfEMN55hUsomR/arcgis/rest/services/Parcel_PUBLIC/FeatureServer/0"
@@ -49,5 +49,53 @@
  },
  "sc-barnwell": {
   "url": "https://services8.arcgis.com/qqnlHdXochyJPfSY/arcgis/rest/services/Parcel_Data_Cama/FeatureServer/0"
+ },
+ "sc-calhoun": {
+  "url": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels_Will/FeatureServer/0"
+ },
+ "ga-bulloch": {
+  "url": "https://services6.arcgis.com/XxfLDid4CNOqpdhy/ArcGIS/rest/services/Parcelswithparcelno/FeatureServer/0"
+ },
+ "ga-irwin": {
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Irwin/ParcelInformation/MapServer/5"
+ },
+ "ga-brooks": {
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Brooks/Boundaries/MapServer/0"
+ },
+ "ga-effingham": {
+  "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Effingham_County_GA_Parcels/FeatureServer/0"
+ },
+ "ga-turner": {
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Turner/TurnerParcels/MapServer/0"
+ },
+ "ga-lowndes": {
+  "url": "https://services3.arcgis.com/fYt1jp3hqamxgSvI/arcgis/rest/services/TaxParcel/FeatureServer/0"
+ },
+ "ga-toombs": {
+  "url": "https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Toombs_County_Wide_View/FeatureServer/19"
+ },
+ "ga-pierce": {
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Pierce/ParcelInformation/MapServer/0"
+ },
+ "ga-atkinson": {
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Atkinson/PropertyInformation/MapServer/1"
+ },
+ "ga-cook": {
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Cook/Cook_Parcels/MapServer/0"
+ },
+ "ga-dougherty": {
+  "url": "https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/Parcels_Public_View/FeatureServer/0"
+ },
+ "ga-jones": {
+  "url": "https://services5.arcgis.com/Qgy791PwCQvVznG0/arcgis/rest/services/Parcels_merge_OcmulgeeCounties_over20acres/FeatureServer/0"
+ },
+ "ga-pulaski": {
+  "url": "https://services5.arcgis.com/Qgy791PwCQvVznG0/arcgis/rest/services/Parcels_merge_OcmulgeeCounties_over20acres/FeatureServer/0"
+ },
+ "ga-bleckley": {
+  "url": "https://services5.arcgis.com/Qgy791PwCQvVznG0/arcgis/rest/services/Parcels_merge_OcmulgeeCounties_over20acres/FeatureServer/0"
+ },
+ "ga-macon": {
+  "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/ArcGIS/rest/services/Parcels12_2018/FeatureServer/0"
  }
 }

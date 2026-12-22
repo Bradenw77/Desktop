@@ -22,6 +22,21 @@
     "ga-emanuel": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
     "sc-bamberg": { "bldg": ["txTtBldgsN"] },
     "sc-barnwell": { "occ": ["Owner_Occupied"], "site": ["Street_Number_E911", "Street_Name_E911"], "bldg": ["Tot_Number_Bldgs"], "use": ["Resdntial"] },
-    "sc-calhoun": { "site": ["Property_E911_Address"] }
+    "sc-calhoun": { "site": ["Property_E911_Address"] },
+    "ga-bulloch": { "site": ["HOUSE_NO", "STREET_NAM"] },
+    "ga-irwin": { "occ": ["HOMEEXEMPT"], "site": ["HOUSE_NO", "STREET_NAM"] },
+    "ga-brooks": { "occ": ["HOMEEXEMPT"], "site": ["HOUSE_NO", "STREET_NAM"] },
+    "ga-effingham": { "occ": ["HOMEEXEMPT"], "site": ["StreetAdd"] },
+    "ga-turner": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
+    "ga-lowndes": { "site": ["HOUSE_NO", "STREET_NAM"], "bldg": ["BLDG_VAL"] },
+    "ga-toombs": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
+    "ga-pierce": { "occ": ["HOMEEXEMPT"], "site": ["HOUSE_NO", "STREET_NAM"] },
+    "ga-atkinson": { "occ": ["HOMEEXEMPT"], "site": ["HOUSE_NO", "STREET_NAM"] },
+    "ga-cook": { "occ": ["homeexempt"], "site": ["house_no", "street_nam"] },
+    "ga-dougherty": { "site": ["Address"], "bldg": ["YearBuiltInt"] },
+    "ga-jones": { "site": ["SITUS"], "bldg": ["BLDG_SQFT"] },
+    "ga-pulaski": { "site": ["SITUS"], "bldg": ["BLDG_SQFT"] },
+    "ga-bleckley": { "site": ["SITUS"], "bldg": ["BLDG_SQFT"] },
+    "ga-macon": { "site": ["Address"] }
   }
 }

@@ -1,5 +1,6 @@
 // One-tap "Save" for landowners, bow lots and land for sale (lease listings keep their own Save on Matches).
 // Saved items stay on this phone and show up together on the Saved tab.
+import { remapKeyedRecords } from './leadIds.js';
 const KEY = 'leaseScout.likes.v1';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let likes = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
@@ -15,6 +16,14 @@ export const count = () => Object.values(likes).filter(live).length;
 export const allLikes = () => likes;
 // "✕ Remove": the same store marks places you don't want, so they're hidden on every tab and backed up too.
 export const isHidden = (id) => !!likes[id]?.nope;
+// After a leads refresh, rewrite saved/removed ids that now point at a regrouped owner.
+export function migrateLeadIds(leads) {
+  const next = remapKeyedRecords(likes, leads, 'at');
+  if (next === likes) return false;
+  likes = next;
+  save();
+  return true;
+}
 export const hiddenOf = () => Object.values(likes).filter((x) => x && x.nope);
 export const nopeButton = (id, kind, title) => `<button type="button" class="nope" data-nope="${esc(id)}" data-nope-kind="${kind}" data-nope-title="${esc(title || '')}" title="Remove: not interested" aria-label="Remove">✕ Remove</button>`;
 const KIND_NAME = { matches: 'Matches', land: 'Landowners', bow: 'Bow lots', sale: 'For sale' };
