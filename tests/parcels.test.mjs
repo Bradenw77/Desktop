@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyOwner, parseCityStateZip, zip5, titleCase, stateForZip, buildMail, mailState } from '../scraper/parcels/owners.mjs';
+import { classifyOwner, parseCityStateZip, zip5, titleCase, stateForZip, buildMail, mailState, normalizeOwnerName, groupOwnerParcels } from '../scraper/parcels/owners.mjs';
+import { clusterParcels } from '../scraper/parcels/cluster.mjs';
 import { encryptJSON, decryptJSON } from '../scraper/parcels/crypto.mjs';
 import { scoreLead, absenteeBand } from '../scraper/parcels/score.mjs';
 import { combineCover, woodsPct } from '../scraper/parcels/habitat.mjs';
@@ -211,4 +212,138 @@ test('audit: Hampton ids must look like parcel numbers; Calhoun is scraped, not 
 test('audit: owners whose land a forestry firm manages (care of) are kept', () => {
   assert.equal(classifyOwner('SMITH FAMILY LLC %MILLIKEN FORESTRY').exclude, undefined);
   assert.equal(classifyOwner('SMITH FAMILY LLC C/O ACME FORESTRY').exclude, undefined);
+});
+
+test('C/O stripping runs before named timber-company checks', () => {
+  assert.equal(classifyOwner('SMITH FAMILY LLC C/O WEYERHAEUSER').exclude, undefined);
+  assert.equal(classifyOwner('SMITH FAMILY LLC C/O WEYERHAEUSER').type, 'business');
+  assert.equal(classifyOwner('JOHN SMITH C/O RAYONIER').exclude, undefined);
+  assert.equal(classifyOwner('SMITH FAMILY LLC %WEYERHAEUSER').exclude, undefined);
+  assert.equal(classifyOwner('WEYERHAEUSER C/O JOHN SMITH').exclude, 'timber company');
+  assert.equal(classifyOwner('WEYERHAEUSER COMPANY').exclude, 'timber company');
+});
+
+test('bare HOA/POA does not match a person named Hoa', () => {
+  assert.equal(classifyOwner('HOA NGUYEN').exclude, undefined);
+  assert.equal(classifyOwner('HOA NGUYEN').type, 'individual');
+  assert.equal(classifyOwner('NGUYEN HOA').exclude, undefined);
+  assert.equal(classifyOwner('HOA THI NGUYEN').exclude, undefined);
+  assert.equal(classifyOwner('RIVERBEND POA').exclude, 'hoa/poa');
+  assert.equal(classifyOwner('OAK HILL HOA').exclude, 'hoa/poa');
+  assert.equal(classifyOwner('OAK HILL HOMEOWNERS ASSOC').exclude, 'hoa/poa');
+  assert.equal(classifyOwner('PINE RIDGE HOA INC').exclude, 'hoa/poa');
+});
+
+test('normalized owner names collapse punctuation, Trustee, and LLC variants', () => {
+  assert.equal(normalizeOwnerName("Three B's LLC"), normalizeOwnerName('Three B S LLC'));
+  assert.equal(normalizeOwnerName('Three B\'s L.L.C.'), normalizeOwnerName('THREE B S LLC'));
+  assert.equal(normalizeOwnerName('Frampton Eugene Gordon Trustee'), normalizeOwnerName('Frampton Eugene Gordon'));
+  assert.equal(normalizeOwnerName('Frampton Eugene Gordon, Trustee'), normalizeOwnerName('FRAMPTON EUGENE GORDON'));
+  assert.equal(normalizeOwnerName('Harriet L Hutto Revocable Trust'), normalizeOwnerName('Harriet L Hutto'));
+  assert.notEqual(normalizeOwnerName('John Smith SR'), normalizeOwnerName('John Smith JR'));
+  assert.notEqual(normalizeOwnerName('John Smith SR'), normalizeOwnerName('John Smith'));
+});
+
+const mail = (street, zip = '29115') => ({ street, city: 'Orangeburg', state: 'SC', zip });
+const rec = (owner, acres, extra = {}) => ({ owner, acres, mail: extra.mail ?? mail('12 Oak St'), lat: extra.lat, lon: extra.lon, id: extra.id || owner });
+const acresOf = (g) => g.parcels.reduce((s, p) => s + p.acres, 0);
+const leadPieces = (groups) => groups.flatMap((g) => clusterParcels(g.parcels).map((ps) => ps.reduce((s, p) => s + p.acres, 0)));
+
+test('fuzzy grouping: apostrophe and spacing variants become one owner', () => {
+  const groups = groupOwnerParcels([
+    rec("Three B's LLC", 80, { id: 'a', lat: 33.20, lon: -81.20 }),
+    rec('Three B S LLC', 70, { id: 'b', lat: 33.201, lon: -81.20, mail: mail('12 Oak Street') }),
+  ]);
+  assert.equal(groups.length, 1);
+  assert.equal(acresOf(groups[0]), 150);
+});
+
+test('fuzzy grouping: Trustee / Trust variants become one owner', () => {
+  const groups = groupOwnerParcels([
+    rec('Frampton Eugene Gordon Trustee', 90, { id: 'a', lat: 33.20, lon: -81.20 }),
+    rec('Frampton Eugene Gordon', 85, { id: 'b', lat: 33.202, lon: -81.201 }),
+  ]);
+  assert.equal(groups.length, 1);
+  assert.equal(acresOf(groups[0]), 175);
+});
+
+test('fuzzy grouping: LLC punctuation variants become one owner', () => {
+  const groups = groupOwnerParcels([
+    rec('CORBIN FAMILY FARM LLC', 60, { id: 'a' }),
+    rec('CORBIN FAMILY FARM L.L.C.', 55, { id: 'b', mail: mail('12 Oak St.') }),
+    rec('CORBIN FAMILY FARM L L C', 40, { id: 'c' }),
+  ]);
+  assert.equal(groups.length, 1);
+  assert.equal(acresOf(groups[0]), 155);
+});
+
+test('combined sub-100 acre parcels reach the 100-400 acre lead range', () => {
+  assert.equal(cfg.leadAcres.min, 100);
+  assert.equal(cfg.leadAcres.stretchMax, 400);
+  const groups = groupOwnerParcels([
+    rec("Three B's LLC", 60, { id: 'a', lat: 33.200, lon: -81.200 }),
+    rec('Three B S LLC', 55, { id: 'b', lat: 33.201, lon: -81.200 }),
+  ]);
+  const totals = leadPieces(groups);
+  assert.deepEqual(totals, [115]);
+  assert.ok(totals[0] >= cfg.leadAcres.min && totals[0] <= cfg.leadAcres.stretchMax);
+  // Still drop a combined holding over 400 acres.
+  const big = groupOwnerParcels([
+    rec('Wide Acres LLC', 220, { id: 'c', lat: 33.200, lon: -81.200 }),
+    rec('Wide Acres L.L.C.', 210, { id: 'd', lat: 33.201, lon: -81.200 }),
+  ]);
+  assert.ok(leadPieces(big)[0] > cfg.leadAcres.stretchMax);
+});
+
+test('SR and JR stay separate owners', () => {
+  const groups = groupOwnerParcels([
+    rec('John Smith SR', 120, { id: 'a', lat: 33.20, lon: -81.20 }),
+    rec('John Smith JR', 130, { id: 'b', lat: 33.201, lon: -81.20 }),
+    rec('John Smith Jr.', 40, { id: 'c', lat: 33.202, lon: -81.20 }),
+  ]);
+  assert.equal(groups.length, 2);
+  const totals = groups.map(acresOf).sort((a, b) => a - b);
+  assert.deepEqual(totals, [120, 170]);
+});
+
+test('unrelated owners at the same ZIP stay separate', () => {
+  const groups = groupOwnerParcels([
+    rec('John Smith', 140, { id: 'a', mail: mail('12 Oak St', '29115') }),
+    rec('James Smith', 150, { id: 'b', mail: mail('90 Pine Rd', '29115') }),
+    rec('Alice Jones', 110, { id: 'c', mail: mail('12 Oak St', '29115') }),
+  ]);
+  assert.equal(groups.length, 3);
+});
+
+test('same normalized name at different streets stays separate unless the land is nearby', () => {
+  const far = groupOwnerParcels([
+    rec('John Smith', 80, { id: 'a', lat: 33.20, lon: -81.20, mail: mail('12 Oak St') }),
+    rec('John Smith', 80, { id: 'b', lat: 33.40, lon: -81.20, mail: mail('900 Pine Rd') }),
+  ]);
+  assert.equal(far.length, 2);
+  const near = groupOwnerParcels([
+    rec('John Smith', 80, { id: 'a', lat: 33.200, lon: -81.200, mail: mail('12 Oak St') }),
+    rec('John Smith', 80, { id: 'b', lat: 33.201, lon: -81.200, mail: mail('PO Box 5') }),
+  ]);
+  assert.equal(near.length, 1);
+  assert.equal(acresOf(near[0]), 160);
+});
+
+test('no-address counties still fuzzy-group by normalized name', () => {
+  const groups = groupOwnerParcels([
+    { owner: "Three B's LLC", acres: 70, mail: null, id: 'a' },
+    { owner: 'Three B S LLC', acres: 65, mail: null, id: 'b' },
+    { owner: 'Frampton Eugene Gordon Trustee', acres: 50, mail: null, id: 'c' },
+    { owner: 'Frampton Eugene Gordon', acres: 55, mail: null, id: 'd' },
+    { owner: 'John Smith SR', acres: 120, mail: null, id: 'e' },
+    { owner: 'John Smith JR', acres: 125, mail: null, id: 'f' },
+    { owner: 'James Smith', acres: 140, mail: null, id: 'g' },
+  ]);
+  const byName = Object.fromEntries(groups.map((g) => [normalizeOwnerName(g.owner), acresOf(g)]));
+  assert.equal(groups.length, 5);
+  assert.equal(byName[normalizeOwnerName("Three B's LLC")], 135);
+  assert.equal(byName[normalizeOwnerName('Frampton Eugene Gordon')], 105);
+  assert.equal(byName[normalizeOwnerName('John Smith SR')], 120);
+  assert.equal(byName[normalizeOwnerName('John Smith JR')], 125);
+  assert.equal(byName[normalizeOwnerName('James Smith')], 140);
 });

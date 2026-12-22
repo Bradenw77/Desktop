@@ -1,6 +1,14 @@
-// Owner classification and mailing-address parsing for county parcel records.
+// Owner classification, mailing-address parsing, and fuzzy owner grouping for county parcel records.
+import { miles } from './geo.mjs';
 
 const T = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+
+// Drop a manager / "care of" suffix so exclusion checks see the landowner, not who they mail through.
+export function ownerWithoutCareOf(rawName) {
+  const name = T(rawName).toUpperCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ');
+  const own = name.replace(/\s*(%|\bC\s*\/\s*O\b).*$/, '').trim();
+  return own || name;
+}
 
 // Owners that are excluded outright: they are public, already leased through a company program,
 // already a hunting club, or not a party that leases land for hunting.
@@ -15,18 +23,39 @@ const EXCLUDE = [
   ['church/nonprofit', /\b(CHURCH|CHAPEL|MINISTR(Y|IES)|CEMETERY|BAPTIST|METHODIST|DIOCESE|CONGREGATION|A ?M ?E CHURCH|ASSEMBLY OF GOD|PRESBYTERIAN|EPISCOPAL|LUTHERAN|CATHOLIC|MASONIC|LODGE NO|BOY SCOUTS|GIRL SCOUTS|SCOUTS OF AMERICA|COUNCIL,? INC|YMCA|CAMP MEETING)\b/],
   ['conservation', /\b(LAND TRUST|CONSERVANCY|CONSERVATION (TRUST|FUND|FOUNDATION)|DUCKS UNLIMITED|AUDUBON|WILDLIFE FEDERATION|OPEN SPACE|NATURE PRESERVE|LOWCOUNTRY LAND)\b/],
   ['timber company', /\b(WEYERHAEUSER|RAYONIER|LANGDALE|J ?M HUBER|BOWATER|ST JOE (CO|COMPANY|TIMBERLAND)|FOLEY TIMBER|POTLATCH|PLUM CREEK|MOLPUS|RESOURCE MANAGEMENT SERV|F ?& ?W FOREST|FOREST INVESTMENT ASSOC|HANCOCK (TIMBER|FOREST|NATURAL)|JOHN HANCOCK|MANULIFE|CAMPBELL GLOBAL|TIMBERVEST|CATCHMARK|INTERNATIONAL PAPER|WESTROCK|GEORGIA[- ]PACIFIC|KIMBERLY[- ]CLARK|ARAUCO|MEADWESTVACO|WESTVACO|SONOCO|ENVIVA|DOMTAR|RESOLUTE|GREEN DIAMOND|LARSON (&|AND)? ?MCGOWIN|WESTERVELT|AMERICAN FOREST MANAGEMENT|FORESTLAND GROUP|LYME (TIMBER|GREAT)|BTG PACTUAL|TIMBERLAND INVESTMENT|TIMBER FUND|TIMBERLANDS? (II|III|IV|FUND)|FOREST FUND|ORION TIMBER|RMK TIMBER|SOUTHERN TIMBERLANDS?|CONSERVATION FORESTRY|FORESTRY INVESTMENT|TIMBER (HOLDINGS|INVESTMENTS))\b/],
-  ['hoa/poa', /\b(HOA|P ?O ?A|HOME ?OWNERS?|PROPERTY OWNERS?|OWNERS ASS(OC|N|OCIATION)|COMMUNITY ASS(OC|N|OCIATION)|NEIGHBORHOOD ASS(OC|N|OCIATION)|SUBDIVISION ASS(OC|N)|LANDOWNERS ASS(OC|N)|MASTER ASS(OC|N)|TOWNHOME|CONDOMINIUM)\b/],
+  ['hoa/poa', /\b(HOME ?OWNERS?|PROPERTY OWNERS?|OWNERS ASS(OC|N|OCIATION)|COMMUNITY ASS(OC|N|OCIATION)|NEIGHBORHOOD ASS(OC|N|OCIATION)|SUBDIVISION ASS(OC|N)|LANDOWNERS ASS(OC|N)|MASTER ASS(OC|N)|TOWNHOME|CONDOMINIUM)\b/],
   ['hunting club', /\b(HUNT(ING)? CLUB|HUNT CLUB|SPORTSM[AE]N'?S? CLUB|GAME CLUB|DEER CLUB|GUN CLUB|ROD (AND|&) GUN|HUNTING PRESERVE|HUNTING LODGE|OUTFITTERS?|SHOOTING (PRESERVE|CLUB)|WILDLIFE CLUB|HUNTING (LLC|INC|ASSOC))\b/],
 ];
+
+// Bare HOA / POA are organizational only in community context. "Hoa Nguyen" is a person.
+const HOA_ORG = /\b(ASSOC|ASSOCIATION|ASSN|INC|LLC|CORP|COMPANY|HOMEOWNERS?|OWNERS)\b/;
+const HOA_PLACE = /\b(HILL|HILLS|RIDGE|RIVER|RIVERBEND|OAK|LAKE|CREEK|PLANTATION|ESTATES?|VILLAGE|PARK|POINT|LANDING|ACRES|FARMS?|CLUB|COMMUNITY|SUBDIVISION|SHORES?|POINTE|HARBOR|HARBOUR|COVE|BEND|CROSSING|PRESERVE)\b/;
+function isHoaPoa(name) {
+  const marked = name.replace(/\bP O A\b/g, 'POA').replace(/\bP OA\b/g, 'POA');
+  if (!/\b(HOA|POA)\b/.test(marked)) return false;
+  if (HOA_ORG.test(marked) || HOA_PLACE.test(marked)) return true;
+  const tokens = marked.split(' ').filter(Boolean);
+  const idx = tokens.findIndex((t) => t === 'HOA' || t === 'POA');
+  if (idx < 0) return true;
+  const rest = tokens.filter((_, i) => i !== idx);
+  const personLike = rest.length >= 1 && rest.length <= 3
+    && rest.every((t) => /^[A-Z]+$/.test(t) && t.length >= 2)
+    && (idx === 0 || idx === tokens.length - 1);
+  return !personLike;
+}
 
 const BUSINESS = /\b(LLC|L L C|L\.L\.C|INC|INCORPORATED|CORP|CORPORATION|CO(?![-\w])|COMPANY|LP|L P|LLP|LTD|LIMITED|PARTNERSHIP|PARTNERS|PTNRS|HOLDINGS?|PROPERTIES|PROPERTY|INVESTMENTS?|INVESTORS|ENTERPRISES?|GROUP|VENTURES?|ASSOCIATES|LAND|LANDS|CAPITAL|FUND|TRADING|PLLC|PC|PA|DEVELOPMENT|REALTY|FARMS?|PLANTATION|TIMBER|RANCH|MANAGEMENT|ASSETS|ACQUISITIONS|EQUITIES)\b/;
 const TRUST = /\b(TRUST|TRUSTEES?|TR|TRS|TTEE|TTEES|REVOCABLE|IRREVOCABLE|LIVING TR|FAMILY TR)\b/;
 const ESTATE = /\b(ESTATE|EST|HEIRS|ET AL|ETAL|ET UX|DECEASED|DEC'D|DECD)\b/;
 
 export function classifyOwner(rawName) {
-  const name = T(rawName).toUpperCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ');
+  const full = T(rawName).toUpperCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ');
+  if (!full || /^(UNKNOWN|NONE|N\/A|OWNER UNKNOWN)/.test(full)) return { type: 'unknown', exclude: 'no owner on record', tags: [] };
+  // Named timber-company checks must see the landowner, not a C/O manager.
+  const name = ownerWithoutCareOf(full);
   if (!name || /^(UNKNOWN|NONE|N\/A|OWNER UNKNOWN)/.test(name)) return { type: 'unknown', exclude: 'no owner on record', tags: [] };
   for (const [why, re] of EXCLUDE) if (re.test(name)) return { type: why, exclude: why, tags: [] };
+  if (isHoaPoa(name)) return { type: 'hoa/poa', exclude: 'hoa/poa', tags: [] };
   const tags = [];
   if (/\bPLANTATION\b/.test(name)) tags.push('plantation');
   if (/\bFARMS?\b|\bRANCH\b|\bDAIRY\b/.test(name)) tags.push('farm');
@@ -34,8 +63,7 @@ export function classifyOwner(rawName) {
   if (/\bTIMBER|FOREST(RY|S)?\b|\bPINE\b/.test(name)) tags.push('timber');
   if (/\b(HEIRS|ET AL|ETAL)\b/.test(name)) tags.push('several owners');
   // Timber companies are excluded; a family whose name has "Pine" in it, or a business named only for pines, is not.
-  const own = name.replace(/\s*(%|\bC\s*\/\s*O\b).*$/, ''); // the owner, not who manages it
-  if (BUSINESS.test(own) && /\bTIMBER|\bFOREST(RY|S)?\b/.test(own)) return { type: 'timber company', exclude: 'timber company', tags };
+  if (BUSINESS.test(name) && /\bTIMBER|\bFOREST(RY|S)?\b/.test(name)) return { type: 'timber company', exclude: 'timber company', tags };
   if (BUSINESS.test(name)) return { type: 'business', tags };
   if (TRUST.test(name)) return { type: 'trust', tags };
   if (ESTATE.test(name)) return { type: 'estate', tags };
@@ -67,6 +95,151 @@ export function titleCase(s) {
 export function ownerKey(name, mail) {
   const n = T(name).toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ');
   return `${n}|${mail?.zip || mail?.city || ''}`;
+}
+
+const GEN_SUFFIX = new Set(['SR', 'JR', 'II', 'III', 'IV', '2ND', '3RD', '4TH']);
+const ROLE_NOISE = /\b(CO TRUSTEES?|COTRUSTEES?|TRUSTEES?|TTEES?|LIVING TRUST|FAMILY TRUST|REVOCABLE|IRREVOCABLE|TRUST|ET AL|ETAL|ET UX)\b/g;
+const STREET_CANON = {
+  STREET: 'ST', ROAD: 'RD', DRIVE: 'DR', LANE: 'LN', AVENUE: 'AVE', HIGHWAY: 'HWY',
+  CIRCLE: 'CIR', COURT: 'CT', PLACE: 'PL', BOULEVARD: 'BLVD', TRAIL: 'TRL', PARKWAY: 'PKWY',
+  NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W', TERRACE: 'TER', SQUARE: 'SQ',
+};
+
+function collapseInitials(s) {
+  const tok = s.split(' ').filter(Boolean);
+  const out = [];
+  let run = '';
+  const flush = () => { if (run) { out.push(run); run = ''; } };
+  for (const t of tok) {
+    if (t.length === 1 && /[A-Z0-9]/.test(t)) run += t;
+    else { flush(); out.push(t); }
+  }
+  flush();
+  return out.join(' ');
+}
+
+// Canonical owner identity: punctuation, LLC/INC spelling, Trustee/Trust/ET AL noise.
+// Generational suffixes stay, so "JOHN SMITH SR" and "JOHN SMITH JR" never collapse together.
+export function normalizeOwnerName(raw) {
+  let s = ownerWithoutCareOf(raw);
+  s = s.replace(/[''`]/g, '');
+  s = s.replace(/\./g, '');
+  s = s.replace(/&/g, ' AND ');
+  s = s.replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  s = collapseInitials(s);
+  s = s.replace(/\bINCORPORATED\b/g, 'INC')
+    .replace(/\bCORPORATION\b/g, 'CORP')
+    .replace(/\bCOMPANY\b/g, 'CO')
+    .replace(/\bLIMITED\b/g, 'LTD')
+    .replace(/\bL L C\b/g, 'LLC')
+    .replace(/\bL L P\b/g, 'LLP');
+  const tokens = s.split(' ').filter(Boolean);
+  // Pull a trailing generational suffix aside so role-noise stripping cannot eat nearby tokens.
+  let gen = '';
+  if (tokens.length && GEN_SUFFIX.has(tokens[tokens.length - 1])) gen = tokens.pop();
+  s = tokens.join(' ').replace(ROLE_NOISE, ' ').replace(/\bTRS?\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!s) s = tokens.join(' ');
+  if (gen) s = `${s} ${gen}`.trim();
+  return s;
+}
+
+export function normalizeMailStreet(street) {
+  let s = T(street).toUpperCase();
+  if (!s) return '';
+  s = s.replace(/[''`]/g, '').replace(/\./g, ' ').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  s = collapseInitials(s);
+  s = s.replace(/\bPOST OFFICE BOX\b/g, 'PO BOX').replace(/\bP O BOX\b/g, 'PO BOX');
+  s = s.split(' ').map((w) => STREET_CANON[w] || w).join(' ');
+  return s;
+}
+
+function mailPlace(mail) {
+  if (!mail) return '';
+  return mail.zip || T(mail.city).toUpperCase() || '';
+}
+
+function hasMailIdentity(mail) {
+  return !!(normalizeMailStreet(mail?.street) || mailPlace(mail));
+}
+
+// Same 2-mile "could lease together" gap the clustering step uses.
+const GROUP_GAP_MI = 2;
+const radiusMi = (acres) => Math.sqrt(Math.max(acres || 0, 0) / 640 / Math.PI);
+function parcelsClose(a, b) {
+  if (a?.lat == null || a?.lon == null || b?.lat == null || b?.lon == null) return false;
+  return miles([a.lat, a.lon], [b.lat, b.lon]) <= radiusMi(a.acres) + radiusMi(b.acres) + GROUP_GAP_MI;
+}
+
+// Two parcel records are the same owner when the normalized names match and there is a
+// second identity signal: same mailing street, same ZIP/city when a street is missing,
+// a no-mail county roll, or nearby land when the streets disagree.
+export function sameOwnerRecords(a, b) {
+  const na = normalizeOwnerName(a.owner), nb = normalizeOwnerName(b.owner);
+  if (!na || na !== nb) return false;
+  const sa = normalizeMailStreet(a.mail?.street), sb = normalizeMailStreet(b.mail?.street);
+  const pa = mailPlace(a.mail), pb = mailPlace(b.mail);
+  if (sa && sb) {
+    if (sa === sb) return true;
+    // Same person can have a street address on one parcel and a PO box on another: keep them
+    // together when the land is close enough to lease as one tract.
+    return parcelsClose(a, b);
+  }
+  if (pa && pb && pa === pb) return true;
+  if (!hasMailIdentity(a.mail) && !hasMailIdentity(b.mail)) return true; // Bamberg / Twiggs / Houston
+  if (!hasMailIdentity(a.mail) || !hasMailIdentity(b.mail)) return true; // one side missing the address
+  if (parcelsClose(a, b)) return true;
+  return false;
+}
+
+function pickRepresentative(records) {
+  return records.reduce((best, r) => {
+    const score = (x) => (T(x.owner).length) + (x.mail?.street ? 20 : 0) + (x.mail?.zip ? 10 : 0) + (x.careOf ? 1 : 0);
+    return score(r) > score(best) ? r : best;
+  }, records[0]);
+}
+
+// Union-find grouping of parcel records that belong to the same owner.
+// Each record: { owner, mail, careOf, landClass, acres, lat, lon, ...parcel fields }.
+export function groupOwnerParcels(records) {
+  const parent = records.map((_, i) => i);
+  const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const buckets = new Map();
+  records.forEach((r, i) => {
+    const n = normalizeOwnerName(r.owner);
+    if (!n) return;
+    if (!buckets.has(n)) buckets.set(n, []);
+    buckets.get(n).push(i);
+  });
+  for (const idxs of buckets.values()) {
+    for (let a = 0; a < idxs.length; a++) {
+      for (let b = a + 1; b < idxs.length; b++) {
+        if (sameOwnerRecords(records[idxs[a]], records[idxs[b]])) parent[find(idxs[a])] = find(idxs[b]);
+      }
+    }
+  }
+  const groups = new Map();
+  records.forEach((r, i) => {
+    const k = find(i);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  });
+  return [...groups.values()].map((members) => {
+    const rep = pickRepresentative(members);
+    const landClass = new Set();
+    for (const m of members) if (m.landClass) landClass.add(m.landClass);
+    return {
+      owner: rep.owner,
+      careOf: members.map((m) => m.careOf).find(Boolean) || '',
+      mail: members.map((m) => m.mail).find((m) => m?.street && m?.zip) || members.map((m) => m.mail).find(Boolean) || null,
+      parcels: members.map(({ owner, mail, careOf, landClass, ...p }) => p),
+      landClass,
+    };
+  });
+}
+
+// Stable lead-id key after fuzzy grouping.
+export function canonicalOwnerKey(name, mail) {
+  return `${normalizeOwnerName(name)}|${normalizeMailStreet(mail?.street)}|${mailPlace(mail)}`;
 }
 
 // USPS 3-digit ZIP prefixes by state, used to check (or fill in) the state on a mailing address.
