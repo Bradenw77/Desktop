@@ -77,7 +77,7 @@ resetForm.addEventListener("click", () => {
 
 function showGallery(index) {
   galleryIndex = (index + galleryItems.length) % galleryItems.length;
-  const item = galleryItems[galleryIndex];
+  const item = galleryItems.find((entry) => Number(entry.dataset.index) === galleryIndex) || galleryItems[galleryIndex];
   const image = item.querySelector("img");
   lightboxImage.src = image.getAttribute("src");
   lightboxImage.alt = image.alt;
@@ -91,8 +91,11 @@ function closeGallery() {
   document.body.style.overflow = "";
 }
 
-galleryItems.forEach((item, index) => {
-  item.addEventListener("click", () => showGallery(index));
+galleryItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    const index = Number(item.dataset.index);
+    showGallery(Number.isFinite(index) ? index : galleryItems.indexOf(item));
+  });
 });
 
 lightbox.querySelector(".lightbox-close").addEventListener("click", closeGallery);

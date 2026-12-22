@@ -74,6 +74,21 @@
         <button class="chip" type="button" role="tab" aria-selected="false" data-filter="reserved">Reserved</button>
       </div>
 
+      <div class="litter-showcase" aria-label="Current Ken × Barbie newborn litter photos">
+        <figure class="litter-showcase-item litter-basket">
+          <img src="./photos/litter-four-puppies-christmas-basket.jpg" alt="All four Ken × Barbie newborn puppies tucked in a white Christmas basket" width="1600" height="1067">
+          <figcaption>Ken × Barbie newborn litter, born Dec 10, 2026 — all four puppies in a white Christmas basket</figcaption>
+        </figure>
+        <figure class="litter-showcase-item litter-closeup">
+          <img src="./photos/litter-four-puppies-closeup.jpg" alt="Close-up of all four Ken × Barbie newborn puppies in a white basket" width="1600" height="1067">
+          <figcaption>Ken × Barbie newborn litter, born Dec 10, 2026 — close-up of all four puppies</figcaption>
+        </figure>
+        <figure class="litter-showcase-item litter-stocking">
+          <img src="./photos/puppy-christmas-stocking.jpg" alt="Newborn Maltese puppy peeking out of a red knitted Christmas stocking" width="1600" height="1067">
+          <figcaption>Ken × Barbie newborn litter, born Dec 10, 2026 — puppy in a Christmas stocking</figcaption>
+        </figure>
+      </div>
+
       <div class="puppy-grid" id="puppy-grid">
         <article class="puppy-card" data-status="available">
           <figure>
@@ -141,10 +156,10 @@
       </div>
 
       <div class="parent-grid">
-        <article class="parent-card">
+        <article class="parent-card barbie-card">
           <figure>
-            <img src="./photos/36065133.jpg" alt="Dreamhouse Maltese adult dog — Photo Ready to Label" width="1650" height="1000">
-            <figcaption>Dreamhouse Maltese — Photo Ready to Label</figcaption>
+            <img src="./photos/barbie-christmas-portrait.jpg" alt="Barbie — AKC American Maltese" width="1600" height="1067">
+            <figcaption>Barbie — AKC American Maltese</figcaption>
           </figure>
           <div>
             <p class="eyebrow">Dam</p>
@@ -167,8 +182,8 @@
       </div>
 
       <figure class="pair-photo">
-        <img src="./photos/36065161.jpg" alt="Two Dreamhouse Maltese dogs at home — Photo Ready to Label" width="1649" height="1000">
-        <figcaption>Dreamhouse Maltese — Photo Ready to Label</figcaption>
+        <img src="./photos/barbie-and-ken-christmas.jpg" alt="Barbie and Ken holiday portrait" width="1600" height="1067">
+        <figcaption>Barbie &amp; Ken — Holiday Portrait</figcaption>
       </figure>
     </section>
 
@@ -181,8 +196,8 @@
 
       <div class="program-layout">
         <figure class="program-photo">
-          <img src="./photos/36065329.jpg" alt="At home with a Dreamhouse Maltese — Photo Ready to Label" width="750" height="1000">
-          <figcaption>Dreamhouse Maltese — Photo Ready to Label</figcaption>
+          <img src="./photos/puppy-held-green-collar.jpg" alt="Family member gently holding a newborn puppy with a green collar" width="1600" height="1067">
+          <figcaption>Raised in-home with gentle daily handling</figcaption>
         </figure>
         <div class="program-copy">
           <p>Dreamhouse Maltese is a small, in-home program led by Marlene, a Good Dog Certified Breeder. The dogs live in the family home in Deltona, Florida, surrounded by everyday life, handling, and affection.</p>
@@ -220,55 +235,79 @@
       <div class="section-head">
         <p class="script">From our home</p>
         <h2 id="gallery-title">Photo Gallery</h2>
-        <p>Original Good Dog photos. Names are labeled only when confirmed; otherwise each image is marked ready to label.</p>
+        <p>Original studio photographs of the current litter, Barbie, and Ken, followed by earlier Good Dog photos. Individual puppy names stay unlabeled until each collar is confirmed.</p>
       </div>
 
       <div class="gallery" id="gallery-grid">
         <button class="gallery-item" type="button" data-index="0">
+          <img src="./photos/litter-four-puppies-christmas-basket.jpg" alt="All four Ken × Barbie newborn puppies tucked in a white Christmas basket" width="1600" height="1067">
+          <span>Ken × Barbie newborn litter, born Dec 10, 2026 — Christmas basket</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="1">
+          <img src="./photos/litter-four-puppies-closeup.jpg" alt="Close-up of all four Ken × Barbie newborn puppies in a white basket" width="1600" height="1067">
+          <span>Ken × Barbie newborn litter, born Dec 10, 2026 — close-up of all four puppies</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="2">
+          <img src="./photos/puppy-christmas-stocking.jpg" alt="Newborn Maltese puppy peeking out of a red knitted Christmas stocking" width="1600" height="1067">
+          <span>Newborn puppy in a red Christmas stocking</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="3">
+          <img src="./photos/puppy-held-green-collar.jpg" alt="Family member gently holding a newborn puppy with a green collar" width="1600" height="1067">
+          <span>Raised in-home with gentle daily handling</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="4">
+          <img src="./photos/barbie-and-ken-christmas.jpg" alt="Barbie and Ken holiday portrait" width="1600" height="1067">
+          <span>Barbie &amp; Ken — Holiday Portrait</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="5">
+          <img src="./photos/barbie-christmas-portrait.jpg" alt="Barbie — AKC American Maltese" width="1600" height="1067">
+          <span>Barbie — AKC American Maltese</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="6">
           <img src="./photos/36064624.jpg" alt="Dreamhouse Maltese logo" width="1649" height="1000">
           <span>Dreamhouse Maltese logo</span>
         </button>
-        <button class="gallery-item" type="button" data-index="1">
+        <button class="gallery-item" type="button" data-index="7">
           <img src="./photos/36065123.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1651" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="2">
+        <button class="gallery-item" type="button" data-index="8">
           <img src="./photos/36065133.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1650" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="3">
+        <button class="gallery-item" type="button" data-index="9">
           <img src="./photos/36065161.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1649" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="4">
+        <button class="gallery-item" type="button" data-index="10">
           <img src="./photos/36065303.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1000" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="5">
+        <button class="gallery-item" type="button" data-index="11">
           <img src="./photos/36065304.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1000" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="6">
+        <button class="gallery-item" type="button" data-index="12">
           <img src="./photos/36065306.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1000" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="7">
+        <button class="gallery-item" type="button" data-index="13">
           <img src="./photos/36065314.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1000" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="8">
+        <button class="gallery-item" type="button" data-index="14">
           <img src="./photos/36065329.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="750" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="9">
+        <button class="gallery-item" type="button" data-index="15">
           <img src="./photos/36065346.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="1000" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="10">
+        <button class="gallery-item" type="button" data-index="16">
           <img src="./photos/36065350.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="750" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
-        <button class="gallery-item" type="button" data-index="11">
+        <button class="gallery-item" type="button" data-index="17">
           <img src="./photos/36065352.jpg" alt="Dreamhouse Maltese — Photo Ready to Label" width="750" height="1000">
           <span>Dreamhouse Maltese — Photo Ready to Label</span>
         </button>
@@ -389,7 +428,7 @@
     <button class="lightbox-close" type="button" aria-label="Close gallery">Close</button>
     <button class="lightbox-nav prev" type="button" aria-label="Previous photo">‹</button>
     <figure>
-      <img id="lightbox-image" src="./photos/36064624.jpg" alt="">
+      <img id="lightbox-image" src="./photos/litter-four-puppies-christmas-basket.jpg" alt="">
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
     <button class="lightbox-nav next" type="button" aria-label="Next photo">›</button>

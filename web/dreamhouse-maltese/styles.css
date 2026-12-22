@@ -233,7 +233,8 @@ h3 { font-size: 1.6rem; }
 .program-photo,
 .parent-card figure,
 .puppy-card figure,
-.pair-photo {
+.pair-photo,
+.litter-showcase-item {
   margin: 0;
   overflow: hidden;
   border-radius: var(--radius);
@@ -247,6 +248,7 @@ h3 { font-size: 1.6rem; }
 .parent-card img,
 .puppy-card img,
 .pair-photo img,
+.litter-showcase-item img,
 .gallery-item img {
   width: 100%;
   height: 100%;
@@ -305,10 +307,21 @@ h3 { font-size: 1.6rem; }
 
 .puppy-card figure { border: 0; border-radius: 22px 22px 0 0; box-shadow: none; }
 .puppy-card img { aspect-ratio: 4 / 3; object-position: center 20%; }
+.litter-showcase {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.litter-showcase-item img { aspect-ratio: 3 / 2; }
+.litter-basket img { object-position: center 68%; }
+.litter-closeup img { object-position: center 62%; }
+.litter-stocking img { object-position: 32% 28%; }
+
 .puppy-card figcaption,
 .parent-card figcaption,
 .program-photo figcaption,
 .pair-photo figcaption,
+.litter-showcase-item figcaption,
 .gallery-item span {
   display: block;
   padding: 8px 12px 10px;
@@ -334,13 +347,14 @@ h3 { font-size: 1.6rem; }
 .parent-card { overflow: hidden; }
 .parent-card figure { border: 0; border-radius: 0; box-shadow: none; }
 .parent-card img { aspect-ratio: 5 / 4; object-position: center 18%; }
+.barbie-card img { aspect-ratio: 3 / 2; object-position: 28% 42%; }
 .parent-card > div { padding: 18px; }
 
 .pair-photo { margin-top: 18px; }
-.pair-photo img { aspect-ratio: 16 / 9; object-position: center 40%; }
+.pair-photo img { aspect-ratio: 3 / 2; object-position: center 62%; }
 
 .program-layout { display: grid; gap: 22px; }
-.program-photo img { aspect-ratio: 4 / 5; object-position: center 15%; }
+.program-photo img { aspect-ratio: 3 / 2; object-position: center 20%; }
 .check-list { padding-left: 18px; }
 .check-list li { margin: 6px 0; }
 
@@ -486,6 +500,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
   }
   .hero { grid-template-columns: 1.05fr 0.95fr; align-items: center; padding-top: 56px; }
   .puppy-grid { grid-template-columns: repeat(2, 1fr); }
+  .litter-showcase { grid-template-columns: repeat(3, 1fr); }
   .parent-grid,
   .placeholder-grid,
   .program-layout,
