@@ -31,3 +31,6 @@ for (const f of files) {
 console.log(`Version ${v}`);
 if (!existsSync(path.join(OUT, '.nojekyll'))) await (await import('node:fs/promises')).writeFile(path.join(OUT, '.nojekyll'), '');
 console.log(`Built ${path.relative(ROOT, OUT)}/ with`, (await readdir(path.join(OUT, 'data'))).join(', '));
+if (existsSync(path.join(OUT, 'dreamhouse-maltese', 'index.html'))) {
+  console.log('Dreamhouse Maltese site copied to _site/dreamhouse-maltese/');
+}
