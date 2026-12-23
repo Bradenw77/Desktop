@@ -195,6 +195,11 @@ dialog menu { flex-wrap: wrap; } dialog menu button { flex: 1 1 auto; }
 .map-head a, .map-head button { font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 8px; border: 1px solid #555; background: #2a2f2a; color: #fff; text-decoration: none; }
 .map-head button.primary { background: #4c7a34; border-color: #4c7a34; }
 #mapBox { flex: 1; min-height: 0; background: #222; }
+.map-layers { display: flex; flex-direction: column; gap: 4px; padding: 6px 10px 7px; background: #1b1f1b; }
+.map-layers .chips { padding-bottom: 0; }
+.map-layers .chips button { background: #2a2f2a; color: #fff; min-height: 40px; padding: 8px 12px; }
+.map-layers .chips button[aria-pressed=true] { background: #4c7a34; color: #fff; }
+.map-layer-date { margin: 0; font-size: 12px; opacity: .85; min-height: 16px; }
 .map-msg { margin: 0; padding: 8px 10px; padding-bottom: max(8px, env(safe-area-inset-bottom)); font-size: 13px; background: #1b1f1b; }
 .map-msg .yl { color: #ffeb3b; }
 .leaflet-container img.leaflet-tile { mix-blend-mode: normal; width: 256.5px !important; height: 256.5px !important; }

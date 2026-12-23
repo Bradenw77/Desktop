@@ -1,11 +1,17 @@
 // Property-line map for the Landowners tab. Draws the owner's parcels (yellow) and the
-// neighbors (white) live from the county's public parcel map, over USGS satellite imagery.
+// neighbors (white) live from the county's public parcel map, over aerial imagery.
 // Leaflet (BSD-2) is vendored in web/vendor/leaflet and only loaded the first time a map opens.
 import { featureMatchesPid, parcelOids, parcelWhere } from './parcelQuery.js';
+import {
+  ESRI_TILES, SC_2023, fetchEsriCapture, fetchNaipCapture, fetchPcSentinelScene, fetchSentinelScene,
+  layersForState, naipTileUrl, sceneTileUrl, vintageLabel,
+} from './imagery.js';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const USGS = 'https://basemap.nationalmap.gov/arcgis/rest/services';
 let L = null, map = null, group = null, me = null, layersP = null, openId = 0;
+let imagery = null, activeLayer = 'naip', view = { state: 'SC', lat: null, lon: null };
+const vintages = { naip: null, esri: null, sc2023: { fixed: true }, s2: null };
 
 function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
@@ -20,26 +26,126 @@ function loadLeaflet() {
   });
 }
 
-// South Carolina's own statewide aerial survey (SC Revenue & Fiscal Affairs Office, flown winter 2023, about
-// 6-inch detail). Leaf-off, so hardwoods show gray-brown and pines stay green. Public tiles hosted by Esri.
-const SC_2023 = 'https://tiles.arcgis.com/tiles/RvqSyw3diI7dTKo5/arcgis/rest/services/SC_2023_RGB/MapServer/tile/{z}/{y}/{x}';
-let base = null;
+function naipLayer() {
+  const Layer = L.TileLayer.extend({
+    getTileUrl(coords) { return naipTileUrl(coords.x, coords.y, this._getZoomForUrl()); },
+  });
+  return new Layer('', { maxZoom: 20, maxNativeZoom: 18, attribution: 'USDA NAIP 2025', updateWhenIdle: true, keepBuffer: 1 });
+}
+
 function initMap() {
-  base = {
-    'SC 2023 winter (sharpest)': L.tileLayer(SC_2023, { maxZoom: 20, maxNativeZoom: 19, attribution: 'SC RFA statewide imagery 2023' }),
-    'Satellite (USGS, summer)': L.tileLayer(`${USGS}/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, maxNativeZoom: 16, attribution: 'USGS National Map' }),
-    Topo: L.tileLayer(`${USGS}/USGSTopo/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, maxNativeZoom: 16, attribution: 'USGS National Map' }),
+  imagery = {
+    naip: naipLayer(),
+    esri: L.tileLayer(ESRI_TILES, { maxZoom: 20, maxNativeZoom: 19, attribution: 'Esri World Imagery' }),
+    sc2023: L.tileLayer(SC_2023, { maxZoom: 20, maxNativeZoom: 19, attribution: 'SC RFA statewide imagery 2023' }),
+    s2: null,
   };
-  map = L.map('mapBox', { layers: [base['Satellite (USGS, summer)']], zoomControl: true, attributionControl: true });
-  L.control.layers(base, null, { position: 'topright' }).addTo(map);
+  // Esri stays underneath so the parcel never goes blank while sharper NAIP export tiles load.
+  map = L.map('mapBox', { layers: [imagery.esri, imagery.naip], zoomControl: true, attributionControl: true });
   L.control.scale({ imperial: true, metric: false }).addTo(map);
   group = L.layerGroup().addTo(map);
+  $('#mapLayerChips').onclick = (e) => {
+    const btn = e.target.closest('button[data-layer]');
+    if (btn && !btn.disabled) setImagery(btn.dataset.layer);
+  };
 }
-// SC land opens on the state's 2023 imagery; Georgia stays on USGS (the SC layer is blank outside SC).
-function pickBase(state) {
-  const want = base[state === 'SC' ? 'SC 2023 winter (sharpest)' : 'Satellite (USGS, summer)'];
-  for (const layer of Object.values(base)) if (layer !== want && map.hasLayer(layer)) map.removeLayer(layer);
-  if (!map.hasLayer(want)) map.addLayer(want);
+
+function renderSwitcher() {
+  const chips = layersForState(view.state);
+  if (!chips.some((c) => c.id === activeLayer)) activeLayer = 'naip';
+  $('#mapLayerChips').innerHTML = chips.map((c) =>
+    `<button type="button" data-layer="${c.id}" aria-pressed="${c.id === activeLayer}">${esc(c.label)}</button>`).join('');
+  const info = vintages[activeLayer];
+  $('#mapLayerDate').textContent = vintageLabel(activeLayer, info);
+  $('#mapLayers').hidden = false;
+}
+
+function showLayer(id) {
+  if (!map.hasLayer(imagery.esri)) map.addLayer(imagery.esri);
+  imagery.esri.bringToBack();
+  for (const [key, layer] of Object.entries(imagery)) {
+    if (!layer || key === 'esri') continue;
+    if (key === id) { if (!map.hasLayer(layer)) map.addLayer(layer); }
+    else if (map.hasLayer(layer)) map.removeLayer(layer);
+  }
+  if (id !== 'esri' && imagery[id]) imagery[id].bringToFront();
+  group.eachLayer((layer) => layer.bringToFront?.());
+}
+
+async function ensureSentinelLayer() {
+  if (imagery.s2 || view.lat == null) return imagery.s2;
+  vintages.s2 = { error: 'Looking up latest pass…' };
+  renderSwitcher();
+  try {
+    const scene = vintages.s2?.visual ? vintages.s2 : await fetchSentinelScene(view.lat, view.lon);
+    if (!scene) { vintages.s2 = { error: 'No recent Sentinel-2 pass found' }; return null; }
+    vintages.s2 = scene;
+    imagery.s2 = L.tileLayer(sceneTileUrl(scene), {
+      maxZoom: 18, maxNativeZoom: 15, attribution: scene.tiler === 'planetary-computer'
+        ? 'Copernicus Sentinel-2 / Planetary Computer'
+        : 'Copernicus Sentinel-2 / Element84 Earth Search',
+    });
+    imagery.s2.on('tileerror', async () => {
+      if (scene.tiler === 'planetary-computer' || imagery.s2?._pcFallback) return;
+      imagery.s2._pcFallback = true;
+      try {
+        const fallback = await fetchPcSentinelScene(view.lat, view.lon);
+        if (!fallback) return;
+        const next = L.tileLayer(sceneTileUrl(fallback), {
+          maxZoom: 18, maxNativeZoom: 15, attribution: 'Copernicus Sentinel-2 / Planetary Computer',
+        });
+        if (map.hasLayer(imagery.s2)) { map.removeLayer(imagery.s2); map.addLayer(next); }
+        imagery.s2 = next;
+        vintages.s2 = fallback;
+        if (activeLayer === 's2') renderSwitcher();
+      } catch { /* keep the date label even if tiles fail */ }
+    });
+    return imagery.s2;
+  } catch (e) {
+    vintages.s2 = { error: `Sentinel-2 unavailable (${e.message})` };
+    return null;
+  }
+}
+
+async function setImagery(id) {
+  activeLayer = id;
+  if (id === 's2') {
+    const layer = await ensureSentinelLayer();
+    if (activeLayer !== 's2') return;
+    if (layer) showLayer('s2');
+  } else {
+    showLayer(id);
+  }
+  renderSwitcher();
+  refreshVintage(id);
+}
+
+async function refreshVintage(id = activeLayer) {
+  const lat = view.lat, lon = view.lon, state = view.state;
+  if (lat == null) { renderSwitcher(); return; }
+  try {
+    if (id === 'naip' && !vintages.naip) vintages.naip = await fetchNaipCapture(lat, lon, state);
+    if (id === 'esri' && !vintages.esri) vintages.esri = await fetchEsriCapture(lat, lon);
+    if (id === 's2' && !vintages.s2?.datetime) await ensureSentinelLayer();
+  } catch { /* label falls back to the layer name */ }
+  if (view.lat === lat && view.lon === lon) renderSwitcher();
+}
+
+async function openImagery(state, lat, lon) {
+  view = { state, lat, lon };
+  activeLayer = 'naip';
+  vintages.naip = vintages.esri = vintages.s2 = null;
+  if (imagery.s2 && map.hasLayer(imagery.s2)) map.removeLayer(imagery.s2);
+  imagery.s2 = null;
+  showLayer('naip');
+  renderSwitcher();
+  refreshVintage('naip');
+  // Prefetch the other dates so a tap can show freshness immediately.
+  refreshVintage('esri');
+  if (lat != null) fetchSentinelScene(lat, lon).then((scene) => {
+    if (view.lat === lat && view.lon === lon && scene) vintages.s2 = scene;
+    if (activeLayer === 's2') renderSwitcher();
+  }).catch(() => {});
 }
 
 // ArcGIS rings -> Leaflet lat/lon rings (the SVG even-odd fill handles holes and multi-part parcels).
@@ -154,7 +260,8 @@ export async function openBoundary(l) {
     if (!map) initMap();
   } catch (e) { $('#mapMsg').textContent = `Couldn't load the map (${e.message}).`; return; }
   if (me) { me.remove(); me = null; }
-  pickBase(l.state);
+  const start = l.center || l.parcels.find((p) => p.lat != null);
+  await openImagery(l.state, start?.lat ?? null, start?.lon ?? null);
   group.clearLayers();
   map.invalidateSize();
   const pts = l.parcels.filter((p) => p.lat != null).map((p) => [p.lat, p.lon]);
@@ -178,7 +285,15 @@ export async function openBoundary(l) {
   const missing = l.parcels.filter((p) => !found.has(p));
   drawn.addTo(group);
   pins(missing);
-  if (mine.length) map.fitBounds(drawn.getBounds().pad(0.15));
+  if (mine.length) {
+    map.fitBounds(drawn.getBounds().pad(0.15));
+    const mid = drawn.getBounds().getCenter();
+    view.lat = mid.lat; view.lon = mid.lng;
+    vintages.naip = vintages.esri = vintages.s2 = null;
+    if (imagery.s2) { if (map.hasLayer(imagery.s2)) map.removeLayer(imagery.s2); imagery.s2 = null; }
+    refreshVintage(activeLayer);
+    refreshVintage('esri');
+  }
   const parts = [`<b class="yl">Yellow</b> = this owner (${found.size} of ${l.parcels.length} parcel${l.parcels.length > 1 ? 's' : ''})`];
   if (missing.length) parts.push(`${missing.length} shown as pins (lines not found)`);
   $('#mapMsg').innerHTML = parts.join(' · ') + ' · loading neighbors…';
