@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T02:03:27.255Z",
+ "generated": "2026-12-23T03:09:45.159Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -163,8 +163,8 @@
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
    "parcels": 3139,
-   "owners": 2351,
-   "leads": 280,
+   "owners": 2350,
+   "leads": 281,
    "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html",
    "note": null,
    "dataDate": null
@@ -235,8 +235,8 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 2371,
-   "owners": 1241,
-   "leads": 435,
+   "owners": 1243,
+   "leads": 450,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=IrwinCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": null
@@ -245,7 +245,13 @@
    "id": "ga-brooks",
    "name": "Brooks",
    "state": "GA",
-   "error": "This operation was aborted"
+   "region": "South Georgia",
+   "parcels": 2232,
+   "owners": 1439,
+   "leads": 396,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BrooksCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": null
   },
   {
    "id": "ga-effingham",
@@ -263,7 +269,13 @@
    "id": "ga-turner",
    "name": "Turner",
    "state": "GA",
-   "error": "This operation was aborted"
+   "region": "South Georgia",
+   "parcels": 1615,
+   "owners": 913,
+   "leads": 295,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=turnerCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": null
   },
   {
    "id": "ga-lowndes",
@@ -293,19 +305,37 @@
    "id": "ga-pierce",
    "name": "Pierce",
    "state": "GA",
-   "error": "This operation was aborted"
+   "region": "South Georgia",
+   "parcels": 1978,
+   "owners": 1357,
+   "leads": 298,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PierceCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": null
   },
   {
    "id": "ga-atkinson",
    "name": "Atkinson",
    "state": "GA",
-   "error": "This operation was aborted"
+   "region": "South Georgia",
+   "parcels": 1315,
+   "owners": 937,
+   "leads": 302,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=AtkinsonCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": null
   },
   {
    "id": "ga-cook",
    "name": "Cook",
    "state": "GA",
-   "error": "This operation was aborted"
+   "region": "South Georgia",
+   "parcels": 1552,
+   "owners": 997,
+   "leads": 245,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=CookCountyGA&Layer=Parcels&PageType=Search",
+   "note": null,
+   "dataDate": null
   },
   {
    "id": "ga-dougherty",
@@ -369,17 +399,17 @@
   }
  ],
  "excluded": {
-  "under 100 acres": 39501,
-  "over 400 acres": 1975,
-  "timber company": 485,
-  "hunting club": 33,
-  "utility": 121,
-  "government": 724,
-  "conservation": 48,
-  "large holder (1,500+ acres)": 418,
-  "church/nonprofit": 291,
-  "hoa/poa": 162,
-  "no owner on record": 2
+  "under 100 acres": 43131,
+  "over 400 acres": 2372,
+  "timber company": 538,
+  "hunting club": 34,
+  "utility": 128,
+  "government": 781,
+  "conservation": 50,
+  "large holder (1,500+ acres)": 472,
+  "church/nonprofit": 301,
+  "hoa/poa": 164,
+  "no owner on record": 3
  },
  "manualCounties": [
   {
@@ -464,13 +494,13 @@
    "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WheelerCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
- "total": 12221,
+ "total": 13773,
  "byType": {
-  "business": 2775,
-  "trust": 868,
-  "individual": 7697,
-  "estate": 881
+  "business": 3042,
+  "trust": 964,
+  "individual": 8813,
+  "estate": 954
  },
- "strong": 1824,
- "newCount": 486
+ "strong": 2003,
+ "newCount": 1556
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T03:05:06.279Z",
+ "generated": "2026-12-23T03:32:07.428Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -315,5 +315,5 @@
   "hunting club": 1
  },
  "total": 7276,
- "newCount": 6
+ "newCount": 0
 }
