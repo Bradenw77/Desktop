@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T20:17:57.724Z",
+  "updated": "2026-12-23T17:58:39.055Z",
   "listings": [
     {
       "id": "larson-mcgowin:hunting-news-safety-information",
@@ -45,8 +45,8 @@
       "id": "gon-forum-outside:1092084",
       "source": "gon-forum-outside",
       "kind": "club",
-      "title": "Carolina Moon Hunt Club - 840 acres / 7 members - dues approx $2K",
-      "url": "https://forum.gon.com/threads/carolina-moon-hunt-club-840-acres-7-members-dues-approx-2k.1092084/",
+      "title": "Carolina Moon Hunt Club - 840 acres / 7 members - dues approx $2K + 800 lodging in house",
+      "url": "https://forum.gon.com/threads/carolina-moon-hunt-club-840-acres-7-members-dues-approx-2k-800-lodging-in-house.1092084/",
       "state": "SC",
       "county": null,
       "acres": 840,
@@ -58,7 +58,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-12-13. Posted 2026-12-13. Posted 2026-12-13. Posted 2026-12-13. Hey Folks - Carolina Moon (CMHC) is gonna be looking for 2 members for 2027. Tractor or equipment owners MAY get moved to the front of the line. Bare details: * 840 acres in 6 tracts - all close to each other (247, 181, 260, 62, 45, 45) * 120 acres / member - * Memberships run 1 Jan to 31 Dec. * 2 bucks per member and addl does * Limited family harvest counts toward any totals * Limited guest days - after the rut * Lowcountry of SC / Bamberg County - tracts are just west of Denmark * Priv",
+      "text": "Posted 2026-12-13. Hey Folks - Carolina Moon (CMHC) is gonna be looking for 2 members for 2027. Tractor or equipment owners MAY get moved to the front of the line. Bare details: * 840 acres in 6 tracts - all close to each other (247, 181, 260, 62, 45, 45) * 120 acres / member - * Memberships run 1 Jan to 31 Dec. * 2 bucks per member and addl does * Limited family harvest counts toward any totals * Limited guest days - after the rut * Lowcountry of SC / Bamberg County - tracts are just west of Denmark * Priv",
       "score": {
         "score": 90,
         "perPersonEffective": 2000,
@@ -140,7 +140,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-10-03. Posted 2026-10-03. Posted 2026-10-03. Posted 2026-10-03. 500 Acres 1500 each 2 spots available PM for details",
+      "text": "Posted 2026-10-03. 500 Acres 1500 each 2 spots available PM for details",
       "score": {
         "score": 84,
         "perPersonEffective": 1500,
@@ -160,7 +160,9 @@
         "alert": true
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z",
+      "staleReason": "GON post older than 45 days"
     },
     {
       "id": "legacy-wildlife:AL-CHA-178",
@@ -1375,7 +1377,7 @@
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Greene",
-      "acres": 322,
+      "acres": 589,
       "total": null,
       "members": null,
       "perPerson": null,
@@ -1384,7 +1386,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Club on Weyerhaeuser lease AL-1584. Open \"Clubs Seeking Members\" on the Find A Lease page for contact details.",
+      "text": "Club on 2 Weyerhaeuser leases in this county: AL-1584 (322 ac) and AL-0068 (267 ac). Open \"Clubs Seeking Members\" on the Find A Lease page for contact details.",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -1441,7 +1443,8 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z"
     },
     {
       "id": "weyerhaeuser:club-ed23586c-074f-4df4-8fc1-e175003e3472",
@@ -1479,7 +1482,8 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z"
     },
     {
       "id": "weyerhaeuser:club-43556608-40a2-46d3-9ab6-ea6724de8940",
@@ -1489,7 +1493,7 @@
       "url": "https://recreation.weyerhaeuser.com/Leases/Search",
       "state": "AL",
       "county": "Greene",
-      "acres": 599,
+      "acres": 1598,
       "total": null,
       "members": null,
       "perPerson": null,
@@ -1498,7 +1502,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Club on Weyerhaeuser lease AL-2278. Open \"Clubs Seeking Members\" on the Find A Lease page for contact details.",
+      "text": "Club on 2 Weyerhaeuser leases in this county: AL-2278 (599 ac) and AL-2233 (999 ac). Open \"Clubs Seeking Members\" on the Find A Lease page for contact details.",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -1726,7 +1730,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-18. Posted 2026-09-18. Posted 2026-09-18. Posted 2026-09-18. Who is still looking? Basecamp has 3 opportunities spread across the state. Get them before they’re gone. 98 acres in Dade County - $2979 341 acres in Henry County - $10805 275 acres in Effingham County - $8250",
+      "text": "Posted 2026-09-18. Who is still looking? Basecamp has 3 opportunities spread across the state. Get them before they’re gone. 98 acres in Dade County - $2979 341 acres in Henry County - $10805 275 acres in Effingham County - $8250",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -1745,7 +1749,9 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z",
+      "staleReason": "GON post older than 45 days"
     },
     {
       "id": "gon-forum-ga:1088962",
@@ -1764,7 +1770,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-02. Posted 2026-09-02. Posted 2026-09-02. Posted 2026-09-02. Rayonier 90 acres in midway Ga for ~$1000 Land locked.. I tried contacting who I assume were neighboring land owners and they were pretty rude, maybe someone else will have better luck Rayonier Hunting www.rayonierhunting.com",
+      "text": "Posted 2026-09-02. Rayonier 90 acres in midway Ga for ~$1000 Land locked.. I tried contacting who I assume were neighboring land owners and they were pretty rude, maybe someone else will have better luck Rayonier Hunting www.rayonierhunting.com",
       "score": {
         "score": 60,
         "perPersonEffective": null,
@@ -1783,7 +1789,9 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z",
+      "staleReason": "GON post older than 45 days"
     },
     {
       "id": "basecamp:12263",
@@ -2013,7 +2021,7 @@
       "priceNote": null,
       "tract": false,
       "status": "available",
-      "text": "Posted 2026-09-07. Posted 2026-09-07. Posted 2026-09-07. Posted 2026-09-07. Retired military looking for hunting club in talbotton or harris county ga",
+      "text": "Posted 2026-09-07. Retired military looking for hunting club in talbotton or harris county ga",
       "score": {
         "score": 30,
         "perPersonEffective": null,
@@ -2033,7 +2041,9 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z",
+      "staleReason": "GON post older than 45 days"
     },
     {
       "id": "basecamp:8693",
@@ -4976,7 +4986,8 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z"
     },
     {
       "id": "basecamp:8479",
@@ -5346,7 +5357,8 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-23T17:58:39.055Z"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T20:23:53.372Z",
+ "generated": "2026-12-23T18:03:10.612Z",
  "range": [
   20,
   100
@@ -8,7 +8,7 @@
   {
    "name": "LandHub",
    "ok": true,
-   "count": 51
+   "count": 57
   },
   {
    "name": "UC Hunting Properties",
@@ -17,6 +17,233 @@
   }
  ],
  "listings": [
+  {
+   "id": "landhub:38780888",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/26-57-lot-14-lanes-creek-farms-brooklet-38780888",
+   "title": "Lot 14 - Lanes Creek Farms",
+   "acres": 26.57,
+   "price": 451500,
+   "county": "Bulloch",
+   "state": "GA",
+   "city": "Brooklet",
+   "zip": "30415",
+   "lat": 32.363525,
+   "lon": -81.567456,
+   "status": "for sale",
+   "listed": "2026-01-18",
+   "photo": "https://img.landhub.com/property/38780888/38780888-0.webp",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "perAcre": 16993,
+   "town": {
+    "name": "Brooklet",
+    "mi": 6
+   },
+   "cover": {
+    "developed": 7,
+    "pines": 17,
+    "shrub/cutover": 3,
+    "grass": 64,
+    "wooded swamp": 9
+   },
+   "woods": 29
+  },
+  {
+   "id": "landhub:45186265",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/37-78-swain-blueberry-farm-patterson-45186265",
+   "title": "Swain Blueberry Farm",
+   "acres": 37.78,
+   "price": 430000,
+   "county": "Pierce",
+   "state": "GA",
+   "city": "Patterson",
+   "zip": "31557",
+   "lat": 31.292903,
+   "lon": -82.052018,
+   "status": "for sale",
+   "listed": "2026-07-24",
+   "photo": "https://img.landhub.com/property/45186265/45186265-0.webp",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "perAcre": 11382,
+   "town": {
+    "name": "Hortense",
+    "mi": 6
+   },
+   "cover": {
+    "water": 1,
+    "developed": 20,
+    "pines": 14,
+    "shrub/cutover": 1,
+    "grass": 1,
+    "crops": 45,
+    "wooded swamp": 19
+   },
+   "woods": 34
+  },
+  {
+   "id": "landhub:10831964",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/38-ag-land-rd-frontage-oglethorpe-10831964",
+   "title": "Ag land & Rd frontage",
+   "acres": 38,
+   "price": 176700,
+   "county": "Macon",
+   "state": "GA",
+   "city": "Oglethorpe",
+   "zip": "31068",
+   "lat": 32.387259,
+   "lon": -84.09551,
+   "status": "for sale",
+   "listed": "2023-07-08",
+   "photo": "https://img.landhub.com/property/10831964/10831964-0.webp",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "perAcre": 4650,
+   "town": {
+    "name": "Ideal",
+    "mi": 6
+   },
+   "cover": {
+    "developed": 11,
+    "crops": 89
+   },
+   "woods": 0
+  },
+  {
+   "id": "landhub:41148774",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/40-04-40-04-acres-in-brooks-county-ga-quitman-41148774",
+   "title": "40.04 Acres in Brooks County GA ",
+   "acres": 40.04,
+   "price": 350000,
+   "county": "Brooks",
+   "state": "GA",
+   "city": "Quitman",
+   "zip": "31643",
+   "lat": 30.647529,
+   "lon": -83.516115,
+   "status": "for sale",
+   "listed": "2026-12-17",
+   "photo": "https://img.landhub.com/property/41148774/41148774-0.webp",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "perAcre": 8741,
+   "town": {
+    "name": "Quitman",
+    "mi": 10
+   },
+   "cover": {
+    "developed": 13,
+    "pines": 41,
+    "shrub/cutover": 6,
+    "wooded swamp": 40
+   },
+   "woods": 87
+  },
+  {
+   "id": "landhub:43417756",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/61-61-deer-run-rd-61-acres-vidalia-43417756",
+   "title": "Deer Run Rd - 61 acres",
+   "acres": 61.61,
+   "price": 304970,
+   "county": "Toombs",
+   "state": "GA",
+   "city": "Vidalia",
+   "zip": "30474",
+   "lat": 32.29538,
+   "lon": -82.362365,
+   "status": "for sale",
+   "listed": "2025-10-09",
+   "photo": "https://img.landhub.com/property/43417756/43417756-0.webp",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "perAcre": 4950,
+   "town": {
+    "name": "Oak Park",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 11,
+    "pines": 32,
+    "mixed woods": 0,
+    "shrub/cutover": 44,
+    "grass": 1,
+    "wooded swamp": 12
+   },
+   "woods": 88
+  },
+  {
+   "id": "landhub:51255577",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/61-61-deer-run-rd-61-acres-vidalia-51255577",
+   "title": "Deer Run Rd - 61 acres",
+   "acres": 61.61,
+   "price": 304969,
+   "county": "Toombs",
+   "state": "GA",
+   "city": "Vidalia",
+   "zip": "30474",
+   "lat": 32.2958,
+   "lon": -82.3617,
+   "status": "for sale",
+   "listed": "2025-07-15",
+   "photo": "https://img.landhub.com/property/51255577/51255577-0.webp",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "perAcre": 4950,
+   "town": {
+    "name": "Oak Park",
+    "mi": 5
+   },
+   "cover": {
+    "developed": 16,
+    "pines": 37,
+    "mixed woods": 0,
+    "shrub/cutover": 35,
+    "wooded swamp": 12
+   },
+   "woods": 84
+  },
+  {
+   "id": "landhub:15847203",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/80-47-scenic-80-acre-farmstead-jeffersonville-15847203",
+   "title": "Scenic 80-Acre Farmstead",
+   "acres": 80.47,
+   "price": 599000,
+   "county": "Twiggs",
+   "state": "GA",
+   "city": "Jeffersonville",
+   "zip": "31044",
+   "lat": 32.579158,
+   "lon": -83.401946,
+   "status": "for sale",
+   "listed": "2026-12-22",
+   "photo": "https://img.landhub.com/property/15847203/15847203-0.webp",
+   "firstSeen": "2026-12-23",
+   "lastSeen": "2026-12-23",
+   "perAcre": 7444,
+   "town": {
+    "name": "Jeffersonville",
+    "mi": 8
+   },
+   "cover": {
+    "developed": 3,
+    "pines": 9,
+    "mixed woods": 1,
+    "shrub/cutover": 3,
+    "grass": 9,
+    "pasture/hay": 62,
+    "crops": 7,
+    "wooded swamp": 2,
+    "marsh": 3
+   },
+   "woods": 15
+  },
   {
    "id": "landhub:28803183",
    "source": "LandHub",
@@ -34,7 +261,7 @@
    "listed": "2026-11-05",
    "photo": "https://img.landhub.com/property/28803183/28803183-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 7250,
    "town": {
     "name": "Eastman",
@@ -67,7 +294,7 @@
    "listed": "2025-07-14",
    "photo": "https://img.landhub.com/property/203608/203608-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4495,
    "town": {
     "name": "Manor",
@@ -99,7 +326,7 @@
    "listed": "2025-10-16",
    "photo": "https://img.landhub.com/property/12665747/12665747-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5553,
    "town": {
     "name": "Jacksonville",
@@ -129,7 +356,7 @@
    "listed": "2026-01-28",
    "photo": "https://img.landhub.com/property/81542741/81542741-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 10351,
    "town": {
     "name": "Macon",
@@ -161,7 +388,7 @@
    "listed": "2026-09-28",
    "photo": "https://img.landhub.com/property/22090473/22090473-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 25211,
    "town": {
     "name": "Alston",
@@ -194,7 +421,7 @@
    "listed": "2026-03-19",
    "photo": "https://img.landhub.com/property/16367685/16367685-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 53078,
    "town": {
     "name": "New Ellenton",
@@ -226,7 +453,7 @@
    "listed": "2026-06-25",
    "photo": "https://img.landhub.com/property/2672300/2672300-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 6000,
    "town": {
     "name": "Lodge",
@@ -240,38 +467,6 @@
     "crops": 8
    },
    "woods": 77
-  },
-  {
-   "id": "landhub:3021291",
-   "source": "LandHub",
-   "url": "https://www.landhub.com/property/35-27-pond-property-with-gated-access-and-road-frontage-lexington-3021291",
-   "title": "Pond Property with Gated Access and Road Frontage in Lexington",
-   "acres": 35.27,
-   "price": 899000,
-   "county": "Hampton",
-   "state": "SC",
-   "city": "Lexington",
-   "zip": "29073",
-   "lat": 33.95911,
-   "lon": -81.192551,
-   "status": "for sale",
-   "listed": "2026-12-15",
-   "photo": "https://img.landhub.com/property/3021291/3021291-0.webp",
-   "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
-   "perAcre": 25489,
-   "town": {
-    "name": "Lexington",
-    "mi": 3
-   },
-   "cover": {
-    "developed": 84,
-    "pines": 9,
-    "mixed woods": 1,
-    "grass": 1,
-    "wooded swamp": 6
-   },
-   "woods": 16
   },
   {
    "id": "landhub:15011775",
@@ -290,7 +485,7 @@
    "listed": "2025-04-05",
    "photo": "https://img.landhub.com/property/15011775/15011775-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4000,
    "town": {
     "name": "Chauncey",
@@ -321,7 +516,7 @@
    "listed": "2025-10-16",
    "photo": "https://img.landhub.com/property/2701729/2701729-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5847,
    "town": {
     "name": "Jacksonville",
@@ -351,7 +546,7 @@
    "listed": "2026-05-30",
    "photo": "https://img.landhub.com/property/21170514/21170514-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 8200,
    "town": {
     "name": "Wagener",
@@ -386,7 +581,7 @@
    "listed": "2026-03-26",
    "photo": "https://img.landhub.com/property/93621361/93621361-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 8000,
    "town": {
     "name": "Salem",
@@ -420,7 +615,7 @@
    "listed": "2026-07-24",
    "photo": "https://img.landhub.com/property/50394261/50394261-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5875,
    "town": {
     "name": "Milledgeville",
@@ -452,7 +647,7 @@
    "listed": "2023-07-08",
    "photo": "https://img.landhub.com/property/1704775/1704775-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 2871,
    "town": {
     "name": "Bennettsville",
@@ -480,7 +675,7 @@
    "listed": "2026-12-02",
    "photo": "https://img.landhub.com/property/40679533/40679533-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 6050,
    "town": {
     "name": "Islandton",
@@ -511,7 +706,7 @@
    "listed": "2026-12-02",
    "photo": "https://img.landhub.com/property/25168214/25168214-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5901,
    "town": {
     "name": "Walterboro",
@@ -543,7 +738,7 @@
    "listed": "2026-06-04",
    "photo": "https://img.landhub.com/property/9470358/9470358-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 7800,
    "town": {
     "name": "Summerton",
@@ -578,7 +773,7 @@
    "listed": "2026-11-12",
    "photo": "https://img.landhub.com/property/45121992/45121992-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 8163,
    "town": {
     "name": "Williams",
@@ -612,7 +807,7 @@
    "listed": "2025-07-17",
    "photo": "https://img.landhub.com/property/19101895/19101895-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "town": {
     "name": "Brookdale",
     "mi": 4
@@ -646,7 +841,7 @@
    "listed": "2026-09-02",
    "photo": "https://img.landhub.com/property/14119217/14119217-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 10000,
    "town": {
     "name": "Walterboro",
@@ -679,7 +874,7 @@
    "listed": "2026-10-29",
    "photo": "https://img.landhub.com/property/5144989/5144989-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4500,
    "town": {
     "name": "Kite",
@@ -712,7 +907,7 @@
    "listed": "2026-05-30",
    "photo": "https://img.landhub.com/property/70762627/70762627-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4950,
    "town": {
     "name": "Stillmore",
@@ -746,7 +941,7 @@
    "listed": "2026-05-30",
    "photo": "https://img.landhub.com/property/89348077/89348077-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5401,
    "town": {
     "name": "Grover",
@@ -778,7 +973,7 @@
    "listed": "2026-09-23",
    "photo": "https://img.landhub.com/property/19956580/19956580-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5033,
    "town": {
     "name": "Olar",
@@ -808,7 +1003,7 @@
    "lat": 32.955486,
    "lon": -81.4162888,
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4637,
    "town": {
     "name": "Allendale",
@@ -841,7 +1036,7 @@
    "listed": "2026-06-18",
    "photo": "https://img.landhub.com/property/88378564/88378564-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5500,
    "town": {
     "name": "Cochran",
@@ -877,7 +1072,7 @@
    "listed": "2025-01-31",
    "photo": "https://img.landhub.com/property/94380519/94380519-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 11033,
    "town": {
     "name": "Walterboro",
@@ -908,7 +1103,7 @@
    "listed": "2025-10-16",
    "photo": "https://img.landhub.com/property/86966065/86966065-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5183,
    "town": {
     "name": "Jacksonville",
@@ -941,7 +1136,7 @@
    "listed": "2026-12-14",
    "photo": "https://img.landhub.com/property/76792067/76792067-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 9500,
    "town": {
     "name": "Eatonton",
@@ -973,7 +1168,7 @@
    "listed": "2026-06-12",
    "photo": "https://img.landhub.com/property/64545804/64545804-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 8862,
    "town": {
     "name": "Lincoln Park",
@@ -1007,7 +1202,7 @@
    "listed": "2026-05-30",
    "photo": "https://img.landhub.com/property/59769729/59769729-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5424,
    "town": {
     "name": "Williams",
@@ -1039,7 +1234,7 @@
    "listed": "2026-05-30",
    "photo": "https://img.landhub.com/property/90402456/90402456-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5000,
    "town": {
     "name": "The Rock",
@@ -1071,7 +1266,7 @@
    "listed": "2025-10-08",
    "photo": "https://img.landhub.com/property/53932907/53932907-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4228,
    "town": {
     "name": "Stillmore",
@@ -1103,7 +1298,7 @@
    "listed": "2026-06-04",
    "photo": "https://img.landhub.com/property/96494177/96494177-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 6249,
    "town": {
     "name": "Chauncey",
@@ -1137,7 +1332,7 @@
    "listed": "2026-08-26",
    "photo": "https://img.landhub.com/property/14702584/14702584-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 7000,
    "town": {
     "name": "Pineview",
@@ -1170,7 +1365,7 @@
    "listed": "2026-08-16",
    "photo": "https://img.landhub.com/property/82519982/82519982-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 7000,
    "town": {
     "name": "Chester",
@@ -1203,7 +1398,7 @@
    "listed": "2026-10-10",
    "photo": "https://img.landhub.com/property/758925/758925-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 19983,
    "town": {
     "name": "Bowdon",
@@ -1235,7 +1430,7 @@
    "listed": "2026-12-04",
    "photo": "https://img.landhub.com/property/46789509/46789509-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 7986,
    "town": {
     "name": "Milan",
@@ -1271,7 +1466,7 @@
    "listed": "2026-10-15",
    "photo": "https://img.landhub.com/property/26394320/26394320-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 12690,
    "town": {
     "name": "Holly Hill",
@@ -1302,7 +1497,7 @@
    "listed": "2026-03-03",
    "photo": "https://img.landhub.com/property/52700458/52700458-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 8500,
    "town": {
     "name": "Neeses",
@@ -1339,7 +1534,7 @@
    "listed": "2026-10-24",
    "photo": "https://img.landhub.com/property/82534674/82534674-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 6148,
    "town": {
     "name": "Cottageville",
@@ -1370,7 +1565,7 @@
    "listed": "2026-10-09",
    "photo": "https://img.landhub.com/property/63991693/63991693-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4250,
    "town": {
     "name": "Kite",
@@ -1405,7 +1600,7 @@
    "listed": "2026-06-06",
    "photo": "https://img.landhub.com/property/68955941/68955941-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 7000,
    "town": {
     "name": "Blackville",
@@ -1441,7 +1636,7 @@
    "listed": "2026-12-18",
    "photo": "https://img.landhub.com/property/808941/808941-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 9675,
    "town": {
     "name": "Sylvania",
@@ -1475,7 +1670,7 @@
    "lat": 32.3046991,
    "lon": -84.0385747,
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5519,
    "town": {
     "name": "Montezuma",
@@ -1506,7 +1701,7 @@
    "listed": "2026-06-15",
    "photo": "https://img.landhub.com/property/24339077/24339077-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 30000,
    "town": {
     "name": "Macon",
@@ -1539,7 +1734,7 @@
    "listed": "2026-08-22",
    "photo": "https://img.landhub.com/property/61659004/61659004-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4676,
    "town": {
     "name": "Kite",
@@ -1573,7 +1768,7 @@
    "listed": "2026-11-03",
    "photo": "https://img.landhub.com/property/97790333/97790333-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5741,
    "town": {
     "name": "Springfield",
@@ -1606,7 +1801,7 @@
    "listed": "2026-03-08",
    "photo": "https://img.landhub.com/property/25263972/25263972-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5433,
    "town": {
     "name": "Eastman",
@@ -1641,7 +1836,7 @@
    "listed": "2023-07-13",
    "photo": "https://img.landhub.com/property/71355692/71355692-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 5203,
    "town": {
     "name": "Hardwick",
@@ -1673,7 +1868,7 @@
    "listed": "2025-08-19",
    "photo": "https://img.landhub.com/property/50289847/50289847-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 4100,
    "town": {
     "name": "Ivey",
@@ -1707,7 +1902,7 @@
    "listed": "2026-10-23",
    "photo": "https://img.landhub.com/property/15275449/15275449-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 6032,
    "town": {
     "name": "Roberta",
@@ -1744,7 +1939,7 @@
    "listed": "2025-09-15",
    "photo": "https://img.landhub.com/property/33858109/33858109-0.webp",
    "firstSeen": "2026-12-20",
-   "lastSeen": "2026-12-21",
+   "lastSeen": "2026-12-23",
    "perAcre": 7490,
    "town": {
     "name": "Gray",
