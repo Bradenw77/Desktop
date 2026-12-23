@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T02:37:47.954Z",
+ "generated": "2026-12-23T03:05:06.279Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -123,7 +123,7 @@
    "name": "Berkeley",
    "state": "SC",
    "towns": 10,
-   "lots": 2225,
+   "lots": 2231,
    "homes": 422,
    "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html"
   },
@@ -300,9 +300,9 @@
   }
  ],
  "excluded": {
-  "business-owned": 7359,
-  "timber company": 83,
-  "government": 2385,
+  "business-owned": 7360,
+  "timber company": 87,
+  "government": 2386,
   "church/nonprofit": 895,
   "utility": 177,
   "hoa/poa": 609,
@@ -315,5 +315,5 @@
   "hunting club": 1
  },
  "total": 7276,
- "newCount": 1749
+ "newCount": 6
 }
