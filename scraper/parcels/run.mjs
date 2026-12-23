@@ -239,6 +239,18 @@ if (passphrase) {
       const prev = decryptJSON(JSON.parse(await readFile(path.join(ROOT, 'data/leads.enc.json'), 'utf8')), passphrase);
       prevIds = new Set(prev.leads.map((l) => l.id));
       if (prev.me) payload.me = prev.me; // your name and your dad's for the letters, kept inside the encrypted file
+      // A county whose map server timed out keeps last run's leads instead of dropping out of the app.
+      const failed = new Map(meta.counties.filter((c) => c.error).map((c) => [c.id, c]));
+      const kept = prev.leads.filter((l) => failed.has(l.countyId));
+      if (kept.length) {
+        for (const c of failed.values()) { c.leads = kept.filter((l) => l.countyId === c.id).length; c.kept = true; }
+        leads.push(...kept);
+        leads.sort((a, b) => b.score - a.score || b.acres - a.acres);
+        meta.total = leads.length;
+        meta.byType = leads.reduce((m, l) => ((m[l.ownerType] = (m[l.ownerType] || 0) + 1), m), {});
+        meta.strong = leads.filter((l) => l.score >= 70).length;
+        console.log(`Kept ${kept.length} leads from last run for ${[...failed.values()].map((c) => c.name).join(', ')} (county map didn't answer).`);
+      }
     } catch {}
     meta.newCount = prevIds ? leads.filter((l) => !prevIds.has(l.id)).length : 0;
     await writeFile(path.join(ROOT, 'data/leads.enc.json'), JSON.stringify(encryptJSON(payload, passphrase)));
