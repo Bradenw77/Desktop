@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:58:39.055Z",
+  "updated": "2026-12-24T17:49:18.589Z",
   "listings": [
     {
       "id": "larson-mcgowin:hunting-news-safety-information",
@@ -4986,8 +4986,7 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": false,
-      "goneAt": "2026-12-23T17:58:39.055Z"
+      "active": true
     },
     {
       "id": "basecamp:8479",
@@ -5357,8 +5356,7 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": false,
-      "goneAt": "2026-12-23T17:58:39.055Z"
+      "active": true
     }
   ]
 }
