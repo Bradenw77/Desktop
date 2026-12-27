@@ -1,6 +1,46 @@
 {
-  "updated": "2026-12-24T17:49:18.589Z",
+  "updated": "2026-12-27T17:26:25.186Z",
   "listings": [
+    {
+      "id": "basecamp:12698",
+      "source": "basecamp",
+      "kind": "lease",
+      "title": "Lawrence County, TN – 79 ac (Base Camp #12698)",
+      "url": "https://www.basecampleasing.com/12698/Lawrence-County-Tennessee-Hunting-Lease.html",
+      "state": "TN",
+      "county": "Lawrence",
+      "acres": 79,
+      "total": 945,
+      "members": 2,
+      "perPerson": 472.5,
+      "priceBasis": "total÷members",
+      "term": null,
+      "priceNote": null,
+      "tract": false,
+      "status": "available",
+      "text": "Property #: 12698 Lawrence County, TN Hunting Lease $945 AVAILABLE LAWRENCE COUNTY, TN 79 ACRES MAX HUNTERS: 2 Here is a sweet 79 acre Lawrence County, TN tract with soybeans just ripe for the upcoming hunting season. This property lies just outside the St. Joseph, TN and situated in a game rich, crop land dense area. Having worked this area for a number of years, I can attest to the healthy population and sure that this property offers a great opportunity ... VIEW LEASE",
+      "score": {
+        "score": 72,
+        "perPersonEffective": 472.5,
+        "perPersonEstimated": false,
+        "budget": "strong",
+        "tags": [],
+        "reasons": [
+          "+0 TN (secondary)",
+          "+28 ≤ $2500/person",
+          "−6 crowded: 40 ac/member"
+        ],
+        "dogOnly": false,
+        "expired": false,
+        "seeking": false,
+        "guided": false,
+        "staleSeason": false,
+        "match": true,
+        "alert": true
+      },
+      "firstSeen": "2026-12-27T17:26:25.186Z",
+      "active": true
+    },
     {
       "id": "larson-mcgowin:hunting-news-safety-information",
       "source": "larson-mcgowin",
@@ -5356,7 +5396,8 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2026-12-27T17:26:25.186Z"
     }
   ]
 }
