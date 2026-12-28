@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T17:26:25.186Z",
+  "updated": "2026-12-28T21:35:04.275Z",
   "listings": [
     {
       "id": "basecamp:12698",
@@ -1119,46 +1119,6 @@
           "+0 TN (secondary)",
           "+28 ≤ $2500/person",
           "−5 $/person estimated at 1 per 100 ac"
-        ],
-        "dogOnly": false,
-        "expired": false,
-        "seeking": false,
-        "guided": false,
-        "staleSeason": false,
-        "match": true,
-        "alert": true
-      },
-      "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
-    },
-    {
-      "id": "basecamp:7885",
-      "source": "basecamp",
-      "kind": "lease",
-      "title": "Monroe County, TN – 64 ac (Base Camp #7885)",
-      "url": "https://www.basecampleasing.com/7885/Monroe-County-Tennessee-Hunting-Lease.html",
-      "state": "TN",
-      "county": "Monroe",
-      "acres": 64,
-      "total": 1692,
-      "members": 6,
-      "perPerson": 282,
-      "priceBasis": "total÷members",
-      "term": null,
-      "priceNote": null,
-      "tract": false,
-      "status": "available",
-      "text": "Property #: 7885 Monroe County, TN Hunting Lease $1692 AVAILABLE MONROE COUNTY, TN 64 ACRES MAX HUNTERS: 6 How about a little mountain hunting? This 64-acre Monroe County Tennessee Deer and Turkey Lease is the place to be. The trails are obvious the deer travel through the small valleys in between. Fresh tracks were noted in various locations. I also found a sweet tree thatï¿½s currently dropping acorns that the deer were hitting right now. Good logging r... VIEW LEASE",
-      "score": {
-        "score": 73,
-        "perPersonEffective": 282,
-        "perPersonEstimated": false,
-        "budget": "strong",
-        "tags": [],
-        "reasons": [
-          "+0 TN (secondary)",
-          "+29 ≤ $2500/person",
-          "−6 crowded: 11 ac/member"
         ],
         "dogOnly": false,
         "expired": false,
@@ -4085,6 +4045,46 @@
         "reasons": [
           "+10 AL (primary)",
           "−6 crowded: 17 ac/member",
+          "−50 expired / leased"
+        ],
+        "dogOnly": false,
+        "expired": true,
+        "seeking": false,
+        "guided": false,
+        "staleSeason": false,
+        "match": false,
+        "alert": false
+      },
+      "firstSeen": "2026-12-19T01:15:17.413Z",
+      "active": true
+    },
+    {
+      "id": "basecamp:7885",
+      "source": "basecamp",
+      "kind": "lease",
+      "title": "Monroe County, TN – 64 ac (Base Camp #7885)",
+      "url": "https://www.basecampleasing.com/7885/Monroe-County-Tennessee-Hunting-Lease.html",
+      "state": "TN",
+      "county": "Monroe",
+      "acres": 64,
+      "total": null,
+      "members": 6,
+      "perPerson": null,
+      "priceBasis": null,
+      "term": null,
+      "priceNote": null,
+      "tract": false,
+      "status": "leased",
+      "text": "Property #: 7885 Monroe County, TN Hunting Lease PENDING MONROE COUNTY, TN 64 ACRES MAX HUNTERS: 6 This hunting lease is pending and not available. How about a little mountain hunting? This 64-acre Monroe County Tennessee Deer and Turkey Lease is the place to be. The trails are obvious the deer travel through the small valleys in between. Fresh tracks were noted in various locations. I also found a sweet tree thatï¿½s currently dropping acorns that the deer were hitting right now. Good logging r... VIEW LEASE",
+      "score": {
+        "score": 0,
+        "perPersonEffective": null,
+        "perPersonEstimated": false,
+        "budget": "unknown",
+        "tags": [],
+        "reasons": [
+          "+0 TN (secondary)",
+          "−6 crowded: 11 ac/member",
           "−50 expired / leased"
         ],
         "dogOnly": false,
