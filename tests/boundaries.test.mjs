@@ -3,9 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { combineParcelAcres, mergeParcelPiece, mergeRings } from '../scraper/parcels/merge.mjs';
 import { featureMatchesPid, normPid, parcelLikePattern, parcelOids, parcelWhere, sqlEsc } from '../web/parcelQuery.js';
+import { parseThinkGisPoly, ringAcres, windowPointToLonLat } from '../scraper/parcels/thinkgis.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/parcels.json', import.meta.url)));
 const layers = JSON.parse(readFileSync(new URL('../data/parcel-layers.json', import.meta.url)));
+
+test('ThinkGIS window coordinates convert to Allendale lon/lat', () => {
+  const [lon, lat] = windowPointToLonLat(36787096, 54055975);
+  assert.ok(lon < -81.2 && lon > -81.5, `lon ${lon}`);
+  assert.ok(lat > 32.9 && lat < 33.2, `lat ${lat}`);
+  const ring = parseThinkGisPoly(',,36787096,54055975,363,-506,378,290,-59,80,-314,414,-368,-278');
+  assert.ok(ring.length >= 4);
+  assert.ok(ringAcres([ring]) > 0);
+});
 
 test('parcel-layers.json lists every county url and parcel-number field', () => {
   assert.equal(Object.keys(layers).length, cfg.counties.length);
@@ -147,6 +157,50 @@ test('live: Houston and Pierce padded parcel numbers match after space collapse'
     const hits = (j.features || []).filter((f) => featureMatchesPid(f.attributes, layer.id, pid));
     assert.ok(hits.length >= 2, `${id} ${pid} pieces ${hits.length}`);
   }
+});
+
+test('live: Lee and Tift parcel maps return owner names', async (t) => {
+  {
+    const layer = layers['ga-lee'];
+    let j;
+    try { j = await queryWhere(layer.url, "TotalAcres >= 50"); }
+    catch (e) { t.skip(`Lee map unavailable: ${e.message}`); return; }
+    const hit = (j.features || []).find((f) => f.attributes?.LASTNAME && f.attributes?.ADDRESS2);
+    assert.ok(hit, 'Lee owner and mailing street');
+    assert.ok(hit.attributes.TotalAcres >= 50);
+  }
+  {
+    const layer = layers['ga-tift'];
+    let j;
+    try { j = await queryWhere(layer.url, "OwnerName LIKE '% %'"); }
+    catch (e) { t.skip(`Tift map unavailable: ${e.message}`); return; }
+    const hit = (j.features || []).find((f) => f.attributes?.OwnerName && f.attributes?.ParcelNum);
+    assert.ok(hit, 'Tift owner and parcel number');
+    assert.ok((hit.geometry?.rings || []).length);
+  }
+  {
+    const layer = layers['ga-worth'];
+    let j;
+    try { j = await queryWhere(layer.url, "OWNER LIKE '% %'"); }
+    catch (e) { t.skip(`Worth map unavailable: ${e.message}`); return; }
+    const hit = (j.features || []).find((f) => f.attributes?.OWNER && f.attributes?.Parcel_No);
+    assert.ok(hit, 'Worth owner and parcel number');
+    assert.ok((hit.geometry?.rings || []).length);
+  }
+});
+
+test('live: Allendale ThinkGIS returns owner and mailing fields', async (t) => {
+  let xml;
+  try {
+    const r = await fetch('https://allendalesc.wthgis.com/tgis/getftr.aspx?D=1338&F=9&Z=0', { headers: { 'User-Agent': 'lease-scout-landowners/1.0' } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    xml = await r.text();
+  } catch (e) { t.skip(`Allendale map unavailable: ${e.message}`); return; }
+  assert.match(xml, /taxName/);
+  assert.match(xml, /MILBURY PLANTATION LLC/);
+  assert.match(xml, /5863 WASHINGTON RD/);
+  assert.match(xml, /30802/);
+  assert.match(xml, /<poly>/);
 });
 
 test('live: Macon-Bibb MAP_ROUTE fallback and SC multi-shape parcels still resolve', async (t) => {

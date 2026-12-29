@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid, getJSON } from './arcgis.mjs';
+import { queryAllThinkGis, geometriesThinkGis, ringAcres } from './thinkgis.mjs';
 import { classifyOwner, titleCase, ownerKey, buildMail } from './owners.mjs';
 import { landCover, woodsPct, combineCover } from './habitat.mjs';
 import { clusterParcels } from './cluster.mjs';
@@ -38,7 +39,40 @@ const T = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const pick = (a, names = []) => { for (const n of names) { const v = T(a[n]); if (v && v !== 'None' && v !== '0') return v; } return ''; };
 const joinF = (a, names = []) => names.map((n) => T(a[n])).filter((v) => v && v !== 'None').join(' ');
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; };
-const acresOf = (a, names) => { for (const n of names) { const v = num(a[n]); if (v > 0) return v; } return 0; };
+const acresOf = (a, names) => { for (const n of names || []) { const v = num(a[n]); if (v > 0) return v; } return num(a?._acres); };
+
+const zipKey = (v) => String(v ?? '').replace(/\.0$/, '').trim();
+const zipOwner = (v) => String(v ?? '').replace(/\s+/g, ' ').trim().toUpperCase();
+
+async function fillHomesZip(res, lookup) {
+  const extra = await queryAll(lookup.url, { where: '1=1' });
+  const byKey = new Map();
+  for (const row of extra.rows) {
+    const key = zipKey(row.a[lookup.key]);
+    const zip = String(row.a[lookup.zip] ?? '').trim();
+    if (!key || !zip || zip === '0') continue;
+    if (!byKey.has(key)) byKey.set(key, []);
+    byKey.get(key).push({ zip, owner: lookup.owner ? zipOwner(row.a[lookup.owner]) : '' });
+  }
+  for (const row of res.rows) {
+    const key = zipKey(row.a[lookup.parcelKey]);
+    if (!key || String(row.a[lookup.as || 'ZIP'] ?? '').trim()) continue;
+    const cands = byKey.get(key) || [];
+    const want = lookup.parcelOwner ? zipOwner(row.a[lookup.parcelOwner]) : '';
+    const hit = lookup.parcelOwner ? cands.find((c) => c.owner && c.owner === want) : cands[0];
+    if (hit) row.a[lookup.as || 'ZIP'] = hit.zip;
+  }
+}
+
+async function fillHomesAcres(county, res) {
+  const geo = await geometries(county.url, res.oidField, res.rows.map((r) => r.oid));
+  for (const row of res.rows) {
+    const gm = geo.get(row.oid);
+    if (!gm) continue;
+    if (!(acresOf(row.a, county.fields.acres) > 0)) row.a._acres = Math.round(ringAcres(gm.rings) * 10) / 10;
+    if (!row.c) row.c = ringCentroid(gm);
+  }
+}
 
 function inRing(x, y, ring) {
   let inside = false;
@@ -97,12 +131,24 @@ for (const county of counties) {
     const owners = new Map();
     const seen = new Set();
     let oidField = 'OBJECTID';
+    const countyRows = county.source === 'thinkgis' ? await queryAllThinkGis(county) : null;
+    if (countyRows && (county.acresFromGeometry || county.source === 'thinkgis')) {
+      const geo = await geometriesThinkGis(county, countyRows.rows.filter((r) => (acresOf(r.a, F.acres) || 0) >= cfg.minAcres).map((r) => r.oid));
+      for (const row of countyRows.rows) {
+        const gm = geo.get(row.oid);
+        if (!gm) continue;
+        if (!(acresOf(row.a, F.acres) > 0) && county.acresFromGeometry) row.a._acres = Math.round(ringAcres(gm.rings) * 10) / 10;
+        if (!row.c) row.c = ringCentroid(gm);
+      }
+    }
     for (const town of towns) {
-      const res = await queryAll(county.url, {
+      const res = countyRows || await queryAll(county.url, {
         where,
         extra: { geometry: JSON.stringify({ ...town.geom, spatialReference: { wkid: 4326 } }), geometryType: 'esriGeometryPolygon', inSR: '4326', spatialRel: 'esriSpatialRelIntersects' },
       });
       oidField = res.oidField;
+      if (county.zipLookup) await fillHomesZip(res, county.zipLookup);
+      if (county.acresFromGeometry) await fillHomesAcres(county, res);
       for (const { oid, a, c: c0 } of res.rows) {
         const acres = acresOf(a, F.acres);
         if (acres < cfg.minAcres || acres > cfg.maxAcres) continue;
@@ -139,7 +185,9 @@ for (const county of counties) {
 
     const need = cand.flatMap((x) => x.ps).filter((p) => !fresh(cache[p.key]));
     if (need.length) {
-      const geo = await geometries(county.url, oidField, need.map((p) => p.oid), { offset: 0.00005 });
+      const geo = county.source === 'thinkgis'
+        ? await geometriesThinkGis(county, need.map((p) => p.oid))
+        : await geometries(county.url, oidField, need.map((p) => p.oid), { offset: 0.00005 });
       let done = 0;
       await pool(need, 12, async (p) => {
         const gm = geo.get(p.oid);

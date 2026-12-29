@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid } from './arcgis.mjs';
+import { queryAllThinkGis, geometriesThinkGis, ringAcres } from './thinkgis.mjs';
 import { mergeParcelPiece, mergeRings } from './merge.mjs';
 import { classifyOwner, titleCase, ownerKey, canonicalOwnerKey, buildMail, mailState, groupOwnerParcels, parseAcresValue } from './owners.mjs';
 import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
@@ -44,8 +45,53 @@ const T = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const pick = (a, names = []) => { for (const n of names) { const v = T(a[n]); if (v && v !== 'None' && v !== '0') return v; } return ''; };
 const joinF = (a, names = []) => names.map((n) => T(a[n])).filter((v) => v && v !== 'None').join(' ');
 const num = (v) => parseAcresValue(v);
-const acresOf = (a, names) => { for (const n of names) { const v = num(a[n]); if (v > 0) return v; } return 0; };
+const acresOf = (a, names) => { for (const n of names || []) { const v = num(a[n]); if (v > 0) return v; } return num(a?._acres); };
 const leadHash = (key) => createHash('sha1').update(key).digest('hex').slice(0, 10);
+const parcelLayerEntry = (c) => ({ url: c.url, id: c.fields.id, ...(c.source === 'thinkgis' ? { kind: 'thinkgis', dsid: c.dsid, mapId: c.mapId } : {}) });
+const simplifyRings = (rings) => (rings || []).map((r) => r.map(([x, y]) => [+x.toFixed(5), +y.toFixed(5)]));
+
+async function countyGeometries(county, oidField, ids) {
+  return county.source === 'thinkgis' ? geometriesThinkGis(county, ids) : geometries(county.url, oidField, ids);
+}
+
+const zipKey = (v) => String(v ?? '').replace(/\.0$/, '').trim();
+const zipOwner = (v) => String(v ?? '').replace(/\s+/g, ' ').trim().toUpperCase();
+
+async function fillZipLookup(res, lookup) {
+  const extra = await queryAll(lookup.url, { where: '1=1' });
+  const byKey = new Map();
+  for (const row of extra.rows) {
+    const key = zipKey(row.a[lookup.key]);
+    const zip = String(row.a[lookup.zip] ?? '').trim();
+    if (!key || !zip || zip === '0') continue;
+    if (!byKey.has(key)) byKey.set(key, []);
+    byKey.get(key).push({ zip, owner: lookup.owner ? zipOwner(row.a[lookup.owner]) : '' });
+  }
+  for (const row of res.rows) {
+    const key = zipKey(row.a[lookup.parcelKey]);
+    if (!key || String(row.a[lookup.as || 'ZIP'] ?? '').trim()) continue;
+    const cands = byKey.get(key) || [];
+    const want = lookup.parcelOwner ? zipOwner(row.a[lookup.parcelOwner]) : '';
+    const hit = lookup.parcelOwner ? cands.find((c) => c.owner && c.owner === want) : cands[0];
+    if (hit) row.a[lookup.as || 'ZIP'] = hit.zip;
+  }
+}
+
+async function fillGeometryFields(county, res, { acres, centroids }) {
+  const minAcres = acres ? 0 : 15;
+  const ids = res.rows.filter((r) => acres || acresOf(r.a, county.fields.acres) >= minAcres || num(r.a._acres) >= minAcres).map((r) => r.oid);
+  if (!ids.length) return;
+  const geo = await countyGeometries(county, res.oidField, ids);
+  for (const row of res.rows) {
+    const gm = geo.get(row.oid);
+    if (!gm) continue;
+    if (acres && !(acresOf(row.a, county.fields.acres) > 0)) row.a._acres = Math.round(ringAcres(gm.rings) * 10) / 10;
+    if (centroids && !row.c) {
+      const c = ringCentroid(gm);
+      if (c) row.c = c;
+    }
+  }
+}
 const leadId = (countyId, key, piece) => `${countyId}:${leadHash(key)}${piece ? `-${piece + 1}` : ''}`;
 
 // ---- habitat cache ----
@@ -68,7 +114,13 @@ for (const county of counties) {
   const F = county.fields;
   let res;
   try {
-    res = await queryAll(county.url, { where: county.where || '1=1' });
+    res = county.source === 'thinkgis'
+      ? await queryAllThinkGis(county)
+      : await queryAll(county.url, { where: county.where || '1=1' });
+    if (county.zipLookup) await fillZipLookup(res, county.zipLookup);
+    if (county.acresFromGeometry || county.source === 'thinkgis') {
+      await fillGeometryFields(county, res, { acres: !!county.acresFromGeometry, centroids: true });
+    }
   } catch (e) {
     console.error(`! ${county.name}: ${e.message}`);
     meta.counties.push({ id: county.id, name: county.name, state: county.state, error: e.message });
@@ -81,7 +133,7 @@ for (const county of counties) {
   const byPid = new Map(); // some layers split one tax parcel into several polygons
   for (const { oid, a, c: c0 } of res.rows) {
     const c = c0 || (F.lat && num(a[F.lat[0]]) ? { y: num(a[F.lat[0]]), x: -Math.abs(num(a[F.lon[0]])) } : null);
-    const acres = acresOf(a, F.acres);
+    const acres = acresOf(a, F.acres) || num(a._acres);
     const pid = pick(a, F.id).replace(/[.\s]+$/, '');
     // Some layers carry label rows ("CHURCH", "ALLENDALE CO") in the id field: keep only real parcel numbers.
     if (county.idPattern && !new RegExp(county.idPattern).test(pid)) continue;
@@ -141,8 +193,18 @@ for (const county of counties) {
     const e = cache[p.key];
     if (p.acres >= cfg.habitatMinParcelAcres && (!fresh(e) || !e.road || !e.bld || (p.oids?.length > 1 && e.parts !== p.oids.length)) && !flag('--no-habitat')) need.push(p);
   }
-  if (need.length) {
-    const geo = await geometries(county.url, res.oidField, [...new Set(need.flatMap((p) => p.oids?.length ? p.oids : [p.oid]))]);
+  // ThinkGIS maps are not readable from the browser (no CORS), so keep each candidate parcel's outline on the lead.
+  const thinkgisIds = county.source === 'thinkgis'
+    ? [...new Set(cand.flatMap(({ g }) => g.parcels.flatMap((p) => (p.oids?.length ? p.oids : [p.oid]))))]
+    : [];
+  if (need.length || thinkgisIds.length) {
+    const geo = await countyGeometries(county, res.oidField, [...new Set([...need.flatMap((p) => p.oids?.length ? p.oids : [p.oid]), ...thinkgisIds])]);
+    if (county.source === 'thinkgis') {
+      for (const { g } of cand) for (const p of g.parcels) {
+        const gm = mergeRings((p.oids?.length ? p.oids : [p.oid]).map((id) => geo.get(id)));
+        if (gm) p.rings = simplifyRings(gm.rings);
+      }
+    }
     let done = 0;
     await pool(need, 8, async (p) => {
       const gm = mergeRings((p.oids?.length ? p.oids : [p.oid]).map((id) => geo.get(id)));
@@ -196,7 +258,7 @@ for (const county of counties) {
       county: county.name, countyId: county.id, state: county.state, region: county.region,
       owner: titleCase(g.owner), careOf: g.careOf ? titleCase(g.careOf) : '', ownerType: cls.type, tags: cls.tags,
       mail: g.mail, distanceMi, absentee: absenteeBand(distanceMi, outOfState),
-      acres: Math.round(total), parcels: g.parcels.map(({ oid, oids, id, acres, lat, lon, link }) => ({ oid, ...(oids?.length > 1 ? { oids } : {}), id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}) })),
+      acres: Math.round(total), parcels: g.parcels.map(({ oid, oids, id, acres, lat, lon, link, rings }) => ({ oid, ...(oids?.length > 1 ? { oids } : {}), id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}), ...(rings?.length ? { rings } : {}) })),
       center: center && { lat: +center[0].toFixed(5), lon: +center[1].toFixed(5) },
       cover, woods: woodsPct(cover), streams: count || names.size ? { count, names: [...names].slice(0, 4) } : null,
       access: access ? { type: access, roads: [...roadNames].slice(0, 3) } : null,
@@ -225,7 +287,7 @@ meta.strong = leads.filter((l) => l.score >= 70).length;
 
 const payload = { generated: meta.generated, leads };
 // Parcel map layers so the app can draw property lines live from each county (public, no owner info).
-await writeFile(path.join(ROOT, 'data/parcel-layers.json'), JSON.stringify(Object.fromEntries(cfg.counties.map((c) => [c.id, { url: c.url, id: c.fields.id }])), null, 1) + '\n');
+await writeFile(path.join(ROOT, 'data/parcel-layers.json'), JSON.stringify(Object.fromEntries(cfg.counties.map((c) => [c.id, parcelLayerEntry(c)])), null, 1) + '\n');
 // Town list for the "near town" filter (public Census data, no owner info).
 await writeFile(path.join(ROOT, 'data/places.json'), JSON.stringify({ source: 'US Census 2024 Gazetteer places (towns and CDPs)', places: placesIn(['SC', 'GA']) }) + '\n');
 if (plainOut) await writeFile(plainOut, JSON.stringify(payload, null, 1));

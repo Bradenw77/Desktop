@@ -403,6 +403,28 @@ test('new Georgia counties are configured and not left on the manual list', () =
   assert.equal(cfg.leadAcres.stretchMax, 400);
 });
 
+test('Allendale, Tift, Lee and Worth are scraped; Colquitt stays manual', () => {
+  const allendale = cfg.counties.find((c) => c.id === 'sc-allendale');
+  const tift = cfg.counties.find((c) => c.id === 'ga-tift');
+  const lee = cfg.counties.find((c) => c.id === 'ga-lee');
+  const worth = cfg.counties.find((c) => c.id === 'ga-worth');
+  assert.equal(allendale.source, 'thinkgis');
+  assert.equal(allendale.dsid, 1338);
+  assert.deepEqual(allendale.fields.owner, ['taxName']);
+  assert.equal(tift.noMail, true);
+  assert.equal(tift.acresFromGeometry, true);
+  assert.equal(lee.fields.acres[0], 'TotalAcres');
+  assert.equal(lee.zipLookup.key, 'realkey');
+  assert.equal(lee.zipLookup.parcelOwner, 'LASTNAME');
+  assert.equal(worth.noMail, true);
+  assert.deepEqual(worth.fields.owner, ['OWNER']);
+  assert.ok(cfg.counties.some((c) => c.id === 'ga-macon'));
+  assert.ok(!(cfg.manualCounties || []).some((c) => c.name === 'Allendale' && c.state === 'SC'));
+  assert.ok(!(cfg.manualCounties || []).some((c) => c.name === 'Worth' && c.state === 'GA'));
+  assert.ok((cfg.manualCounties || []).some((c) => c.name === 'Colquitt' && c.state === 'GA'));
+  assert.ok(!cfg.counties.some((c) => c.name === 'Colquitt' && c.state === 'GA'));
+});
+
 test('no-address counties still fuzzy-group by normalized name', () => {
   const groups = groupOwnerParcels([
     { owner: "Three B's LLC", acres: 70, mail: null, id: 'a' },

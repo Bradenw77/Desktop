@@ -1187,14 +1187,151 @@
       "noMail": true,
       "note": "2018 county map: owner name and acreage only. Address is the situs road, not a mailing address. Look up the owner's mailing address on qPublic.",
       "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "sc-allendale",
+      "name": "Allendale",
+      "state": "SC",
+      "region": "SC Lowcountry / Midlands",
+      "source": "thinkgis",
+      "url": "https://allendalesc.wthgis.com",
+      "dsid": 1338,
+      "mapId": 70,
+      "where": "1=1",
+      "fields": {
+        "id": [
+          "taxMapNumber",
+          "PIN"
+        ],
+        "acres": [
+          "taxTotAcresNum",
+          "Calculated Acreage"
+        ],
+        "owner": [
+          "taxName"
+        ],
+        "mailStreet": [
+          "taxStreet"
+        ],
+        "mailCityStateZip": [
+          "taxCityState"
+        ],
+        "mailZip": [
+          "taxZipCode"
+        ]
+      },
+      "viewer": "https://allendalesc.wthgis.com/",
+      "note": "Owner and mailing address from the county ThinkGIS map. Every 15+ acre parcel has a ZIP, but many records leave city blank and some put a care-of line in the street field. Confirm the address on the county map before mailing. Neighbor lines are not drawn on this map."
+    },
+    {
+      "id": "ga-tift",
+      "name": "Tift",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://www.sgrcmaps.com/alma/rest/services/Tift/Tift_Parcels/MapServer/0",
+      "where": "1=1",
+      "acresFromGeometry": true,
+      "fields": {
+        "id": [
+          "ParcelNum"
+        ],
+        "acres": [
+          "_acres"
+        ],
+        "owner": [
+          "OwnerName"
+        ],
+        "link": [
+          "QPLINK"
+        ]
+      },
+      "noMail": true,
+      "note": "SGRC parcel map: owner name and property lines. Acreage is measured from the parcel shape. The public layer has no mailing address: open the qPublic link and copy it before writing.",
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TiftCountyGA&Layer=Parcels&PageType=Search"
+    },
+    {
+      "id": "ga-lee",
+      "name": "Lee",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://services7.arcgis.com/xWHrkwYCAX9v0Owj/arcgis/rest/services/Parcels_10_23_26/FeatureServer/9",
+      "where": "TotalAcres >= 15",
+      "fields": {
+        "id": [
+          "PARCEL_ID",
+          "PIN"
+        ],
+        "acres": [
+          "TotalAcres"
+        ],
+        "owner": [
+          "LASTNAME",
+          "FIRSTNAME"
+        ],
+        "mailStreet": [
+          "ADDRESS1",
+          "ADDRESS2",
+          "ADDRESS3"
+        ],
+        "mailCity": [
+          "CITY"
+        ],
+        "mailState": [
+          "STATE"
+        ],
+        "mailZip": [
+          "ZIP"
+        ],
+        "landClass": [
+          "PropertyClass"
+        ]
+      },
+      "zipLookup": {
+        "url": "https://services7.arcgis.com/xWHrkwYCAX9v0Owj/arcgis/rest/services/Generic_ArcGIS_Web_Layer/FeatureServer/14",
+        "key": "realkey",
+        "parcelKey": "REALKEY",
+        "zip": "ZIP",
+        "as": "ZIP",
+        "owner": "lastname",
+        "parcelOwner": "LASTNAME"
+      },
+      "viewer": "https://www.leecountyga.gov/departments/planning-zoning/gis-maps",
+      "note": "Current county parcel map (Oct 2026). That layer has street, city and state. ZIP codes are filled from the county's earlier parcel layer only when the real-key and owner name still match; otherwise look up the ZIP on qPublic before mailing."
+    },
+    {
+      "id": "ga-worth",
+      "name": "Worth",
+      "state": "GA",
+      "region": "South Georgia",
+      "url": "https://services2.arcgis.com/PYn6bWCjT6bhw1z3/arcgis/rest/services/Worth_Heirs_Concentration_Census_Block_WFL1/FeatureServer/4",
+      "where": "1=1",
+      "fields": {
+        "id": [
+          "Parcel_No",
+          "PIN"
+        ],
+        "acres": [
+          "TOTAL_ACRE",
+          "CALC_ACRES"
+        ],
+        "owner": [
+          "OWNER"
+        ],
+        "landClass": [
+          "DIG_CLASS"
+        ]
+      },
+      "noMail": true,
+      "note": "2023 public parcel map: owner name, acreage and property lines. The situs road is not a mailing address. Look up the owner's mailing address on qPublic.",
+      "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WorthCountyGA&Layer=Parcels&PageType=Search"
     }
   ],
   "manualCounties": [
     {
-      "name": "Allendale",
-      "state": "SC",
-      "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=900&LayerID=17022&PageTypeID=1&PageID=7656",
-      "note": "free login"
+      "name": "Colquitt",
+      "state": "GA",
+      "url": "https://qpublic.schneidercorp.com/Application.aspx?App=ColquittCountyGA&Layer=Parcels&PageType=Search",
+      "note": "no public bulk parcel layer with owners"
     },
     {
       "name": "Aiken",

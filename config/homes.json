@@ -37,6 +37,10 @@
     "ga-jones": { "site": ["SITUS"], "bldg": ["BLDG_SQFT"] },
     "ga-pulaski": { "site": ["SITUS"], "bldg": ["BLDG_SQFT"] },
     "ga-bleckley": { "site": ["SITUS"], "bldg": ["BLDG_SQFT"] },
-    "ga-macon": { "site": ["Address"] }
+    "ga-macon": { "site": ["Address"] },
+    "sc-allendale": { "bldg": ["taxTotBldgsNum"] },
+    "ga-tift": {},
+    "ga-lee": { "occ": ["HomesteadExemption"], "site": ["F_v_HN", "ADDRESS2"], "bldg": ["YearBuild", "SqFt"] },
+    "ga-worth": { "site": ["ADDRESS_NU", "STREET"] }
   }
 }

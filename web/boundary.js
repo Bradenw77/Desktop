@@ -2,6 +2,7 @@
 // neighbors (white) live from the county's public parcel map, over aerial imagery.
 // Leaflet (BSD-2) is vendored in web/vendor/leaflet and only loaded the first time a map opens.
 import { featureMatchesPid, parcelOids, parcelWhere } from './parcelQuery.js';
+import { thinkgisParcelRings } from './thinkgis.js';
 import {
   ESRI_TILES, SC_2023, fetchEsriCapture, fetchNaipCapture, fetchPcSentinelScene, fetchSentinelScene,
   layersForState, naipTileUrl, sceneTileUrl, vintageLabel,
@@ -184,10 +185,27 @@ function addShape(found, seen, pieces, p, feat, of) {
 // Find this owner's parcels: stored object ids (all pieces when oids is present), then every
 // county feature with the same parcel number, then the parcel's map point if the county
 // renumbered its features since the last refresh.
-async function ownerParcels(url, parcels, idFields = []) {
+async function ownerParcels(url, parcels, idFields = [], layer = {}) {
   const found = new Map();
   const pieces = [];
   const seen = new Set();
+  for (const p of parcels) {
+    if (p.rings?.length) {
+      const rs = p.rings.map((r) => r.map(([x, y]) => [y, x]));
+      found.set(p, rs);
+      pieces.push(rs);
+    }
+  }
+  if (layer.kind === 'thinkgis') {
+    await Promise.all(parcels.filter((p) => p.id && !found.has(p)).map(async (p) => {
+      try {
+        const rs = await thinkgisParcelRings(layer, p.id);
+        if (rs.length) { found.set(p, rs); pieces.push(rs); }
+      } catch { /* CORS or a missing parcel: stored rings / pins still used */ }
+    }));
+    found.pieces = pieces;
+    return found;
+  }
   const ids = [...new Set(parcels.flatMap(parcelOids))];
   if (ids.length) {
     const j = await query(url, { objectIds: ids.join(','), outFields: '*' });
@@ -274,7 +292,7 @@ export async function openBoundary(l) {
   if (!url) { pins(l.parcels); $('#mapMsg').textContent = "This county's map isn't linked. Pins show each parcel's center."; return; }
 
   let found;
-  try { found = await ownerParcels(url, l.parcels, layer.id || []); } catch (e) { found = new Map(); }
+  try { found = await ownerParcels(url, l.parcels, layer.id || [], layer); } catch (e) { found = new Map(); }
   if (id !== openId) return;
   const mine = found.pieces?.length ? found.pieces : [...found.values()];
   const drawn = L.featureGroup();
@@ -300,6 +318,7 @@ export async function openBoundary(l) {
   if (!mine.length) { $('#mapMsg').textContent = "Couldn't get property lines from the county map right now. Pins show each parcel's center."; return; }
 
   try {
+    if (layer.kind === 'thinkgis') throw new Error('thinkgis neighbors unavailable');
     const nb = await neighbors(url, drawn.getBounds(), mine);
     if (id !== openId) return;
     const ng = L.layerGroup(nb.map((rs) => L.polygon(rs, { color: '#fff', weight: 1.2, opacity: 0.8, fill: false, interactive: false })));
@@ -338,7 +357,7 @@ export async function parcelMapHtml(l, { w = 900, h = 600 } = {}) {
   const layer = (await layersP)[l.countyId] || {};
   const url = layer.url;
   let shapes = [];
-  if (url) { try { shapes = [...(await ownerParcels(url, l.parcels, layer.id || [])).values()].flat(); } catch { /* pins only */ } }
+  if (url) { try { shapes = [...(await ownerParcels(url, l.parcels, layer.id || [], layer)).values()].flat(); } catch { /* pins only */ } }
   const pins = l.parcels.filter((p) => p.lat != null).map((p) => [p.lat, p.lon]);
   const pts = shapes.length ? shapes.flat() : pins;
   if (!pts.length) return '';

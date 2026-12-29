@@ -205,5 +205,35 @@
   "id": [
    "Parcel_Num"
   ]
+ },
+ "sc-allendale": {
+  "url": "https://allendalesc.wthgis.com",
+  "id": [
+   "taxMapNumber",
+   "PIN"
+  ],
+  "kind": "thinkgis",
+  "dsid": 1338,
+  "mapId": 70
+ },
+ "ga-tift": {
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Tift/Tift_Parcels/MapServer/0",
+  "id": [
+   "ParcelNum"
+  ]
+ },
+ "ga-lee": {
+  "url": "https://services7.arcgis.com/xWHrkwYCAX9v0Owj/arcgis/rest/services/Parcels_10_23_26/FeatureServer/9",
+  "id": [
+   "PARCEL_ID",
+   "PIN"
+  ]
+ },
+ "ga-worth": {
+  "url": "https://services2.arcgis.com/PYn6bWCjT6bhw1z3/arcgis/rest/services/Worth_Heirs_Concentration_Census_Block_WFL1/FeatureServer/4",
+  "id": [
+   "Parcel_No",
+   "PIN"
+  ]
  }
 }
