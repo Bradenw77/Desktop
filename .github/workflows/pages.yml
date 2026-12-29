@@ -6,6 +6,11 @@ on:
     branches: [main]
     paths: ["web/**", "data/**", "config/**", "scripts/build-site.mjs"]
   workflow_dispatch:
+  # Data jobs commit with the built-in token, which doesn't start push workflows. Deploy after them here,
+  # so the deployment carries the newest commit (a repeat of an already deployed commit is ignored by Pages).
+  workflow_run:
+    workflows: ["Landowner leads (monthly)", "Daily lease scrape"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -18,6 +23,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
