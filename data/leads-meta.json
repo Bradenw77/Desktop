@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T03:09:45.159Z",
+ "generated": "2026-12-29T15:35:16.744Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -35,7 +35,7 @@
    "leads": 509,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671",
    "note": null,
-   "dataDate": "2026-11-27"
+   "dataDate": "2026-12-29"
   },
   {
    "id": "sc-dorchester",
@@ -114,12 +114,12 @@
    "name": "Upson",
    "state": "GA",
    "region": "Middle Georgia",
-   "parcels": 1915,
+   "parcels": 1918,
    "owners": 1509,
    "leads": 260,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search",
    "note": "Upson’s layer has no reliable ZIP codes: look up the ZIP by street and city (USPS ZIP lookup) before mailing.",
-   "dataDate": "2026-12-22"
+   "dataDate": "2026-12-24"
   },
   {
    "id": "ga-dooly",
@@ -163,8 +163,8 @@
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
    "parcels": 3139,
-   "owners": 2350,
-   "leads": 281,
+   "owners": 2351,
+   "leads": 280,
    "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html",
    "note": null,
    "dataDate": null
@@ -210,12 +210,12 @@
    "name": "Calhoun",
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
-   "parcels": 13894,
-   "owners": 1938,
-   "leads": 429,
+   "parcels": 13905,
+   "owners": 1936,
+   "leads": 427,
    "viewer": "https://gis.aecomonline.net/Calhounparcel/",
    "note": null,
-   "dataDate": "2026-12-04"
+   "dataDate": "2026-12-23"
   },
   {
    "id": "ga-bulloch",
@@ -235,8 +235,8 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 2371,
-   "owners": 1243,
-   "leads": 450,
+   "owners": 1241,
+   "leads": 438,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=IrwinCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": null
@@ -248,7 +248,7 @@
    "region": "South Georgia",
    "parcels": 2232,
    "owners": 1439,
-   "leads": 396,
+   "leads": 401,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BrooksCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": null
@@ -271,8 +271,8 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 1615,
-   "owners": 913,
-   "leads": 295,
+   "owners": 914,
+   "leads": 304,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=turnerCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": null
@@ -307,8 +307,8 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 1978,
-   "owners": 1357,
-   "leads": 298,
+   "owners": 1358,
+   "leads": 313,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PierceCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": null
@@ -319,8 +319,8 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 1315,
-   "owners": 937,
-   "leads": 302,
+   "owners": 938,
+   "leads": 308,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=AtkinsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": null
@@ -332,7 +332,7 @@
    "region": "South Georgia",
    "parcels": 1552,
    "owners": 997,
-   "leads": 245,
+   "leads": 252,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=CookCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
    "dataDate": null
@@ -396,27 +396,75 @@
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconCountyGA&Layer=Parcels&PageType=Search",
    "note": "2018 county map: owner name and acreage only. Address is the situs road, not a mailing address. Look up the owner's mailing address on qPublic.",
    "dataDate": "2018-12-04"
+  },
+  {
+   "id": "sc-allendale",
+   "name": "Allendale",
+   "state": "SC",
+   "region": "SC Lowcountry / Midlands",
+   "parcels": 7604,
+   "owners": 866,
+   "leads": 301,
+   "viewer": "https://allendalesc.wthgis.com/",
+   "note": "Owner and mailing address from the county ThinkGIS map. Every 15+ acre parcel has a ZIP, but many records leave city blank and some put a care-of line in the street field. Confirm the address on the county map before mailing. Neighbor lines are not drawn on this map.",
+   "dataDate": null
+  },
+  {
+   "id": "ga-tift",
+   "name": "Tift",
+   "state": "GA",
+   "region": "South Georgia",
+   "parcels": 19194,
+   "owners": 1179,
+   "leads": 319,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TiftCountyGA&Layer=Parcels&PageType=Search",
+   "note": "SGRC parcel map: owner name and property lines. Acreage is measured from the parcel shape. The public layer has no mailing address: open the qPublic link and copy it before writing.",
+   "dataDate": null
+  },
+  {
+   "id": "ga-lee",
+   "name": "Lee",
+   "state": "GA",
+   "region": "South Georgia",
+   "parcels": 1645,
+   "owners": 759,
+   "leads": 184,
+   "viewer": "https://www.leecountyga.gov/departments/planning-zoning/gis-maps",
+   "note": "Current county parcel map (Oct 2026). That layer has street, city and state. ZIP codes are filled from the county's earlier parcel layer only when the real-key and owner name still match; otherwise look up the ZIP on qPublic before mailing.",
+   "dataDate": "2026-12-11"
+  },
+  {
+   "id": "ga-worth",
+   "name": "Worth",
+   "state": "GA",
+   "region": "South Georgia",
+   "parcels": 12726,
+   "owners": 1690,
+   "leads": 681,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WorthCountyGA&Layer=Parcels&PageType=Search",
+   "note": "2023 public parcel map: owner name, acreage and property lines. The situs road is not a mailing address. Look up the owner's mailing address on qPublic.",
+   "dataDate": "2023-05-30"
   }
  ],
  "excluded": {
-  "under 100 acres": 43131,
-  "over 400 acres": 2372,
-  "timber company": 538,
-  "hunting club": 34,
-  "utility": 128,
-  "government": 781,
-  "conservation": 50,
-  "large holder (1,500+ acres)": 472,
-  "church/nonprofit": 301,
-  "hoa/poa": 164,
+  "under 100 acres": 45979,
+  "over 400 acres": 2680,
+  "timber company": 580,
+  "hunting club": 36,
+  "utility": 129,
+  "government": 840,
+  "conservation": 51,
+  "large holder (1,500+ acres)": 536,
+  "church/nonprofit": 315,
+  "hoa/poa": 168,
   "no owner on record": 3
  },
  "manualCounties": [
   {
-   "name": "Allendale",
-   "state": "SC",
-   "url": "https://qpublic.schneidercorp.com/Application.aspx?AppID=900&LayerID=17022&PageTypeID=1&PageID=7656",
-   "note": "free login"
+   "name": "Colquitt",
+   "state": "GA",
+   "url": "https://qpublic.schneidercorp.com/Application.aspx?App=ColquittCountyGA&Layer=Parcels&PageType=Search",
+   "note": "no public bulk parcel layer with owners"
   },
   {
    "name": "Aiken",
@@ -494,13 +542,13 @@
    "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WheelerCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
- "total": 13773,
+ "total": 15285,
  "byType": {
-  "business": 3042,
-  "trust": 964,
-  "individual": 8813,
-  "estate": 954
+  "business": 3421,
+  "trust": 1014,
+  "individual": 9830,
+  "estate": 1020
  },
- "strong": 2003,
- "newCount": 1556
+ "strong": 2136,
+ "newCount": 1531
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T03:32:07.428Z",
+ "generated": "2026-12-29T16:01:20.804Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -177,7 +177,7 @@
    "name": "Irwin",
    "state": "GA",
    "towns": 2,
-   "lots": 156,
+   "lots": 155,
    "homes": 56,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=IrwinCountyGA&Layer=Parcels&PageType=Search"
   },
@@ -297,23 +297,59 @@
    "lots": 301,
    "homes": 95,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "sc-allendale",
+   "name": "Allendale",
+   "state": "SC",
+   "towns": 4,
+   "lots": 305,
+   "homes": 97,
+   "viewer": "https://allendalesc.wthgis.com/"
+  },
+  {
+   "id": "ga-tift",
+   "name": "Tift",
+   "state": "GA",
+   "towns": 3,
+   "lots": 391,
+   "homes": 38,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TiftCountyGA&Layer=Parcels&PageType=Search"
+  },
+  {
+   "id": "ga-lee",
+   "name": "Lee",
+   "state": "GA",
+   "towns": 3,
+   "lots": 176,
+   "homes": 39,
+   "viewer": "https://www.leecountyga.gov/departments/planning-zoning/gis-maps"
+  },
+  {
+   "id": "ga-worth",
+   "name": "Worth",
+   "state": "GA",
+   "towns": 4,
+   "lots": 330,
+   "homes": 88,
+   "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WorthCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
  "excluded": {
-  "business-owned": 7360,
-  "timber company": 87,
-  "government": 2386,
-  "church/nonprofit": 895,
-  "utility": 177,
-  "hoa/poa": 609,
-  "no owner on record": 197,
-  "over 99 acres": 55,
-  "no home, owner lives elsewhere": 933,
-  "under 1 acre of woods": 4576,
-  "no land cover reading": 13,
+  "business-owned": 7693,
+  "timber company": 93,
+  "government": 2565,
+  "church/nonprofit": 935,
+  "utility": 181,
+  "hoa/poa": 614,
+  "no owner on record": 214,
+  "over 99 acres": 59,
+  "no home, owner lives elsewhere": 985,
+  "under 1 acre of woods": 4812,
+  "no land cover reading": 14,
   "conservation": 16,
   "hunting club": 1
  },
- "total": 7276,
- "newCount": 0
+ "total": 7538,
+ "newCount": 264
 }
