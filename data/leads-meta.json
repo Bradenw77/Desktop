@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T15:35:16.744Z",
+ "generated": "2026-12-30T22:55:35.567Z",
  "counties": [
   {
    "id": "sc-orangeburg",
@@ -11,7 +11,11 @@
    "leads": 1185,
    "viewer": "https://gis2.orangeburgcounty.org/maps/",
    "note": null,
-   "dataDate": "2026-12-22"
+   "dataDate": "2026-12-22",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "sc-colleton",
@@ -23,7 +27,11 @@
    "leads": 940,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1046&LayerID=23500&PageTypeID=1&PageID=9797",
    "note": null,
-   "dataDate": "2026-11-23"
+   "dataDate": "2026-11-23",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "sc-hampton",
@@ -35,7 +43,11 @@
    "leads": 509,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=902&LayerID=17042&PageTypeID=1&PageID=7671",
    "note": null,
-   "dataDate": "2026-12-29"
+   "dataDate": "2026-12-30",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 491,
+   "saleMaxDate": "2022-11-23"
   },
   {
    "id": "sc-dorchester",
@@ -47,7 +59,11 @@
    "leads": 369,
    "viewer": "https://gisservices.dorchestercounty.net/imap/GISsplash.html",
    "note": null,
-   "dataDate": "2026-11-25"
+   "dataDate": "2026-11-25",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 360,
+   "saleMaxDate": "2026-10-15"
   },
   {
    "id": "ga-bibb",
@@ -59,7 +75,11 @@
    "leads": 142,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconBibbCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2026-08-19"
+   "dataDate": "2026-08-19",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 136,
+   "saleMaxDate": "2024-09-03"
   },
   {
    "id": "ga-houston",
@@ -71,7 +91,11 @@
    "leads": 207,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=HoustonCountyGA&Layer=Parcels&PageType=Search",
    "note": "This layer has the owner's name but not their mailing address: look it up on the county's qPublic page.",
-   "dataDate": "2025-03-20"
+   "dataDate": "2025-03-20",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-twiggs",
@@ -83,7 +107,11 @@
    "leads": 258,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TwiggsCountyGA&Layer=Parcels&PageType=Search",
    "note": "Tax assessor data from Aug 2024, owner name only: look up the mailing address on qPublic.",
-   "dataDate": "2025-03-20"
+   "dataDate": "2025-03-20",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-wilkinson",
@@ -95,7 +123,11 @@
    "leads": 443,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WilkinsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2026-10-05"
+   "dataDate": "2026-10-05",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-johnson",
@@ -107,7 +139,11 @@
    "leads": 426,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=JohnsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2026-10-05"
+   "dataDate": "2026-10-05",
+   "saleDates": true,
+   "salePrices": false,
+   "saleDatedLeads": 34,
+   "saleMaxDate": "2025-08-08"
   },
   {
    "id": "ga-upson",
@@ -119,7 +155,11 @@
    "leads": 260,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=UpsonCountyGA&Layer=Parcels&PageType=Search",
    "note": "Upson’s layer has no reliable ZIP codes: look up the ZIP by street and city (USPS ZIP lookup) before mailing.",
-   "dataDate": "2026-12-24"
+   "dataDate": "2026-12-30",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-dooly",
@@ -131,7 +171,11 @@
    "leads": 470,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoolyCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2025-03-03"
+   "dataDate": "2025-03-03",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "sc-lexington",
@@ -143,7 +187,11 @@
    "leads": 423,
    "viewer": "https://maps-lexco-gis.hub.arcgis.com/app/93223c31eb2e46578b38e7bfd7af06bc",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 423,
+   "saleMaxDate": "2026-12-04"
   },
   {
    "id": "sc-sumter",
@@ -155,7 +203,11 @@
    "leads": 458,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1154&LayerID=30904&PageTypeID=2&PageID=12532",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "sc-berkeley",
@@ -163,11 +215,15 @@
    "state": "SC",
    "region": "SC Lowcountry / Midlands",
    "parcels": 3139,
-   "owners": 2351,
-   "leads": 280,
+   "owners": 2350,
+   "leads": 281,
    "viewer": "https://gis.berkeleycountysc.gov/maps/desktop/advanced-mapping.html",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 274,
+   "saleMaxDate": "2026-12-03"
   },
   {
    "id": "ga-emanuel",
@@ -179,7 +235,11 @@
    "leads": 730,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EmanuelCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2025-09-16"
+   "dataDate": "2025-09-16",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "sc-bamberg",
@@ -191,7 +251,11 @@
    "leads": 507,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=899&LayerID=17021&PageTypeID=1&PageID=7652",
    "note": "Owner names from a 2020 county map copy; no public source has Bamberg mailing addresses. Open County record (qPublic), search the parcel number, and copy the owner's mailing address.",
-   "dataDate": "2020-07-10"
+   "dataDate": "2020-07-10",
+   "saleDates": true,
+   "salePrices": false,
+   "saleDatedLeads": 469,
+   "saleMaxDate": "2014-12-31"
   },
   {
    "id": "sc-barnwell",
@@ -203,7 +267,11 @@
    "leads": 398,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?AppID=898&LayerID=16996&PageTypeID=1&PageID=7643",
    "note": null,
-   "dataDate": "2026-12-02"
+   "dataDate": "2026-12-02",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 398,
+   "saleMaxDate": "2026-01-23"
   },
   {
    "id": "sc-calhoun",
@@ -215,7 +283,11 @@
    "leads": 427,
    "viewer": "https://gis.aecomonline.net/Calhounparcel/",
    "note": null,
-   "dataDate": "2026-12-23"
+   "dataDate": "2026-12-23",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 406,
+   "saleMaxDate": "2026-11-19"
   },
   {
    "id": "ga-bulloch",
@@ -227,7 +299,11 @@
    "leads": 818,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BullochCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2024-02-16"
+   "dataDate": "2024-02-16",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-irwin",
@@ -235,11 +311,15 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 2371,
-   "owners": 1241,
-   "leads": 438,
+   "owners": 1243,
+   "leads": 450,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=IrwinCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-brooks",
@@ -248,10 +328,14 @@
    "region": "South Georgia",
    "parcels": 2232,
    "owners": 1439,
-   "leads": 401,
+   "leads": 398,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BrooksCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-effingham",
@@ -263,7 +347,11 @@
    "leads": 397,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=EffinghamCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2024-10-31"
+   "dataDate": "2024-10-31",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 389,
+   "saleMaxDate": "2023-12-31"
   },
   {
    "id": "ga-turner",
@@ -271,11 +359,15 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 1615,
-   "owners": 914,
-   "leads": 304,
+   "owners": 913,
+   "leads": 295,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=turnerCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-lowndes",
@@ -287,7 +379,11 @@
    "leads": 319,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=LowndesCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2026-12-22"
+   "dataDate": "2026-12-22",
+   "saleDates": true,
+   "salePrices": false,
+   "saleDatedLeads": 82,
+   "saleMaxDate": "2025-06-04"
   },
   {
    "id": "ga-toombs",
@@ -299,7 +395,11 @@
    "leads": 394,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=ToombsCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2025-09-19"
+   "dataDate": "2025-09-19",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-pierce",
@@ -307,11 +407,15 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 1978,
-   "owners": 1358,
-   "leads": 313,
+   "owners": 1357,
+   "leads": 298,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PierceCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-atkinson",
@@ -319,11 +423,15 @@
    "state": "GA",
    "region": "South Georgia",
    "parcels": 1315,
-   "owners": 938,
-   "leads": 308,
+   "owners": 937,
+   "leads": 302,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=AtkinsonCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-cook",
@@ -332,10 +440,14 @@
    "region": "South Georgia",
    "parcels": 1552,
    "owners": 997,
-   "leads": 252,
+   "leads": 245,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=CookCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-dougherty",
@@ -347,7 +459,11 @@
    "leads": 123,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=DoughertyCountyGA&Layer=Parcels&PageType=Search",
    "note": null,
-   "dataDate": "2026-12-22"
+   "dataDate": "2026-12-22",
+   "saleDates": true,
+   "salePrices": false,
+   "saleDatedLeads": 83,
+   "saleMaxDate": "2025-03-27"
   },
   {
    "id": "ga-jones",
@@ -359,7 +475,11 @@
    "leads": 323,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=JonesCountyGA&Layer=Parcels&PageType=Search",
    "note": "2020 Ocmulgee regional snapshot: confirm the owner on the county qPublic page before writing.",
-   "dataDate": "2020-08-27"
+   "dataDate": "2020-08-27",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 323,
+   "saleMaxDate": "2016-11-20"
   },
   {
    "id": "ga-pulaski",
@@ -371,7 +491,11 @@
    "leads": 288,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=PulaskiCountyGA&Layer=Parcels&PageType=Search",
    "note": "2020 Ocmulgee regional snapshot: confirm the owner on the county qPublic page before writing.",
-   "dataDate": "2020-08-27"
+   "dataDate": "2020-08-27",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 288,
+   "saleMaxDate": "2019-12-31"
   },
   {
    "id": "ga-bleckley",
@@ -383,7 +507,11 @@
    "leads": 246,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=BleckleyCountyGA&Layer=Parcels&PageType=Search",
    "note": "2020 Ocmulgee regional snapshot: confirm the owner on the county qPublic page before writing.",
-   "dataDate": "2020-08-27"
+   "dataDate": "2020-08-27",
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 244,
+   "saleMaxDate": "2020-02-18"
   },
   {
    "id": "ga-macon",
@@ -395,7 +523,11 @@
    "leads": 444,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=MaconCountyGA&Layer=Parcels&PageType=Search",
    "note": "2018 county map: owner name and acreage only. Address is the situs road, not a mailing address. Look up the owner's mailing address on qPublic.",
-   "dataDate": "2018-12-04"
+   "dataDate": "2018-12-04",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "sc-allendale",
@@ -407,7 +539,11 @@
    "leads": 301,
    "viewer": "https://allendalesc.wthgis.com/",
    "note": "Owner and mailing address from the county ThinkGIS map. Every 15+ acre parcel has a ZIP, but many records leave city blank and some put a care-of line in the street field. Confirm the address on the county map before mailing. Neighbor lines are not drawn on this map.",
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": true,
+   "salePrices": true,
+   "saleDatedLeads": 296,
+   "saleMaxDate": "2020-12-07"
   },
   {
    "id": "ga-tift",
@@ -419,19 +555,27 @@
    "leads": 319,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=TiftCountyGA&Layer=Parcels&PageType=Search",
    "note": "SGRC parcel map: owner name and property lines. Acreage is measured from the parcel shape. The public layer has no mailing address: open the qPublic link and copy it before writing.",
-   "dataDate": null
+   "dataDate": null,
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   },
   {
    "id": "ga-lee",
    "name": "Lee",
    "state": "GA",
    "region": "South Georgia",
-   "parcels": 1645,
+   "parcels": 1646,
    "owners": 759,
    "leads": 184,
    "viewer": "https://www.leecountyga.gov/departments/planning-zoning/gis-maps",
    "note": "Current county parcel map (Oct 2026). That layer has street, city and state. ZIP codes are filled from the county's earlier parcel layer only when the real-key and owner name still match; otherwise look up the ZIP on qPublic before mailing.",
-   "dataDate": "2026-12-11"
+   "dataDate": "2026-12-29",
+   "saleDates": true,
+   "salePrices": false,
+   "saleDatedLeads": 170,
+   "saleMaxDate": "2024-06-19"
   },
   {
    "id": "ga-worth",
@@ -443,12 +587,16 @@
    "leads": 681,
    "viewer": "https://qpublic.schneidercorp.com/Application.aspx?App=WorthCountyGA&Layer=Parcels&PageType=Search",
    "note": "2023 public parcel map: owner name, acreage and property lines. The situs road is not a mailing address. Look up the owner's mailing address on qPublic.",
-   "dataDate": "2023-05-30"
+   "dataDate": "2023-05-30",
+   "saleDates": false,
+   "salePrices": false,
+   "saleDatedLeads": 0,
+   "saleMaxDate": null
   }
  ],
  "excluded": {
-  "under 100 acres": 45979,
-  "over 400 acres": 2680,
+  "under 100 acres": 46089,
+  "over 400 acres": 2683,
   "timber company": 580,
   "hunting club": 36,
   "utility": 129,
@@ -542,13 +690,13 @@
    "url": "https://qpublic.schneidercorp.com/Application.aspx?App=WheelerCountyGA&Layer=Parcels&PageType=Search"
   }
  ],
- "total": 15285,
+ "total": 15258,
  "byType": {
-  "business": 3421,
-  "trust": 1014,
-  "individual": 9830,
-  "estate": 1020
+  "business": 3412,
+  "trust": 1010,
+  "individual": 9817,
+  "estate": 1019
  },
- "strong": 2136,
- "newCount": 1531
+ "strong": 2130,
+ "newCount": 17
 }
