@@ -5,6 +5,7 @@ import { report, isNew } from './seen.js';
 import { registerMail } from './mailout.js';
 import { isLiked, isHidden, likeButton, nopeButton, likedOf, register as registerLikes, migrateLeadIds } from './likes.js';
 import { remapKeyedRecords } from './leadIds.js';
+import { SALE_WINDOWS, soldWithinYears, isNominalPrice, saleCountyHasDates, saleCountyHasPrices, leadsHaveSaleDates, saleLabel } from './sales.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -31,8 +32,10 @@ let noMailCounties = new Set();
 let places = [];
 let nearPt = null; // [lat, lon, name] of the town typed in 'Near a town'
 let meta = null;
+let saleCoverage = null;
 let shown = PAGE;
-const ui = Object.assign({ bldg: 'any', state: 'ALL', county: 'ALL', size: '100-400', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open' }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+const ui = Object.assign({ bldg: 'any', state: 'ALL', county: 'ALL', size: '100-400', sort: 'score', type: 'all', absentee: false, woods: false, creek: false, mail: true, road: false, near: '', radius: 15, pines: 50, ag: 50, want: [], status: 'open', sold: 'any', skipNominal: false }, JSON.parse(localStorage.getItem(UI_KEY) || '{}'));
+if (!ui.sold) ui.sold = 'any';
 // Filters you set yourself: acres min/max, and a min/max for each kind of land cover in % or acres.
 // Older saved choices (fixed menus and chips) carry over into the new boxes.
 if (!ui.cov) {
@@ -96,6 +99,7 @@ async function unlock(pass, remember) {
     window.dispatchEvent(new Event('mailout:ready'));
     // Counties whose public data has no mailing addresses at all (e.g. Bamberg): don't hide them for it.
     noMailCounties = new Set([...new Set(leads.map((l) => l.countyId))].filter((c) => !leads.some((l) => l.countyId === c && l.mail)));
+    saleCoverage = await fetch('data/sale-coverage.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     places = await fetch('data/places.json').then((r) => (r.ok ? r.json() : { places: [] })).then((j) => j.places).catch(() => []);
     $('#placeList').innerHTML = places.map(([n, st]) => `<option value="${esc(n)}, ${st}">`).join('');
     resolveNear();
@@ -188,6 +192,8 @@ function filtered() {
     if (ui.creek && !l.streams) return false;
     if (ui.mail && !l.mail && !noMailCounties.has(l.countyId)) return false;
     if (ui.road && l.access?.type !== 'road') return false;
+    if (ui.sold && ui.sold !== 'any' && !soldWithinYears(l.sale, ui.sold)) return false;
+    if (ui.skipNominal && isNominalPrice(l.sale?.price)) return false;
     if (ui.bldg !== 'any' && hasBldg && !bldgOk(l)) return false;
     const m = mix(l.cover);
     for (const [k, a, b] of covF) {
@@ -212,6 +218,7 @@ function sorted(xs) {
     habitat: (a, b) => habitatFit(b) - habitatFit(a) || b.score - a.score,
     near: (a, b) => (a._d ?? 1e9) - (b._d ?? 1e9) || b.score - a.score,
     far: (a, b) => (b.absentee === 'out of state') - (a.absentee === 'out of state') || (b.distanceMi ?? -1) - (a.distanceMi ?? -1),
+    sold: (a, b) => String(b.sale?.date || '').localeCompare(String(a.sale?.date || '')) || b.score - a.score,
   }[ui.sort] || ((a, b) => b.score - a.score);
   return xs.slice().sort(by);
 }
@@ -255,6 +262,7 @@ function card(l) {
     bldgTag(l.buildings),
     l.mail?.addrWarning ? `<span class="tag warn" title="${esc(l.mail.addrWarning)}">check address</span>` : '',
     l.streams?.names?.length ? `<span class="tag good">${esc(l.streams.names.slice(0, 2).join(', '))}</span>` : l.streams ? '<span class="tag good">stream</span>' : '',
+    l.sale?.date ? `<span class="tag${soldWithinYears(l.sale, 2) ? ' good' : ''}" title="${esc([l.sale.date, l.sale.deed ? `deed ${l.sale.deed}` : '', isNominalPrice(l.sale.price) ? 'nominal transfer' : ''].filter(Boolean).join(' · '))}">${esc(saleLabel(l.sale))}${isNominalPrice(l.sale.price) ? ' · nominal' : ''}</span>` : '',
   ].join('');
   const near = l._d != null ? ` · ${Math.round(l._d)} mi from ${esc(nearPt[2].split(',')[0])}` : l.town ? ` · near ${esc(l.town.name)}${l.town.mi >= 2 ? ` (${l.town.mi} mi)` : ''}` : '';
   const where = `${esc(l.county)} Co., ${esc(l.state)} · ${l.acres.toLocaleString('en-US')} ac${l.parcels.length > 1 ? ` in ${l.parcels.length} parcels` : ''}${near}`;
@@ -280,6 +288,7 @@ function card(l) {
       ${(l.reasons || []).map(esc).join('<br>')}
       <br><br>Parcel${l.parcels.length > 1 ? 's' : ''}: ${l.parcels.map((p) => `${esc(p.id)} (${p.acres} ac)${p.lat ? ` <a href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">map</a>` : ''}`).join(' · ')}
       ${l.center ? `<br><a href="${esc(topoUrl(l.center))}" target="_blank" rel="noopener">Topo map</a>` : ''}
+      ${l.sale?.date ? `<br>Last sale/transfer: ${esc(l.sale.date)}${l.sale.price != null ? ` · $${Math.round(l.sale.price).toLocaleString('en-US')}` : ''}${l.sale.deed ? ` · deed ${esc(l.sale.deed)}` : ''}` : (!saleCountyHasDates(l.countyId, saleCoverage, meta) ? '<br>This county\'s public parcel map has no sale date.' : '')}
       ${l.note ? `<br><em>${esc(l.note)}</em>` : ''}
     </details>
   </article>`;
@@ -299,6 +308,10 @@ function render() {
   $('#landCounty').value = counties.some(([id]) => id === ui.county) ? ui.county : 'ALL';
   $('#landSort').value = ui.sort;
   $('#landCreek').checked = ui.creek; $('#landMail').checked = ui.mail; $('#landRoad').checked = ui.road;
+  chips($('#landSoldChips'), SALE_WINDOWS, ui.sold || 'any', set('sold'));
+  const skipNom = $('#landSkipNominal');
+  if (skipNom) skipNom.checked = !!ui.skipNominal;
+  renderSaleNotice();
   $('#landBldg').value = ui.bldg; $('#landBldg').hidden = !leads.some((l) => l.buildings);
   chips($('#landUnitChips'), [['pct', '% of the land'], ['ac', 'Acres']], ui.unit, (v) => { ui.unit = v; ui.cov = {}; fillCov(); shown = PAGE; saveUi(); render(); });
   const on = COVS.filter(([k]) => numOr(ui.cov[k]?.min) != null || numOr(ui.cov[k]?.max) != null).map(([k, n]) => {
@@ -314,7 +327,12 @@ function render() {
   chips($('#landStatusChips'), [['open', 'Still open'], ...(due || ui.status === 'due' ? [['due', 'Check back now', due]] : []), ['all', 'All'], ...STATUSES.filter(([k]) => k !== 'new' && counts[k]).map(([k, n]) => [k, n, counts[k]])], ui.status, set('status'));
   const list = sorted(filtered());
   $('#landCount').textContent = `${list.length.toLocaleString('en-US')} landowners match · data from ${meta?.generated ? new Date(meta.generated).toLocaleDateString() : 'county tax maps'}`;
-  $('#landList').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">No landowners match these filters.</div>';
+  const empty = !list.length
+    ? (ui.sold && ui.sold !== 'any' && !leadsHaveSaleDates(leads)
+      ? '<div class="empty">Sale dates are not in the current leads file yet. After this change is merged, run the landowner refresh so the recently sold filter can use county sale dates.</div>'
+      : '<div class="empty">No landowners match these filters.</div>')
+    : list.slice(0, shown).map(card).join('');
+  $('#landList').innerHTML = empty;
   $('#landMore').hidden = list.length <= shown;
   $('#landMore').textContent = `Show more (${(list.length - shown).toLocaleString('en-US')} left)`;
   const q = Object.values(track.items).filter((i) => i.status === 'queued').length;
@@ -322,15 +340,56 @@ function render() {
   renderAbout();
 }
 
+function countiesInView() {
+  const ids = [...new Set((leads || []).filter((l) => (ui.state === 'ALL' || l.state === ui.state) && (ui.county === 'ALL' || l.countyId === ui.county)).map((l) => l.countyId))];
+  return ids.map((id) => {
+    const lead = leads.find((l) => l.countyId === id);
+    return { id, name: lead?.county || id, state: lead?.state || '', note: saleCoverage?.counties?.[id]?.note || '' };
+  }).sort((a, b) => `${a.name}, ${a.state}`.localeCompare(`${b.name}, ${b.state}`));
+}
+
+function renderSaleNotice() {
+  const el = $('#landSaleMsg');
+  if (!el) return;
+  const soldOn = ui.sold && ui.sold !== 'any';
+  const missing = countiesInView().filter((c) => !saleCountyHasDates(c.id, saleCoverage, meta));
+  const noPrice = countiesInView().filter((c) => saleCountyHasDates(c.id, saleCoverage, meta) && !saleCountyHasPrices(c.id, saleCoverage, meta));
+  const parts = [];
+  if (!leadsHaveSaleDates(leads)) {
+    parts.push('Sale dates show on cards after the next landowner refresh. Until then, recently sold stays empty rather than guessing.');
+  }
+  if (soldOn && missing.length) {
+    parts.push(`No sale-date data for ${missing.map((c) => `${c.name}, ${c.state}`).join('; ')}. An empty list there does not mean those counties had no sales.`);
+  } else if (!soldOn && missing.length && ui.county !== 'ALL') {
+    parts.push(`${missing[0].name} County's public parcel map has no sale date.`);
+  }
+  if (ui.county !== 'ALL') {
+    const note = saleCoverage?.counties?.[ui.county]?.note;
+    if (note) parts.push(note);
+  }
+  if (ui.skipNominal && noPrice.length) {
+    parts.push(`No sale price for ${noPrice.map((c) => c.name).join(', ')}; $0/nominal hiding only applies where a price is published.`);
+  }
+  el.hidden = !parts.length;
+  el.textContent = parts.join(' ');
+}
+
 function renderAbout() {
   if (!meta) { $('#landAboutBody').innerHTML = ''; return; }
-  const rows = (meta.counties || []).map((c) => `<li><b>${esc(c.name)}, ${esc(c.state)}</b>: ${c.error ? `<span class="muted">couldn't load (${esc(c.error)})</span>` : `${c.leads.toLocaleString('en-US')} owners${c.dataDate ? ` · county data updated ${esc(c.dataDate)}` : ''}`} · <a href="${esc(c.viewer)}" target="_blank" rel="noopener">county map</a>${c.note ? `<br><span class="muted">${esc(c.note)}</span>` : ''}</li>`).join('');
+  const rows = (meta.counties || []).map((c) => {
+    const sale = saleCountyHasDates(c.id, saleCoverage, meta)
+      ? ` · sale dates${saleCountyHasPrices(c.id, saleCoverage, meta) ? ' and prices' : ''}${c.saleDatedLeads != null ? ` (${c.saleDatedLeads.toLocaleString('en-US')} leads dated)` : ''}${c.saleMaxDate ? ` · newest sale ${esc(c.saleMaxDate)}` : ''}`
+      : ' · no sale-date data';
+    const saleNote = saleCoverage?.counties?.[c.id]?.note;
+    return `<li><b>${esc(c.name)}, ${esc(c.state)}</b>: ${c.error ? `<span class="muted">couldn't load (${esc(c.error)})</span>` : `${c.leads.toLocaleString('en-US')} owners${c.dataDate ? ` · county data updated ${esc(c.dataDate)}` : ''}${sale}`} · <a href="${esc(c.viewer)}" target="_blank" rel="noopener">county map</a>${c.note ? `<br><span class="muted">${esc(c.note)}</span>` : ''}${saleNote ? `<br><span class="muted">${esc(saleNote)}</span>` : ''}</li>`;
+  }).join('');
   const manual = (meta.manualCounties || []).map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}, ${esc(c.state)}</a>${c.note ? ` <span class="muted">(${esc(c.note)})</span>` : ''}</li>`).join('');
   const ex = Object.entries(meta.excluded || {}).map(([k, v]) => `${esc(k)} ${v.toLocaleString('en-US')}`).join(' · ');
   $('#landAboutBody').innerHTML = `
     <p>Owners come from each county's public tax-parcel map. Land cover is USGS NLCD (30 m satellite classification) and streams are USGS NHD. Each lead is one piece of 100–400 acres: a single tract, or tracts of 15+ acres with the same owner within about 2 miles of each other, added together. Score = size fit (200–400 ac best) + owner type + how far the owner lives from the land + woods, hardwoods/bottoms and creeks.</p>
     <p><b>Left out:</b> ${ex}. Timber companies (Weyerhaeuser, Rayonier, etc.) were dropped because they already lease through their own programs; you'll find those in New Matches.</p>
     <p><b>Can't tell from records:</b> whether land is already leased. The letter asks politely, and you can mark "Already leased".</p>
+    <p><b>Recently sold:</b> last sale or deed date, and price when the county publishes it. $0–$10 transfers are often family deeds. Counties with no sale-date data are marked; a blank date is never filled in.</p>
     <p><b>Counties in the data</b></p><ul class="about-list">${rows}</ul>
     <p><b>Nearby counties to check by hand</b> (their tax maps don't allow bulk download): open the county map, turn on satellite, click big wooded tracts and note the owner.</p><ul class="about-list">${manual}</ul>`;
 }
@@ -590,6 +649,7 @@ $('#landAcMax').oninput = (e) => { ui.acMax = e.target.value; later(); };
 $('#landOwnerMi').oninput = (e) => { ui.ownerMi = e.target.value; later(); };
 $('#landBldg').onchange = (e) => { ui.bldg = e.target.value; shown = PAGE; saveUi(); render(); };
 $('#landSort').onchange = (e) => { ui.sort = e.target.value; shown = PAGE; saveUi(); render(); };
+$('#landSkipNominal').onchange = (e) => { ui.skipNominal = e.target.checked; shown = PAGE; saveUi(); render(); };
 for (const [id, k] of [['#landCreek', 'creek'], ['#landMail', 'mail'], ['#landRoad', 'road']]) {
   $(id).onchange = (e) => { ui[k] = e.target.checked; shown = PAGE; saveUi(); render(); };
 }
@@ -714,7 +774,7 @@ $('#mailCsvBtn').onclick = downloadMailCsv;
 window.addEventListener('network:mailcsv', downloadMailCsv);
 // The Network tab's "Farm owners near Olar" button.
 window.addEventListener('network:farms', (e) => {
-  Object.assign(ui, { type: 'farm', near: e.detail?.near || 'Olar, SC', radius: e.detail?.radius || 15, sort: 'near', status: 'open', county: 'ALL', state: 'ALL', acMin: 100, acMax: 400, cov: {}, mail: false });
+  Object.assign(ui, { type: 'farm', near: e.detail?.near || 'Olar, SC', radius: e.detail?.radius || 15, sort: 'near', status: 'open', county: 'ALL', state: 'ALL', acMin: 100, acMax: 400, cov: {}, mail: false, sold: 'any', skipNominal: false });
   fillCov(); $('#landAcMin').value = 100; $('#landAcMax').value = 400;
   shown = PAGE; saveUi();
   document.querySelector('[data-go=land]')?.click();
