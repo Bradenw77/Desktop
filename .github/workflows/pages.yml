@@ -1,13 +1,19 @@
 name: Deploy dashboard
 
-# The daily scrape deploys the site too. This one covers manual edits (web/, data/, config/) pushed to main.
+# Publishes the GitHub Pages site from the latest main.
+# Human pushes to web/, data/, or config/ deploy here. The landowner and scrape jobs
+# commit with the built-in token, which does not start push workflows, so this also
+# runs after those workflows finish.
+#
+# GitHub Pages keys a deployment by GITHUB_SHA. A data job that starts on commit A,
+# pushes commit B, then deploys still reports GITHUB_SHA=A. If A was already live,
+# Pages marks the deploy successful and keeps serving A's files. Checking out main
+# here makes GITHUB_SHA the commit that was actually built.
 on:
   push:
     branches: [main]
     paths: ["web/**", "data/**", "config/**", "scripts/build-site.mjs"]
   workflow_dispatch:
-  # Data jobs commit with the built-in token, which doesn't start push workflows. Deploy after them here,
-  # so the deployment carries the newest commit (a repeat of an already deployed commit is ignored by Pages).
   workflow_run:
     workflows: ["Landowner leads (monthly)", "Daily lease scrape"]
     types: [completed]
@@ -19,18 +25,30 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == github.event.repository.default_branch)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # workflow_run's GITHUB_SHA is the default-branch tip (the data commit).
+          # Other events already point at the commit that should be published.
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node scripts/build-site.mjs
+      - name: Pages version must be the commit we built
+        run: |
+          built=$(git rev-parse HEAD)
+          echo "built=$built GITHUB_SHA=$GITHUB_SHA event=${{ github.event_name }}"
+          test "$built" = "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

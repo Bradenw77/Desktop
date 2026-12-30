@@ -8,7 +8,7 @@ Everything runs free on **GitHub Actions + GitHub Pages**. The scrapers use Play
 .github/workflows/
   scrape.yml      daily 11:17 UTC: scrape → dedupe → commit if new → alert → deploy dashboard
   discover.yml    Mondays: find new lease sources and append them to data/sources.json for review
-  pages.yml       redeploy the dashboard when web/ or data/ is pushed to main
+  pages.yml       redeploy the dashboard when web/ or data/ is pushed to main, and after a landowner or scrape commit
   landowners.yml  3rd of each month: rebuild the encrypted private-landowner leads
 config/criteria.json   budget, states, keyword boosts and filters (edit freely)
 data/sources.json      every source found in research, with scrapable flag, type and notes
@@ -17,6 +17,7 @@ data/watch.json        fingerprints of "watch" pages that have no structured lis
 data/counties.json     Census county list used for the Facebook county links
 config/parcels.json    county parcel layers + field mapping for the landowner finder
 data/leads.enc.json    landowner leads, AES-256-GCM encrypted (owner names never sit in the repo in plain text)
+data/mail-overrides.enc.json  optional hand-verified owner + mailing address overrides, same encryption (absent until you add some)
 data/leads-meta.json   counts per county, no names
 cache/habitat.json     land cover + streams per parcel id (so monthly runs only read new parcels)
 scraper/               run.mjs (daily), discover.mjs (weekly), sources/*.mjs (one per strategy),
@@ -81,9 +82,23 @@ The fourth tab lists **private owners of 50–800 acres** (sized for two hunters
 * **Property lines:** *Property lines* on each card opens a full-screen map with the owner's parcels outlined in yellow and the neighbors in white, pulled live from the county's public parcel map (`data/parcel-layers.json`, no owner info). The imagery chips switch among **NAIP 2025** (default; USDA aerial, SC flown spring 2025 and GA summer 2025), **Esri** World Imagery (shows that tract's capture date), **SC Winter** (South Carolina's 2023 leaf-off 6-inch survey; hidden on Georgia parcels), and **Sentinel-2** (latest low-cloud 10 m pass, with the capture date). When a county stores one tax parcel as several polygons, every piece is drawn. *Me* shows where you are, so you can tell which side of the line you're on. County tax lines are close, not a survey. Map: Leaflet (BSD-2), vendored in `web/vendor/leaflet`.
 * **Outreach:** each card has Google (satellite), County record, **Letter** (lease request, permission request, or phone script, filled in with the parcel, acres and creek name) and **Track** (status + notes). Tapping Letter puts the owner in the **letter queue**; *Print queued letters* prints them all, one per page, ready for window envelopes. Your name/phone (under *Your info*) and all tracking stay on your phone; use Export/Import to back up.
 * **Privacy:** the repo and Pages site are public, so the leads are encrypted (AES-256-GCM, key from your passphrase via PBKDF2-SHA256, 310k rounds) and decrypted only in your browser. Plain owner names are never committed.
-* **Monthly refresh:** add the Actions secret **`LEADS_PASSPHRASE`** (the same passphrase you type in the tab). The `landowners.yml` job then re-pulls the county maps on the 3rd of each month. Without the secret it skips, and the leads you have stay as they are. To change the passphrase, set the secret to the new one and run the workflow by hand.
+* **Hand-verified addresses:** some county maps have no mailing address, or still list a previous owner. Look the parcel up on qPublic, then keep the verified owner and address in `data/mail-overrides.enc.json` (encrypted with the same passphrase). The Landowners tab applies those overrides by lead id after unlock, so cards, letters, envelopes and mail export use the verified address, and a monthly refresh cannot wipe them. Lead ids stay the same, so saved places stay attached. If the file is missing, the tab works as before.
+* **Monthly refresh:** add the Actions secret **`LEADS_PASSPHRASE`** (the same passphrase you type in the tab). The `landowners.yml` job then re-pulls the county maps on the 3rd of each month. Without the secret it skips, and the leads you have stay as they are. To change the passphrase, set the secret to the new one and run the workflow by hand. After that job (or a scrape) commits, `pages.yml` publishes the new `main` commit.
 
 Run locally: `LEADS_PASSPHRASE=... node scraper/parcels/run.mjs` (add `--plain /tmp/leads.json` to also write a plain copy **outside** the repo, `--only ga-bibb` to test one county).
+
+Encrypt overrides offline (plaintext stays outside the repo):
+
+```bash
+# /tmp/mail-overrides.json  — keyed by lead id, for example:
+# {"ga-worth:466d152b16": {"owner": "WATTS PHILLIP DALE SR", "mail": "P O BOX 68, WILDWOOD, FL 34785", "acres": 320, "parcel": "00860001", "status": "match", "note": "qPublic", "src": "https://qpublic.schneidercorp.com/..."}}
+LEADS_PASSPHRASE='your-landowners-passphrase' node scripts/encrypt-overrides.mjs /tmp/mail-overrides.json
+git add data/mail-overrides.enc.json
+git commit -m "Add verified mailing-address overrides"
+git push
+```
+
+`mail` is one line. `C/O` or `%` prefixes and `APT` / `SUITE` parts are kept. `status` is `match`, `owner_changed`, or `owner_renamed`.
 
 ## Adding or approving a source
 

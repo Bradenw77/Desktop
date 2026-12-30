@@ -16,8 +16,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: lease-scout-data
@@ -118,19 +116,4 @@ jobs:
             sleep $((i * 5))
           done
 
-      - name: Build site
-        run: node scripts/build-site.mjs
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: scrape
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      # The site is deployed by pages.yml, which runs after this workflow finishes.

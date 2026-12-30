@@ -5,6 +5,7 @@ import { report, isNew } from './seen.js';
 import { registerMail } from './mailout.js';
 import { isLiked, isHidden, likeButton, nopeButton, likedOf, register as registerLikes, migrateLeadIds } from './likes.js';
 import { remapKeyedRecords } from './leadIds.js';
+import { applyMailOverrides, overrideMarkerHtml } from './mailOverrides.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PASS_KEY = 'leaseScout.landPass';
@@ -75,14 +76,19 @@ async function unlock(pass, remember) {
   pass = normPass(pass);
   $('#unlockMsg').textContent = 'Opening…';
   try {
-    const [box, m] = await Promise.all([
+    const [box, m, ovBox] = await Promise.all([
       fetch(`data/leads.enc.json?v=${Date.now()}`, { cache: 'reload' }).then((r) => { if (!r.ok) throw new Error('no landowner data published yet'); return r.json(); }),
       fetch(`data/leads-meta.json?v=${Date.now() >> 16}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(`data/mail-overrides.enc.json?v=${Date.now()}`, { cache: 'reload' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     let payload;
     try { payload = await decrypt(box, pass); } catch { throw new Error('Wrong passphrase'); }
     leads = payload.leads; meta = m;
     migrateLeadIds(leads);
+    if (ovBox) {
+      try { leads = applyMailOverrides(leads, await decrypt(ovBox, pass)); }
+      catch { console.warn('Could not read mail overrides'); }
+    }
     const remapped = remapKeyedRecords(track.items, leads, 'updatedAt');
     if (remapped !== track.items) { track.items = remapped; saveTrack(); }
     // Your name and your dad's come inside the encrypted file, so they're filled in on any phone.
@@ -266,6 +272,7 @@ function card(l) {
     ${coverBar(l.cover)}
     <div class="tags">${tags}</div>
     ${l.mail ? `<div class="addr">${esc(mailBlock(l))}</div>` : `<div class="addr muted">No mailing address in this county's data: tap Tax record, search parcel ${esc(l.parcels.map((p) => p.id).join(', '))}, and copy the owner's mailing address.</div>`}
+    ${overrideMarkerHtml(l, esc)}
     ${t?.notes ? `<div class="note">${esc(t.notes)}</div>` : ''}
     <div class="btns">
       <button data-land="map" class="primary">Property lines</button>

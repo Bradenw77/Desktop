@@ -1,4 +1,5 @@
 node_modules/
 _site/
 data/status.json
+data/mail-overrides.json
 .DS_Store
