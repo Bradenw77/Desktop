@@ -254,8 +254,12 @@
               <option value="woods">Most woods</option>
               <option value="far">Owner farthest away</option>
               <option value="near">Closest to the town</option>
+              <option value="sold">Recently sold</option>
             </select>
           </div>
+          <div class="chips small" id="landSoldChips" role="group" aria-label="Recently sold"></div>
+          <label class="toggle"><input type="checkbox" id="landSkipNominal"> Hide $0 and nominal transfers</label>
+          <p id="landSaleMsg" class="small muted" hidden></p>
           <div class="row wrap">
             <input id="landNear" list="placeList" type="search" placeholder="Near a town (e.g. Olar)" autocomplete="off" style="flex:2;min-width:160px;margin:0">
             <select id="landRadius" aria-label="Within" style="flex:1">

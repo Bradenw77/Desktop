@@ -16,6 +16,7 @@ import { createHash } from 'node:crypto';
 import { queryAll, geometries, ringCentroid } from './arcgis.mjs';
 import { queryAllThinkGis, geometriesThinkGis, ringAcres } from './thinkgis.mjs';
 import { mergeParcelPiece, mergeRings } from './merge.mjs';
+import { saleFromAttrs, combineSales } from '../../web/sales.js';
 import { classifyOwner, titleCase, ownerKey, canonicalOwnerKey, buildMail, mailState, groupOwnerParcels, parseAcresValue } from './owners.mjs';
 import { locate, miles, nearestPlace, placesIn } from './geo.mjs';
 import { habitatFor, combineCover, woodsPct } from './habitat.mjs';
@@ -141,7 +142,7 @@ for (const county of counties) {
     if (!owner) continue;
     const acresR = Math.round(acres * 10) / 10;
     if (pid && byPid.has(pid)) {
-      mergeParcelPiece(byPid.get(pid), { oid, acres: acresR, lat: c?.y, lon: c?.x, link: pick(a, F.link), landClass: pick(a, F.landClass) });
+      mergeParcelPiece(byPid.get(pid), { oid, acres: acresR, lat: c?.y, lon: c?.x, link: pick(a, F.link), landClass: pick(a, F.landClass), sale: saleFromAttrs(a, county.sale) });
       continue;
     }
     const { mail, careOf } = buildMail(a, F, county, { pick, joinF });
@@ -150,6 +151,7 @@ for (const county of counties) {
       oid, oids: [oid], id: pid, acres: acresR, pieceAcres: [acresR], splitAcres: !!county.splitAcres,
       lat: c?.y, lon: c?.x, link: pick(a, F.link),
       landClass: pick(a, F.landClass),
+      sale: saleFromAttrs(a, county.sale),
     };
     rec.key = `${county.id}:${rec.id || rec.oid}:${Math.round(rec.acres)}`;
     if (rec.lat == null && cache[rec.key]?.lat != null) { rec.lat = cache[rec.key].lat; rec.lon = cache[rec.key].lon; }
@@ -159,7 +161,7 @@ for (const county of counties) {
   for (let i = bag.length - 1; i >= 0; i--) if (bag[i].acres < cfg.parcelMinAcres) bag.splice(i, 1);
   const owners = groupOwnerParcels(bag);
 
-  const stats = { id: county.id, name: county.name, state: county.state, region: county.region, parcels: res.rows.length, owners: owners.length, leads: 0, viewer: county.viewer, note: county.note || null, dataDate: lastEdit ? new Date(lastEdit).toISOString().slice(0, 10) : null };
+  const stats = { id: county.id, name: county.name, state: county.state, region: county.region, parcels: res.rows.length, owners: owners.length, leads: 0, viewer: county.viewer, note: county.note || null, dataDate: lastEdit ? new Date(lastEdit).toISOString().slice(0, 10) : null, saleDates: !!county.sale?.date, salePrices: !!county.sale?.price, saleDatedLeads: 0, saleMaxDate: null };
   const cand = [];
   for (const g of owners) {
     const cls = classifyOwner(g.owner);
@@ -258,17 +260,22 @@ for (const county of counties) {
       county: county.name, countyId: county.id, state: county.state, region: county.region,
       owner: titleCase(g.owner), careOf: g.careOf ? titleCase(g.careOf) : '', ownerType: cls.type, tags: cls.tags,
       mail: g.mail, distanceMi, absentee: absenteeBand(distanceMi, outOfState),
-      acres: Math.round(total), parcels: g.parcels.map(({ oid, oids, id, acres, lat, lon, link, rings }) => ({ oid, ...(oids?.length > 1 ? { oids } : {}), id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}), ...(rings?.length ? { rings } : {}) })),
+      acres: Math.round(total), parcels: g.parcels.map(({ oid, oids, id, acres, lat, lon, link, rings, sale }) => ({ oid, ...(oids?.length > 1 ? { oids } : {}), id, acres, lat: lat && +lat.toFixed(5), lon: lon && +lon.toFixed(5), ...(link ? { link } : {}), ...(rings?.length ? { rings } : {}), ...(sale?.date ? { sale } : {}) })),
       center: center && { lat: +center[0].toFixed(5), lon: +center[1].toFixed(5) },
       cover, woods: woodsPct(cover), streams: count || names.size ? { count, names: [...names].slice(0, 4) } : null,
       access: access ? { type: access, roads: [...roadNames].slice(0, 3) } : null,
       buildings: sumBuildings(g.parcels.map((p) => cache[p.key]?.bld)),
       town: town && { name: town.name, mi: Math.round(town.mi) },
       landClass: [...g.landClass].slice(0, 3), viewer: county.viewer, note: county.note || null,
+      sale: combineSales(g.parcels),
     };
     Object.assign(lead, scoreLead(lead, cfg));
     leads.push(lead);
     stats.leads++;
+    if (lead.sale?.date) {
+      stats.saleDatedLeads++;
+      if (!stats.saleMaxDate || lead.sale.date > stats.saleMaxDate) stats.saleMaxDate = lead.sale.date;
+    }
   }
   meta.counties.push(stats);
   console.log(`✓ ${county.name} ${county.state}: ${res.rows.length} parcels, ${stats.leads} leads (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
@@ -288,6 +295,14 @@ meta.strong = leads.filter((l) => l.score >= 70).length;
 const payload = { generated: meta.generated, leads };
 // Parcel map layers so the app can draw property lines live from each county (public, no owner info).
 await writeFile(path.join(ROOT, 'data/parcel-layers.json'), JSON.stringify(Object.fromEntries(cfg.counties.map((c) => [c.id, parcelLayerEntry(c)])), null, 1) + '\n');
+{
+  const prev = existsSync(path.join(ROOT, 'data/sale-coverage.json')) ? JSON.parse(await readFile(path.join(ROOT, 'data/sale-coverage.json'), 'utf8')) : { counties: {} };
+  await writeFile(path.join(ROOT, 'data/sale-coverage.json'), JSON.stringify({
+    about: 'Which supported counties publish a last sale or deed date (and price) on the public parcel layer Lease Scout already reads. Dates appear on leads after the next landowner refresh. Never guessed.',
+    nominalMax: 10,
+    counties: Object.fromEntries(cfg.counties.map((c) => [c.id, { dates: !!c.sale?.date, prices: !!c.sale?.price, ...(prev.counties?.[c.id]?.note ? { note: prev.counties[c.id].note } : {}), ...(prev.counties?.[c.id]?.fields ? { fields: prev.counties[c.id].fields } : {}) }])),
+  }, null, 1) + '\n');
+}
 // Town list for the "near town" filter (public Census data, no owner info).
 await writeFile(path.join(ROOT, 'data/places.json'), JSON.stringify({ source: 'US Census 2024 Gazetteer places (towns and CDPs)', places: placesIn(['SC', 'GA']) }) + '\n');
 if (plainOut) await writeFile(plainOut, JSON.stringify(payload, null, 1));

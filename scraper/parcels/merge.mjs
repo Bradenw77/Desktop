@@ -22,7 +22,7 @@ export function combineParcelAcres(pieceAcres, { splitAcres = false } = {}) {
   return round1(pos.reduce((s, a) => s + a, 0));
 }
 
-export function mergeParcelPiece(prev, { oid, acres, lat, lon, link, landClass }) {
+export function mergeParcelPiece(prev, { oid, acres, lat, lon, link, landClass, sale }) {
   if (!prev.oids) prev.oids = prev.oid != null ? [prev.oid] : [];
   if (oid != null && !prev.oids.some((x) => String(x) === String(oid))) prev.oids.push(oid);
   if (!prev.pieceAcres) prev.pieceAcres = [prev.acres];
@@ -31,6 +31,7 @@ export function mergeParcelPiece(prev, { oid, acres, lat, lon, link, landClass }
   if (prev.lat == null && lat != null) { prev.lat = lat; prev.lon = lon; }
   if (!prev.link && link) prev.link = link;
   if (!prev.landClass && landClass) prev.landClass = landClass;
+  if (sale?.date && (!prev.sale?.date || sale.date > prev.sale.date || (sale.date === prev.sale.date && prev.sale.price == null && sale.price != null))) prev.sale = sale;
   return prev;
 }
 

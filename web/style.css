@@ -159,6 +159,9 @@ dialog.wide { width: min(720px, 96vw); }
 #letterText { font: 14px/1.45 ui-serif, Georgia, serif; min-height: 50vh; }
 #passIn { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: inherit; min-height: 40px; }
 #landCounty, #landSize, #landSort { flex: 1; min-width: 120px; }
+#landSoldChips { margin-top: 8px; }
+#landSkipNominal { margin-top: 6px; }
+#landSaleMsg { margin: 6px 0 0; }
 .cover { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin-top: 8px; background: var(--chip); }
 .cover span { display: block; height: 100%; }
 .cover-key { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .75rem; color: var(--muted); margin-top: 4px; }
