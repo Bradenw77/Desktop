@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T00:53:40.967Z",
+ "generated": "2026-12-31T18:56:50.171Z",
  "range": [
   20,
   100
@@ -8,7 +8,7 @@
   {
    "name": "LandHub",
    "ok": true,
-   "count": 61
+   "count": 63
   },
   {
    "name": "UC Hunting Properties",
@@ -17,6 +17,71 @@
   }
  ],
  "listings": [
+  {
+   "id": "landhub:7849815",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/39-77-duck-hunting-and-sportsman-s-paradise-40-acres-wit-eatonton-7849815",
+   "title": "Duck hunting and Sportsman's Paradise 40 acres with 1300 ft on Lake Sinclair",
+   "acres": 39.77,
+   "price": 980000,
+   "county": "Putnam",
+   "state": "GA",
+   "city": "Eatonton",
+   "zip": "31024",
+   "lat": 33.16658236914082,
+   "lon": -83.37609554937193,
+   "status": "for sale",
+   "listed": "2026-12-31",
+   "photo": "https://img.landhub.com/property/7849815/7849815-0.webp",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31",
+   "perAcre": 24642,
+   "town": {
+    "name": "Crooked Creek",
+    "mi": 9
+   },
+   "cover": {
+    "water": 19,
+    "developed": 54,
+    "hardwoods": 12,
+    "pines": 3,
+    "mixed woods": 10,
+    "grass": 2
+   },
+   "woods": 25
+  },
+  {
+   "id": "landhub:1385917",
+   "source": "LandHub",
+   "url": "https://www.landhub.com/property/69-69-acres-union-county-georgia-young-harris-1385917",
+   "title": "69 +/- Acres- Union County, Georgia",
+   "acres": 69,
+   "price": 549900,
+   "county": "Union",
+   "state": "GA",
+   "city": "Young Harris",
+   "zip": "30582",
+   "lat": 34.990791523225,
+   "lon": -83.971830551616,
+   "status": "for sale",
+   "listed": "2025-11-13",
+   "photo": "https://img.landhub.com/property/1385917/1385917-0.webp",
+   "firstSeen": "2026-12-31",
+   "lastSeen": "2026-12-31",
+   "perAcre": 7970,
+   "town": {
+    "name": "Blairsville",
+    "mi": 8
+   },
+   "cover": {
+    "developed": 1,
+    "hardwoods": 83,
+    "mixed woods": 6,
+    "pasture/hay": 6,
+    "wooded swamp": 3
+   },
+   "woods": 92
+  },
   {
    "id": "landhub:2333535",
    "source": "LandHub",
