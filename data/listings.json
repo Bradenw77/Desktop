@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:52:07.324Z",
+  "updated": "2027-01-01T18:54:28.831Z",
   "listings": [
     {
       "id": "basecamp:12698",
@@ -5399,7 +5399,8 @@
         "alert": false
       },
       "firstSeen": "2026-12-19T01:15:17.413Z",
-      "active": true
+      "active": false,
+      "goneAt": "2027-01-01T18:54:28.831Z"
     }
   ]
 }
